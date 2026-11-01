@@ -3,8 +3,49 @@ import { getInnertube } from "@/lib/youtube";
 
 export const dynamic = "force-dynamic";
 
-// In-memory cache for resolved stream URLs (valid for 2 hours)
+// In-memory LRU-like cache for resolved direct stream URLs (valid for 3 hours, max 1000 entries)
+const MAX_CACHE_ENTRIES = 1000;
 const urlCache = new Map<string, { url: string; expires: number }>();
+
+function setCachedUrl(id: string, url: string) {
+  if (urlCache.size >= MAX_CACHE_ENTRIES) {
+    const oldestKey = urlCache.keys().next().value;
+    if (oldestKey) urlCache.delete(oldestKey);
+  }
+  urlCache.set(id, { url, expires: Date.now() + 3 * 3600 * 1000 });
+}
+
+async function getStreamingInfo(yt: any, id: string) {
+  try {
+    // 1. VISIONOS client: fastest, cleanest direct audio without BotGuard
+    const visionPromise = yt.getBasicInfo(id, { client: "VISIONOS" }).catch(() => null);
+
+    // Fast 700ms window for VISIONOS
+    const fastVision = await Promise.race([
+      visionPromise,
+      new Promise((res) => setTimeout(() => res(null), 700)),
+    ]);
+
+    if (fastVision?.streaming_data) {
+      return fastVision;
+    }
+
+    // 2. Race VISIONOS and IOS in parallel if VISIONOS is slow or misses
+    const iosPromise = yt.getBasicInfo(id, { client: "IOS" }).catch(() => null);
+    const results = await Promise.allSettled([visionPromise, iosPromise]);
+
+    for (const r of results) {
+      if (r.status === "fulfilled" && r.value?.streaming_data) {
+        return r.value;
+      }
+    }
+
+    // 3. Fallback: Default client
+    return await yt.getBasicInfo(id).catch(() => null);
+  } catch {
+    return null;
+  }
+}
 
 async function resolveAudioUrl(id: string): Promise<string | null> {
   const cached = urlCache.get(id);
@@ -13,15 +54,7 @@ async function resolveAudioUrl(id: string): Promise<string | null> {
   }
 
   const yt = await getInnertube();
-
-  // Try VISIONOS client first (reliable direct audio, no botguard block, full range seeking)
-  let info = await yt.getBasicInfo(id, { client: "VISIONOS" }).catch(() => null);
-  if (!info || !info.streaming_data) {
-    info = await yt.getBasicInfo(id, { client: "IOS" }).catch(() => null);
-  }
-  if (!info || !info.streaming_data) {
-    info = await yt.getBasicInfo(id).catch(() => null);
-  }
+  const info = await getStreamingInfo(yt, id);
   if (!info || !info.streaming_data) return null;
 
   let format: any = null;
@@ -40,7 +73,7 @@ async function resolveAudioUrl(id: string): Promise<string | null> {
   }
 
   if (directUrl && directUrl.startsWith("http")) {
-    urlCache.set(id, { url: directUrl, expires: Date.now() + 2 * 3600 * 1000 });
+    setCachedUrl(id, directUrl);
     return directUrl;
   }
 
@@ -53,6 +86,8 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: "Missing video ID" }, { status: 400 });
   }
 
+  const isWarmup = req.nextUrl.searchParams.get("action") === "resolve";
+
   let directUrl: string | null = null;
   try {
     directUrl = await resolveAudioUrl(id);
@@ -62,6 +97,18 @@ export async function GET(req: NextRequest) {
 
   if (!directUrl) {
     return NextResponse.json({ error: "No audio format found" }, { status: 404 });
+  }
+
+  // Pre-warming endpoint: resolves and caches the stream URL without piping bytes
+  if (isWarmup) {
+    return NextResponse.json(
+      { success: true, id, warmed: true },
+      {
+        headers: {
+          "Cache-Control": "private, max-age=7200, stale-while-revalidate=86400",
+        },
+      }
+    );
   }
 
   const rangeHeader = req.headers.get("range");
@@ -91,7 +138,9 @@ export async function GET(req: NextRequest) {
   const contentType = upstreamRes.headers.get("content-type") || "audio/mp4";
   const contentLength = upstreamRes.headers.get("content-length");
   const contentRange = upstreamRes.headers.get("content-range");
-  const cacheControl = upstreamRes.headers.get("cache-control") || "public, max-age=14400";
+  const cacheControl =
+    upstreamRes.headers.get("cache-control") ||
+    "public, max-age=14400, stale-while-revalidate=86400";
 
   headers.set("Content-Type", contentType);
   headers.set("Accept-Ranges", "bytes");
@@ -105,3 +154,8 @@ export async function GET(req: NextRequest) {
     headers,
   });
 }
+
+export async function HEAD(req: NextRequest) {
+  return GET(req);
+}
+

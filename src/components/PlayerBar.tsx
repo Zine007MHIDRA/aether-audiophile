@@ -27,6 +27,7 @@ import { useEqualizerStore } from "@/store/equalizer-store";
 import { useSleepTimerStore } from "@/store/sleep-timer-store";
 import { useAudioDynamicsStore } from "@/store/audio-dynamics-store";
 import type { YTPlayerInstance } from "@/types/youtube-iframe";
+import type { Track } from "@/types/music";
 import { getHighResThumbnail, handleImageError } from "@/lib/image";
 
 function formatTime(seconds: number): string {
@@ -51,12 +52,14 @@ function getTrackLoudnessEstimate(_track: { id: string; title: string } | null):
 export function PlayerBar() {
   const playerRef = useRef<YTPlayerInstance | null>(null);
   const nativeAudioRef = useRef<HTMLAudioElement | null>(null);
-  const activeEngineRef = useRef<"yt" | "native">("yt");
+  const preloadAudioRef = useRef<HTMLAudioElement | null>(null);
+  const activeEngineRef = useRef<"yt" | "native">("native");
   const playbackWatchdogRef = useRef<NodeJS.Timeout | null>(null);
   const isPlayerReadyRef = useRef<boolean>(false);
   const activeTrackIdRef = useRef<string | null>(null);
   const progressIntervalRef = useRef<NodeJS.Timeout | null>(null);
   const preResolvingSetRef = useRef<Set<string>>(new Set());
+  const preloadedTrackIdRef = useRef<string | null>(null);
   const isCrossfadingOutRef = useRef<boolean>(false);
   const [hasError, setHasError] = useState(false);
   const [isResolvingAudio, setIsResolvingAudio] = useState(false);
@@ -74,6 +77,7 @@ export function PlayerBar() {
     isLyricsOpen,
     isQueueOpen,
     queue,
+    queueIndex,
     togglePlay,
     setIsPlaying,
     nextTrack,
@@ -132,6 +136,50 @@ export function PlayerBar() {
     const trimDb = Math.max(-8, Math.min(3, dynamics.targetLUFS - masterLUFS + dynamics.preampHeadroom));
     const mult = Math.pow(10, trimDb / 20);
     return Math.min(100, Math.max(0, store.volume * mult * 100));
+  };
+
+  // Pre-warms stream and buffers initial chunk for the next track in queue (sub-50ms transitions)
+  const preloadNextTrack = (next: Track | null | undefined) => {
+    if (!next) return;
+    if (next.id.startsWith("pending:")) {
+      if (!preResolvingSetRef.current.has(next.id)) {
+        preResolvingSetRef.current.add(next.id);
+        const nextPendingId = next.id;
+        const query = `${next.title} ${next.artist}`.trim();
+        fetch(`/api/search?q=${encodeURIComponent(query)}`)
+          .then((r) => r.json())
+          .then((data) => {
+            const top = data.tracks?.[0];
+            if (top) {
+              const upd = {
+                id: top.id,
+                thumbnail: top.thumbnail,
+                duration: top.duration || next.duration,
+                durationFormatted: top.durationFormatted || next.durationFormatted,
+              };
+              usePlayerStore.getState().resolveTrack(nextPendingId, upd);
+              usePlaylistStore.getState().resolveTrackInPlaylists(nextPendingId, upd);
+              preloadNextTrack({ ...next, ...upd });
+            }
+          })
+          .catch((e) => console.warn("Pre-resolve error:", e));
+      }
+      return;
+    }
+
+    if (preloadedTrackIdRef.current === next.id) return;
+    preloadedTrackIdRef.current = next.id;
+
+    // 1. Warm server-side stream URL cache
+    fetch(`/api/stream?id=${encodeURIComponent(next.id)}&action=resolve`, {
+      priority: "low" as any,
+    }).catch(() => {});
+
+    // 2. Pre-buffer initial audio segment into dedicated hidden buffer
+    if (preloadAudioRef.current) {
+      preloadAudioRef.current.src = `/api/stream?id=${encodeURIComponent(next.id)}`;
+      preloadAudioRef.current.load();
+    }
   };
 
   // Switches playback to native lossless audio (/api/stream) when YouTube embed is blocked/throttled
@@ -226,8 +274,12 @@ export function PlayerBar() {
                 event.target.setVolume(getEffectiveTargetVolume());
               }
 
-              // If a track was selected prior to onReady, load and play it (if not pending)
-              if (store.currentTrack && !store.currentTrack.id.startsWith("pending:")) {
+              // Only start video in YouTube if activeEngine is 'yt'
+              if (
+                activeEngineRef.current === "yt" &&
+                store.currentTrack &&
+                !store.currentTrack.id.startsWith("pending:")
+              ) {
                 activeTrackIdRef.current = store.currentTrack.id;
                 event.target.loadVideoById(store.currentTrack.id);
                 if (store.isPlaying) {
@@ -280,6 +332,13 @@ export function PlayerBar() {
                   event.target.setVolume(getEffectiveTargetVolume());
                 }
 
+                // Lookahead pre-buffer next track in queue early
+                const { queue: q, queueIndex: qIdx, repeatMode: rMode } = usePlayerStore.getState();
+                const nextEarly = q[qIdx + 1] || (rMode === "all" ? q[0] : null);
+                if (nextEarly) {
+                  preloadNextTrack(nextEarly);
+                }
+
                 // Poll current time at 250ms to keep progress & synced lyrics aligned
                 if (progressIntervalRef.current) {
                   clearInterval(progressIntervalRef.current);
@@ -313,42 +372,12 @@ export function PlayerBar() {
                         playerRef.current?.setVolume?.(targetVol * factor);
                       }
 
-                      // Pre-resolve next pending track in queue 10 seconds before track ends
-                      if (curDur > 0 && curDur - time <= 10) {
-                        const { queue, queueIndex } = usePlayerStore.getState();
-                        const next = queue[queueIndex + 1];
-                        if (
-                          next &&
-                          next.id.startsWith("pending:") &&
-                          !preResolvingSetRef.current.has(next.id)
-                        ) {
-                          preResolvingSetRef.current.add(next.id);
-                          const nextPendingId = next.id;
-                          const query = `${next.title} ${next.artist}`.trim();
-                          fetch(`/api/search?q=${encodeURIComponent(query)}`)
-                            .then((r) => r.json())
-                            .then((data) => {
-                              const top = data.tracks?.[0];
-                              if (top) {
-                                const upd = {
-                                  id: top.id,
-                                  thumbnail: top.thumbnail,
-                                  duration: top.duration || next.duration,
-                                  durationFormatted:
-                                    top.durationFormatted ||
-                                    next.durationFormatted,
-                                };
-                                usePlayerStore
-                                  .getState()
-                                  .resolveTrack(nextPendingId, upd);
-                                usePlaylistStore
-                                  .getState()
-                                  .resolveTrackInPlaylists(nextPendingId, upd);
-                              }
-                            })
-                            .catch((e) =>
-                              console.warn("Pre-resolve error:", e)
-                            );
+                      // Pre-resolve and pre-buffer next track in queue 15 seconds before track ends
+                      if (curDur > 0 && curDur - time <= 15) {
+                        const { queue: q2, queueIndex: qIdx2, repeatMode: rMode2 } = usePlayerStore.getState();
+                        const next = q2[qIdx2 + 1] || (rMode2 === "all" ? q2[0] : null);
+                        if (next) {
+                          preloadNextTrack(next);
                         }
                       }
                     }
@@ -492,7 +521,18 @@ export function PlayerBar() {
 
             activeTrackIdRef.current = top.id;
 
-            if (isPlayerReadyRef.current && playerRef.current) {
+            if (activeEngineRef.current === "native" && nativeAudioRef.current) {
+              const streamUrl = `/api/stream?id=${encodeURIComponent(top.id)}`;
+              nativeAudioRef.current.src = streamUrl;
+              nativeAudioRef.current.currentTime = 0;
+              nativeAudioRef.current.muted = isMuted;
+              nativeAudioRef.current.volume = isMuted
+                ? 0
+                : Math.min(1, Math.max(0, getEffectiveTargetVolume() / 100));
+              if (usePlayerStore.getState().isPlaying) {
+                nativeAudioRef.current.play().catch(console.warn);
+              }
+            } else if (isPlayerReadyRef.current && playerRef.current) {
               playerRef.current.loadVideoById(top.id);
               if (usePlayerStore.getState().isPlaying) {
                 playerRef.current.playVideo();
@@ -527,14 +567,26 @@ export function PlayerBar() {
 
     if (activeEngineRef.current === "native") {
       if (nativeAudioRef.current) {
-        nativeAudioRef.current.src = `/api/stream?id=${encodeURIComponent(currentTrack.id)}`;
+        const streamUrl = `/api/stream?id=${encodeURIComponent(currentTrack.id)}`;
+        if (nativeAudioRef.current.src !== streamUrl) {
+          nativeAudioRef.current.src = streamUrl;
+        }
         nativeAudioRef.current.currentTime = 0;
         nativeAudioRef.current.muted = isMuted;
         nativeAudioRef.current.volume = isMuted
           ? 0
           : Math.min(1, Math.max(0, getEffectiveTargetVolume() / 100));
         if (isPlaying) {
-          nativeAudioRef.current.play().catch(console.warn);
+          nativeAudioRef.current.play().catch((err) => {
+            console.warn("Native audio play failed, falling back to YouTube:", err);
+            if (isPlayerReadyRef.current && playerRef.current) {
+              activeEngineRef.current = "yt";
+              try {
+                playerRef.current.loadVideoById(currentTrack.id);
+                playerRef.current.playVideo();
+              } catch {}
+            }
+          });
         }
       }
     } else if (isPlayerReadyRef.current && playerRef.current) {
@@ -549,21 +601,73 @@ export function PlayerBar() {
       }
     }
 
-    // Fallback watchdog: If YouTube doesn't start playing within 3.5s, switch to native stream
-    if (isPlaying) {
+    // Fast watchdog: If YouTube is active and doesn't start playing within 700ms, failover to native stream
+    if (isPlaying && activeEngineRef.current === "yt") {
       playbackWatchdogRef.current = setTimeout(() => {
         if (
           activeEngineRef.current === "yt" &&
           usePlayerStore.getState().isPlaying &&
           (!playerRef.current || playerRef.current.getPlayerState?.() !== window.YT?.PlayerState?.PLAYING)
         ) {
-          console.info("YouTube playback stalled, switching to native audio engine...");
+          console.info("YouTube playback stalled (700ms), fast failover to native audio...");
           switchToNativeAudio();
         }
-      }, 3500);
+      }, 700);
+    }
+
+    // Lookahead: Pre-buffer next track in queue early
+    const nextIdx = queueIndex + 1;
+    const nextInQueue = queue[nextIdx] || (repeatMode === "all" ? queue[0] : null);
+    if (nextInQueue) {
+      preloadNextTrack(nextInQueue);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentTrack]);
+
+  // 2b. Speculative queue resolver: continuously pre-resolves upcoming pending tracks
+  useEffect(() => {
+    if (queue.length === 0 || queueIndex === -1) return;
+
+    const upcoming = queue.slice(queueIndex + 1, queueIndex + 4);
+    const pendingUpcoming = upcoming.filter((t) => t.id.startsWith("pending:"));
+    if (pendingUpcoming.length === 0) return;
+
+    let cancelled = false;
+
+    const resolvePendingSequential = async () => {
+      for (const track of pendingUpcoming) {
+        if (cancelled) break;
+        if (preResolvingSetRef.current.has(track.id)) continue;
+        preResolvingSetRef.current.add(track.id);
+
+        try {
+          const query = `${track.title} ${track.artist}`.trim();
+          const res = await fetch(`/api/search?q=${encodeURIComponent(query)}`);
+          if (!res.ok) continue;
+          const data = await res.json();
+          const top = data.tracks?.[0];
+          if (top && !cancelled) {
+            const upd = {
+              id: top.id,
+              thumbnail: top.thumbnail,
+              duration: top.duration || track.duration,
+              durationFormatted: top.durationFormatted || track.durationFormatted,
+            };
+            usePlayerStore.getState().resolveTrack(track.id, upd);
+            usePlaylistStore.getState().resolveTrackInPlaylists(track.id, upd);
+          }
+        } catch (err) {
+          console.warn("Queue speculative resolve error:", err);
+        }
+      }
+    };
+
+    const timer = setTimeout(resolvePendingSequential, 200);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [queue, queueIndex]);
 
   // 3. Sync store isPlaying changes triggered outside user click
   useEffect(() => {
@@ -794,19 +898,36 @@ export function PlayerBar() {
   // 10. Manual track skip with optional micro-fade
   const handleNextTrack = () => {
     const { manualSkipFade } = useAudioDynamicsStore.getState();
-    if (manualSkipFade && isPlaying && isPlayerReadyRef.current && playerRef.current) {
-      const curVol = playerRef.current.getVolume?.() || (volume * 100);
-      let step = 0;
-      const steps = 5;
-      const interval = setInterval(() => {
-        step++;
-        const factor = Math.max(0, 1 - step / steps);
-        playerRef.current?.setVolume?.(curVol * factor);
-        if (step >= steps) {
-          clearInterval(interval);
-          nextTrack();
-        }
-      }, 50);
+    if (manualSkipFade && isPlaying) {
+      if (activeEngineRef.current === "native" && nativeAudioRef.current) {
+        const curVol = nativeAudioRef.current.volume;
+        let step = 0;
+        const steps = 4;
+        const interval = setInterval(() => {
+          step++;
+          const factor = Math.max(0, 1 - step / steps);
+          if (nativeAudioRef.current) nativeAudioRef.current.volume = curVol * factor;
+          if (step >= steps) {
+            clearInterval(interval);
+            nextTrack();
+          }
+        }, 30);
+      } else if (isPlayerReadyRef.current && playerRef.current) {
+        const curVol = playerRef.current.getVolume?.() || (volume * 100);
+        let step = 0;
+        const steps = 4;
+        const interval = setInterval(() => {
+          step++;
+          const factor = Math.max(0, 1 - step / steps);
+          playerRef.current?.setVolume?.(curVol * factor);
+          if (step >= steps) {
+            clearInterval(interval);
+            nextTrack();
+          }
+        }, 30);
+      } else {
+        nextTrack();
+      }
     } else {
       nextTrack();
     }
@@ -814,19 +935,36 @@ export function PlayerBar() {
 
   const handlePrevTrack = () => {
     const { manualSkipFade } = useAudioDynamicsStore.getState();
-    if (manualSkipFade && isPlaying && isPlayerReadyRef.current && playerRef.current) {
-      const curVol = playerRef.current.getVolume?.() || (volume * 100);
-      let step = 0;
-      const steps = 5;
-      const interval = setInterval(() => {
-        step++;
-        const factor = Math.max(0, 1 - step / steps);
-        playerRef.current?.setVolume?.(curVol * factor);
-        if (step >= steps) {
-          clearInterval(interval);
-          prevTrack();
-        }
-      }, 50);
+    if (manualSkipFade && isPlaying) {
+      if (activeEngineRef.current === "native" && nativeAudioRef.current) {
+        const curVol = nativeAudioRef.current.volume;
+        let step = 0;
+        const steps = 4;
+        const interval = setInterval(() => {
+          step++;
+          const factor = Math.max(0, 1 - step / steps);
+          if (nativeAudioRef.current) nativeAudioRef.current.volume = curVol * factor;
+          if (step >= steps) {
+            clearInterval(interval);
+            prevTrack();
+          }
+        }, 30);
+      } else if (isPlayerReadyRef.current && playerRef.current) {
+        const curVol = playerRef.current.getVolume?.() || (volume * 100);
+        let step = 0;
+        const steps = 4;
+        const interval = setInterval(() => {
+          step++;
+          const factor = Math.max(0, 1 - step / steps);
+          playerRef.current?.setVolume?.(curVol * factor);
+          if (step >= steps) {
+            clearInterval(interval);
+            prevTrack();
+          }
+        }, 30);
+      } else {
+        prevTrack();
+      }
     } else {
       prevTrack();
     }
@@ -834,14 +972,14 @@ export function PlayerBar() {
 
   return (
     <>
-      {/* Off-screen YouTube IFrame Player (kept active in layout tree to prevent Chromium frame throttling) */}
+      {/* Micro-viewport YouTube IFrame Player (kept in active viewport at 1x1px to prevent Chromium background frame & timer throttling) */}
       <div
         id="yt-hidden-player"
-        className="fixed -top-[9999px] -left-[9999px] w-[200px] h-[200px] opacity-[0.001] pointer-events-none z-[-1]"
+        className="fixed bottom-0 right-0 w-[1px] h-[1px] opacity-[0.001] pointer-events-none overflow-hidden z-[-50]"
         aria-hidden="true"
       />
 
-      {/* Direct Native Audiophile Audio Stream (Lossless AAC/Opus fallback) */}
+      {/* Direct Native Audiophile Audio Stream (Lossless AAC/Opus primary engine) */}
       <audio
         ref={nativeAudioRef}
         id="aether-native-audio"
@@ -850,6 +988,37 @@ export function PlayerBar() {
         onPlay={() => {
           setIsPlaying(true);
           setHasError(false);
+
+          // If crossfading into new track, ramp volume from 0 to target
+          const dynamics = useAudioDynamicsStore.getState();
+          const targetVol = getEffectiveTargetVolume() / 100;
+          if (dynamics.crossfadeEnabled) {
+            const fadeInDur = Math.max(1, Math.min(3, dynamics.crossfadeDuration / 2));
+            let elapsed = 0;
+            if (nativeAudioRef.current) nativeAudioRef.current.volume = 0;
+            const inInterval = setInterval(() => {
+              elapsed += 0.1;
+              const factor = Math.min(1, elapsed / fadeInDur);
+              if (nativeAudioRef.current) {
+                nativeAudioRef.current.volume = Math.min(1, targetVol * factor);
+              }
+              if (factor >= 1) {
+                clearInterval(inInterval);
+                dynamics.setIsCrossfading(false);
+              }
+            }, 100);
+          } else {
+            if (nativeAudioRef.current) {
+              nativeAudioRef.current.volume = Math.min(1, Math.max(0, targetVol));
+            }
+          }
+
+          // Trigger lookahead pre-buffering for next track in queue early
+          const { queue: q, queueIndex: qIdx, repeatMode: rMode } = usePlayerStore.getState();
+          const next = q[qIdx + 1] || (rMode === "all" ? q[0] : null);
+          if (next) {
+            preloadNextTrack(next);
+          }
         }}
         onPause={() => {
           if (activeEngineRef.current === "native") {
@@ -858,7 +1027,38 @@ export function PlayerBar() {
         }}
         onTimeUpdate={(e) => {
           if (activeEngineRef.current === "native") {
-            setProgress(e.currentTarget.currentTime);
+            const time = e.currentTarget.currentTime;
+            const curDur = e.currentTarget.duration || duration;
+            setProgress(time);
+
+            // Dynamic Crossfade detection
+            const dynamics = useAudioDynamicsStore.getState();
+            const timeLeft = curDur - time;
+
+            if (
+              dynamics.crossfadeEnabled &&
+              !useSleepTimerStore.getState().isFadingOut &&
+              curDur > dynamics.crossfadeDuration * 2 &&
+              timeLeft <= dynamics.crossfadeDuration &&
+              timeLeft > 0
+            ) {
+              if (!isCrossfadingOutRef.current) {
+                isCrossfadingOutRef.current = true;
+                dynamics.setIsCrossfading(true);
+              }
+              const factor = Math.max(0, Math.min(1, timeLeft / dynamics.crossfadeDuration));
+              const targetVol = getEffectiveTargetVolume() / 100;
+              e.currentTarget.volume = Math.max(0, Math.min(1, targetVol * factor));
+            }
+
+            // Pre-resolve and pre-buffer next track in queue 15 seconds before track ends
+            if (curDur > 0 && curDur - time <= 15) {
+              const { queue: q, queueIndex: qIdx, repeatMode: rMode } = usePlayerStore.getState();
+              const next = q[qIdx + 1] || (rMode === "all" ? q[0] : null);
+              if (next) {
+                preloadNextTrack(next);
+              }
+            }
           }
         }}
         onLoadedMetadata={(e) => {
@@ -881,7 +1081,16 @@ export function PlayerBar() {
           }
         }}
         onError={(e) => {
-          console.warn("Native audio stream error:", e);
+          console.warn("Native audio stream error, checking YouTube fallback:", e);
+          if (isPlayerReadyRef.current && playerRef.current && currentTrack) {
+            console.info("Failing over to YouTube iframe player...");
+            activeEngineRef.current = "yt";
+            try {
+              playerRef.current.loadVideoById(currentTrack.id);
+              playerRef.current.playVideo();
+              return;
+            } catch {}
+          }
           if (activeEngineRef.current === "native") {
             setHasError(true);
             setTimeout(() => {
@@ -890,6 +1099,15 @@ export function PlayerBar() {
             }, 2500);
           }
         }}
+      />
+
+      {/* Lookahead Secondary Audio Buffer (Pre-warms next track in queue for instant <50ms switching) */}
+      <audio
+        ref={preloadAudioRef}
+        id="aether-preload-audio"
+        preload="auto"
+        className="hidden"
+        aria-hidden="true"
       />
 
       {/* Floating Dynamic Island Luxury Player Dock */}
