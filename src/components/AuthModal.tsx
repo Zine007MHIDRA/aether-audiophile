@@ -5,7 +5,6 @@ import {
   X,
   Lock,
   Mail,
-  Sparkles,
   AlertCircle,
   CheckCircle2,
   RefreshCw,
@@ -177,7 +176,7 @@ export function AuthModal() {
     // 4. Domain & Disposable checks
     if (isFakeDomain) {
       setErrorMsg(
-        "Please use a real email domain (e.g. @gmail.com or @mailinator.com) — Supabase blocks @example.com"
+        "Please use a real email domain (e.g. @gmail.com or @mailinator.com): Supabase blocks @example.com"
       );
       return;
     }
@@ -324,8 +323,8 @@ export function AuthModal() {
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xl flex items-center justify-center p-4 animate-in fade-in duration-200 select-none">
-      <div className="w-full max-w-md bg-aether-surface border border-aether-gold/30 rounded-3xl p-7 shadow-2xl relative flex flex-col gap-6">
+    <div className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4 animate-in fade-in duration-200 select-none">
+      <div className="w-full max-w-md bg-[#0F1117] border border-white/10 rounded-2xl p-7 shadow-2xl relative flex flex-col gap-6">
         {/* Close Button */}
         <button
           onClick={handleClose}
@@ -345,14 +344,11 @@ export function AuthModal() {
             </div>
 
             <div className="flex flex-col gap-1 items-center">
-              <span className="text-aether-gold text-[10px] font-mono tracking-widest uppercase">
-                Aether Master Key
-              </span>
               <h2 className="text-2xl font-bold text-white tracking-tight">
-                Set New Master Password
+                Set New Password
               </h2>
               <p className="text-aether-subdued text-xs leading-relaxed max-w-xs mt-1">
-                Enter your new master password to secure your sanctuary library.
+                Enter your new password to secure your account and music vault.
               </p>
             </div>
 
@@ -457,16 +453,13 @@ export function AuthModal() {
             </div>
 
             <div className="flex flex-col gap-1 items-center">
-              <span className="text-aether-gold text-[10px] font-mono tracking-widest uppercase">
-                Aether Sanctuary Verification
-              </span>
               <h2 className="text-2xl font-bold text-white tracking-tight">
-                Confirm Your Sanctuary
+                Verify Your Email
               </h2>
               <p className="text-aether-subdued text-xs leading-relaxed max-w-xs mt-1">
-                A verification link has been dispatched to:
+                A confirmation link has been sent to:
               </p>
-              <div className="mt-2 px-3.5 py-1.5 rounded-xl bg-aether-dark border border-aether-gold/30 text-aether-gold font-mono text-xs font-semibold shadow-inner break-all">
+              <div className="mt-2 px-3.5 py-1.5 rounded-md bg-aether-dark border border-white/10 text-aether-gold text-xs font-medium break-all">
                 {unconfirmedEmail}
               </div>
             </div>
@@ -529,14 +522,11 @@ export function AuthModal() {
             </div>
 
             <div className="flex flex-col gap-1 items-center">
-              <span className="text-aether-gold text-[10px] font-mono tracking-widest uppercase">
-                Aether Security
-              </span>
               <h2 className="text-2xl font-bold text-white tracking-tight">
-                Reset Sanctuary Access
+                Reset Password
               </h2>
               <p className="text-aether-subdued text-xs leading-relaxed max-w-xs mt-1">
-                Enter your registered email address to receive an instant recovery link.
+                Enter your registered email address to receive a recovery link.
               </p>
             </div>
 
@@ -631,23 +621,20 @@ export function AuthModal() {
           <>
             {/* Modal Header */}
             <div className="flex flex-col items-center text-center gap-2 pt-2">
-              <div className="w-12 h-12 rounded-2xl overflow-hidden border border-aether-gold/40 shadow-gold-glow mb-1">
+              <div className="w-11 h-11 rounded-xl overflow-hidden border border-white/10 mb-1">
                 <img
                   src="/branding/aether-logo.jpg"
                   alt="Aether"
                   className="w-full h-full object-cover"
                 />
               </div>
-              <span className="text-aether-gold text-[10px] font-mono tracking-widest uppercase">
-                Aether Hi-Fi Sanctuary
-              </span>
               <h2 className="text-2xl font-bold text-white tracking-tight">
-                {isSignUp ? "Create Your Sanctuary" : "Welcome Back"}
+                {isSignUp ? "Create Account" : "Sign In"}
               </h2>
               <p className="text-aether-subdued text-xs leading-relaxed max-w-xs">
                 {isSignUp
-                  ? "Join Aether to sync your personal Vault and playlists across all your devices."
-                  : "Sign in to access your cloud-synced acoustic library."}
+                  ? "Create an account to sync your library across devices."
+                  : "Sign in to access your cloud-synced music library."}
               </p>
             </div>
 
@@ -784,7 +771,7 @@ export function AuthModal() {
                   <div className="flex items-center gap-1.5 text-amber-300 text-[11px] px-1 pt-1 animate-in fade-in">
                     <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                     <span>
-                      Please use a real email domain (e.g. @gmail.com or @mailinator.com) — Supabase blocks @example.com
+                      Please use a real email domain (e.g. @gmail.com or @mailinator.com): Supabase blocks @example.com
                     </span>
                   </div>
                 )}
@@ -879,10 +866,7 @@ export function AuthModal() {
                 {loading ? (
                   <span className="animate-pulse">Authenticating...</span>
                 ) : (
-                  <>
-                    <Sparkles className="w-4 h-4 fill-black" />
-                    <span>{isSignUp ? "Register Sanctuary" : "Sign In"}</span>
-                  </>
+                  <span>{isSignUp ? "Create Account" : "Sign In"}</span>
                 )}
               </button>
             </form>

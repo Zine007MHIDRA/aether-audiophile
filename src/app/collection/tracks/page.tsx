@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { Bookmark, Sparkles, Clock, Compass, Play } from "lucide-react";
+import { Bookmark, Clock, Compass, Play } from "lucide-react";
 import { TrackRow } from "@/components/TrackRow";
 import { usePlayerStore } from "@/store/player-store";
 
@@ -24,17 +24,16 @@ export default function VaultPage() {
             <Bookmark className="w-10 h-10 sm:w-16 sm:h-16 fill-aether-gold/20 text-aether-gold" />
           </div>
           <div className="flex flex-col gap-1 sm:gap-2">
-            <div className="flex items-center gap-2 text-aether-gold text-[10px] font-mono tracking-widest uppercase">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Personal Collection</span>
-            </div>
+            <span className="text-[#D4AF37] text-xs font-semibold tracking-wider uppercase">
+              Personal Collection
+            </span>
             <h1 className="text-2xl sm:text-4xl md:text-5xl font-black text-white tracking-tight">
               The Vault
             </h1>
             <div className="flex items-center gap-2 text-xs text-aether-subdued mt-0.5 sm:mt-1 font-mono">
-              <span>Saved Acoustics</span>
+              <span>Saved Tracks</span>
               <span>•</span>
-              <span className="text-aether-gold font-semibold">
+              <span className="text-[#D4AF37] font-semibold">
                 {likedTracks.length} {likedTracks.length === 1 ? "Track" : "Tracks"}
               </span>
             </div>
@@ -44,7 +43,7 @@ export default function VaultPage() {
         {likedTracks.length > 0 && (
           <button
             onClick={handlePlayAll}
-            className="flex items-center gap-2.5 bg-gradient-to-r from-aether-gold-hover via-aether-gold to-aether-gold-muted text-black font-bold text-xs uppercase tracking-widest px-6 py-3.5 rounded-full shadow-gold-glow hover:scale-105 active:scale-95 transition-all duration-200 self-start sm:self-auto"
+            className="flex items-center gap-2.5 bg-[#D4AF37] hover:bg-[#F3E5AB] text-black font-bold text-xs uppercase tracking-wider px-6 py-3 rounded-xl transition-all duration-150 self-start sm:self-auto"
           >
             <Play className="w-4 h-4 fill-black text-black" />
             <span>Play Vault</span>

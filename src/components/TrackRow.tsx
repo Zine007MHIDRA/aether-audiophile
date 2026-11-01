@@ -55,11 +55,20 @@ export function TrackRow({
   return (
     <div
       onClick={handleRowClick}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          handleRowClick();
+        }
+      }}
+      tabIndex={0}
+      role="button"
+      aria-label={`Play ${track.title} by ${track.artist}`}
       onContextMenu={handleContextMenu}
-      className={`group flex items-center justify-between px-3 py-2.5 rounded-xl transition cursor-pointer select-none text-xs ${
+      className={`group flex items-center justify-between px-3 py-2.5 rounded-xl transition cursor-pointer select-none text-xs focus-visible:ring-2 focus-visible:ring-[#D4AF37] focus-visible:outline-none ${
         isCurrent
-          ? "bg-gradient-to-r from-[#D4AF37]/15 via-[#D4AF37]/5 to-transparent border border-[#D4AF37]/30 shadow-[inset_3px_0_0_#D4AF37]"
-          : "border border-transparent hover:bg-aether-elevated/70 hover:border-aether-border/50"
+          ? "bg-[#D4AF37]/10 border border-[#D4AF37]/30"
+          : "border border-transparent hover:bg-white/5 hover:border-white/10"
       }`}
     >
       {/* Left: Index / Equalizer & Track Details */}

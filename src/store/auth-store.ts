@@ -112,7 +112,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     if (isBlockedDomain) {
       return {
         error:
-          "Please use a real email domain (e.g. @gmail.com or @mailinator.com) — Supabase blocks @example.com",
+          "Please use a real email domain (e.g. @gmail.com or @mailinator.com): Supabase blocks @example.com",
       };
     }
 
@@ -173,7 +173,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     if (isBlockedDomain) {
       return {
         error:
-          "Please use a real email domain (e.g. @gmail.com or @mailinator.com) — Supabase blocks @example.com",
+          "Please use a real email domain (e.g. @gmail.com or @mailinator.com): Supabase blocks @example.com",
       };
     }
 
@@ -308,7 +308,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     if (isBlockedDomain) {
       return {
         error:
-          "Please use a real email domain (e.g. @gmail.com or @mailinator.com) — Supabase blocks @example.com",
+          "Please use a real email domain (e.g. @gmail.com or @mailinator.com): Supabase blocks @example.com",
       };
     }
 

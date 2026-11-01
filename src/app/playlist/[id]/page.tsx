@@ -7,7 +7,6 @@ import {
   Play,
   Trash2,
   Clock,
-  Sparkles,
   Compass,
   Edit3,
   Download,
@@ -294,9 +293,8 @@ export default function PlaylistPage() {
           {/* Details */}
           <div className="flex flex-col gap-1 sm:gap-2 max-w-xl">
             <div className="flex items-center gap-2">
-              <span className="flex items-center gap-1.5 text-aether-gold text-[10px] font-mono tracking-widest uppercase">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>Custom Playlist</span>
+              <span className="text-[#D4AF37] text-xs font-semibold tracking-wider uppercase">
+                Custom Playlist
               </span>
 
               {/* Cloud Sync Status Pill */}

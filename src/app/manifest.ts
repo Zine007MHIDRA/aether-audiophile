@@ -2,7 +2,7 @@ import { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Aether — Audiophile Streaming",
+    name: "Aether: Audiophile Streaming",
     short_name: "Aether",
     description: "High-fidelity, zero-storage music player for discerning listeners",
     start_url: "/",

@@ -19,7 +19,7 @@ import { AccountSecurityModal } from "@/components/AccountSecurityModal";
 import { AppIntroSplash } from "@/components/AppIntroSplash";
 
 export const metadata: Metadata = {
-  title: "Aether — Audiophile Music",
+  title: "Aether: Audiophile Music",
   description: "Minimalist, zero-storage high-fidelity music player with cloud sync",
   applicationName: "Aether",
   appleWebApp: {
@@ -37,8 +37,6 @@ export const viewport: Viewport = {
   themeColor: "#060709",
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
 };
 
 export default function RootLayout({

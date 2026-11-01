@@ -59,11 +59,11 @@ export function Sidebar() {
   }, [playlists, syncStatus, startBackgroundSync]);
 
   return (
-    <aside className="hidden md:flex w-64 bg-aether-dark/95 border border-aether-border/40 rounded-2xl flex-col p-4 select-none justify-between shadow-2xl backdrop-blur-xl shrink-0">
+    <aside className="hidden md:flex w-64 bg-[#0B0D13] border border-white/10 rounded-2xl flex-col p-4 select-none justify-between shadow-2xl shrink-0">
       <div className="flex flex-col gap-6 overflow-hidden">
         {/* Brand Header */}
         <div className="flex items-center gap-3.5 px-2 pt-2">
-          <div className="w-10 h-10 rounded-xl overflow-hidden shadow-gold-glow border border-aether-gold/30 bg-aether-elevated shrink-0">
+          <div className="w-10 h-10 rounded-xl overflow-hidden border border-white/10 bg-aether-elevated shrink-0">
             <img
               src="/branding/aether-logo.jpg"
               alt="Aether"
@@ -74,8 +74,8 @@ export function Sidebar() {
             <span className="text-white font-extrabold text-base tracking-[0.25em] uppercase">
               Aether
             </span>
-            <span className="text-[10px] text-aether-gold font-mono tracking-widest uppercase">
-              Hi-Fi Studio
+            <span className="text-[10px] text-[#D4AF37] font-semibold tracking-wider uppercase">
+              Audio Studio
             </span>
           </div>
         </div>
@@ -87,10 +87,10 @@ export function Sidebar() {
           </span>
           <Link
             href="/"
-            className={`flex items-center gap-3.5 px-3 py-2.5 rounded-xl font-medium text-xs tracking-wider transition-all duration-200 ${
+            className={`flex items-center gap-3.5 px-3 py-2.5 rounded-xl font-medium text-xs tracking-wider transition-all duration-150 ${
               pathname === "/"
-                ? "text-aether-gold bg-aether-gold-glow border border-aether-gold/20 shadow-sm"
-                : "text-aether-subdued hover:text-white hover:bg-aether-elevated/60"
+                ? "text-[#D4AF37] bg-white/10 border border-[#D4AF37]/30"
+                : "text-aether-subdued hover:text-white hover:bg-white/5"
             }`}
           >
             <Compass className="w-4 h-4" />
@@ -98,10 +98,10 @@ export function Sidebar() {
           </Link>
           <Link
             href="/search"
-            className={`flex items-center gap-3.5 px-3 py-2.5 rounded-xl font-medium text-xs tracking-wider transition-all duration-200 ${
+            className={`flex items-center gap-3.5 px-3 py-2.5 rounded-xl font-medium text-xs tracking-wider transition-all duration-150 ${
               pathname === "/search"
-                ? "text-aether-gold bg-aether-gold-glow border border-aether-gold/20 shadow-sm"
-                : "text-aether-subdued hover:text-white hover:bg-aether-elevated/60"
+                ? "text-[#D4AF37] bg-white/10 border border-[#D4AF37]/30"
+                : "text-aether-subdued hover:text-white hover:bg-white/5"
             }`}
           >
             <Search className="w-4 h-4" />
@@ -109,10 +109,10 @@ export function Sidebar() {
           </Link>
           <Link
             href="/collection/tracks"
-            className={`flex items-center justify-between px-3 py-2.5 rounded-xl font-medium text-xs tracking-wider transition-all duration-200 ${
+            className={`flex items-center justify-between px-3 py-2.5 rounded-xl font-medium text-xs tracking-wider transition-all duration-150 ${
               pathname === "/collection/tracks"
-                ? "text-aether-gold bg-aether-gold-glow border border-aether-gold/20 shadow-sm"
-                : "text-aether-subdued hover:text-white hover:bg-aether-elevated/60"
+                ? "text-[#D4AF37] bg-white/10 border border-[#D4AF37]/30"
+                : "text-aether-subdued hover:text-white hover:bg-white/5"
             }`}
           >
             <div className="flex items-center gap-3.5">
@@ -120,7 +120,7 @@ export function Sidebar() {
               <span>Vault</span>
             </div>
             {likedCount > 0 && (
-              <span className="text-[10px] font-mono bg-aether-elevated px-2 py-0.5 rounded-full border border-aether-border/60 text-aether-gold">
+              <span className="text-[10px] font-mono bg-white/10 px-2 py-0.5 rounded-md border border-white/10 text-[#D4AF37]">
                 {likedCount}
               </span>
             )}

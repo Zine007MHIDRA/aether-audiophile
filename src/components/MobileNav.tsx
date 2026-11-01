@@ -13,9 +13,9 @@ export function MobileNav() {
   const { user, openAuthModal, openSecurityModal, signOut } = useAuthStore();
 
   return (
-    <header className="md:hidden flex items-center justify-between px-4 py-2.5 bg-aether-dark/95 border-b border-aether-border/40 backdrop-blur-xl shrink-0 z-30 select-none">
+    <header className="md:hidden flex items-center justify-between px-4 py-2.5 bg-[#0B0D13] border-b border-white/10 shrink-0 z-30 select-none">
       <Link href="/" className="flex items-center gap-2">
-        <div className="w-7 h-7 rounded-lg overflow-hidden border border-aether-gold/30 bg-aether-elevated shrink-0">
+        <div className="w-7 h-7 rounded-lg overflow-hidden border border-white/10 bg-aether-elevated shrink-0">
           <img
             src="/branding/aether-logo.jpg"
             alt="Aether"
@@ -32,7 +32,7 @@ export function MobileNav() {
           href="/"
           className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-medium transition ${
             pathname === "/"
-              ? "text-aether-gold bg-aether-gold-glow"
+              ? "text-[#D4AF37] bg-white/10"
               : "text-aether-subdued hover:text-white"
           }`}
         >
@@ -43,7 +43,7 @@ export function MobileNav() {
           href="/search"
           className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-medium transition ${
             pathname === "/search"
-              ? "text-aether-gold bg-aether-gold-glow"
+              ? "text-[#D4AF37] bg-white/10"
               : "text-aether-subdued hover:text-white"
           }`}
         >
@@ -54,7 +54,7 @@ export function MobileNav() {
           href="/collection/tracks"
           className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-medium transition relative ${
             pathname === "/collection/tracks"
-              ? "text-aether-gold bg-aether-gold-glow"
+              ? "text-[#D4AF37] bg-white/10"
               : "text-aether-subdued hover:text-white"
           }`}
         >
