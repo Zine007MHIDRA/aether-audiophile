@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Who Needs Flowers When You Can Code Them? — For Fatima</title>
+  
+  <!-- Tailwind CSS & Google Fonts -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Fira+Code:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,400;1,600;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #05040a;
+      overflow: hidden;
+      font-family: 'Fira Code', monospace;
+      color: #f3f3f8;
+      touch-action: manipulation;
+    }
+
+    .font-cinzel {
+      font-family: 'Cinzel', serif;
+    }
+
+    .font-serif-title {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .font-mono-code {
+      font-family: 'Fira Code', monospace;
+    }
+
+    /* Ambient Celestial Romantic Vignette */
+    .bg-vignette {
+      background: radial-gradient(circle at 50% 46%, rgba(35, 16, 44, 0.6) 0%, rgba(12, 8, 20, 0.95) 68%, #030206 100%);
+    }
+
+    /* Subtle CRT Scanlines & Shimmer */
+    .scanlines {
+      background: linear-gradient(rgba(18, 16, 26, 0) 50%, rgba(0, 0, 0, 0.18) 50%);
+      background-size: 100% 4px;
+      pointer-events: none;
+    }
+
+    /* Frosted Luxury Glass UI Panels */
+    .glass-dock {
+      background: rgba(13, 9, 21, 0.78);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(245, 208, 97, 0.2);
+      box-shadow: 0 16px 45px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 240, 200, 0.12);
+    }
+
+    .glass-card {
+      background: rgba(18, 12, 28, 0.9);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      border: 1px solid rgba(245, 208, 97, 0.25);
+      box-shadow: 0 24px 65px rgba(0, 0, 0, 0.85), inset 0 0 20px rgba(245, 208, 97, 0.05);
+    }
+
+    /* Gold Buttons */
+    .btn-gold {
+      background: linear-gradient(135deg, #d4a340 0%, #f7d677 50%, #b88628 100%);
+      color: #120902;
+      font-weight: 600;
+      box-shadow: 0 4px 18px rgba(212, 163, 64, 0.35);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .btn-gold:hover {
+      box-shadow: 0 6px 26px rgba(247, 214, 119, 0.6);
+      transform: translateY(-1px) scale(1.02);
+    }
+    .btn-gold:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: all 0.25s ease;
+    }
+    .btn-ghost:hover {
+      background: rgba(245, 208, 97, 0.12);
+      border-color: rgba(245, 208, 97, 0.4);
+      color: #fce79f;
+    }
+
+    /* Glow Header */
+    @keyframes pulseGlow {
+      0%, 100% { text-shadow: 0 0 12px rgba(255, 182, 193, 0.6), 0 0 25px rgba(244, 63, 94, 0.4); }
+      50% { text-shadow: 0 0 22px rgba(255, 215, 0, 0.85), 0 0 35px rgba(236, 72, 153, 0.7); }
+    }
+    .glow-header {
+      animation: pulseGlow 4s ease-in-out infinite;
+    }
+
+    /* Lyric Subtitle Bar Glow */
+    @keyframes lyricFloat {
+      0% { opacity: 0; transform: translateY(6px) scale(0.96); }
+      20% { opacity: 1; transform: translateY(0) scale(1.02); }
+      80% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0.88; transform: translateY(-1px); }
+    }
+    .lyric-animate {
+      animation: lyricFloat 0.45s ease-out forwards;
+    }
+
+    /* Range Sliders */
+    input[type=range] {
+      accent-color: #f59e0b;
+    }
+    input:focus {
+      outline: none;
+    }
+  </style>
+</head>
+<body class="w-screen h-screen relative bg-vignette text-gray-200">
+
+  <!-- Interactive Botanical Code Canvas -->
+  <canvas id="gardenCanvas" class="absolute inset-0 w-full h-full z-0 cursor-pointer"></canvas>
+
+  <!-- Scanlines & Ambient Grain Texture -->
+  <div class="scanlines absolute inset-0 z-10 pointer-events-none opacity-25"></div>
+
+  <!-- Header Overlay with Viral Dedication -->
+  <header class="absolute top-3 sm:top-5 inset-x-0 z-20 flex flex-col items-center text-center px-4 pointer-events-none transition-all duration-500">
+    <div class="inline-block pointer-events-auto">
+      <h1 class="font-serif-title italic text-2xl sm:text-4xl md:text-5xl font-bold tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-pink-200 via-rose-100 to-amber-200 drop-shadow-lg">
+        Who needs flowers
+      </h1>
+      <h2 class="font-serif-title italic text-xl sm:text-3xl md:text-4xl font-normal text-rose-300/90 mt-0.5 sm:mt-1">
+        when <span class="font-bold underline decoration-rose-400/60 decoration-wavy decoration-1 underline-offset-4 text-white glow-header">you</span> can code them?
+      </h2>
+      <div class="font-cinzel tracking-[0.28em] text-[11px] sm:text-xs text-pink-300/80 mt-1.5 flex items-center justify-center gap-2">
+        <span class="w-8 h-[1px] bg-gradient-to-r from-transparent to-pink-400"></span>
+        <span id="dedicationTitle">SPECIALLY CRAFTED FOR FATIMA</span>
+        <span class="w-8 h-[1px] bg-gradient-to-l from-transparent to-pink-400"></span>
+      </div>
+    </div>
+
+    <!-- Real-time Romantic Lyric Subtitle Bar -->
+    <div class="mt-2.5 sm:mt-3 pointer-events-none">
+      <div id="lyricContainer" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/60 border border-rose-500/30 backdrop-blur-md shadow-[0_0_20px_rgba(244,63,94,0.25)]">
+        <span class="text-rose-400 text-sm animate-pulse">♪</span>
+        <span id="lyricText" class="font-serif-title italic text-sm sm:text-base font-semibold text-rose-100 tracking-wide">
+          Tap anywhere to play note &bull; "Can't Help Falling in Love"
+        </span>
+        <span class="text-rose-400 text-sm animate-pulse">♪</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Top-Right Luxury Utility Actions -->
+  <div class="absolute top-4 right-4 z-30 flex items-center gap-2">
+    <button id="openLetterBtn" class="btn-ghost px-3 py-1.5 rounded-full text-xs font-cinzel tracking-wider flex items-center gap-1.5 text-amber-200 shadow-lg" title="Open Love Letter">
+      <span>✉</span>
+      <span class="hidden sm:inline">LETTER</span>
+    </button>
+    <button id="exportCardBtn" class="btn-ghost px-3 py-1.5 rounded-full text-xs font-cinzel tracking-wider flex items-center gap-1.5 text-amber-200 shadow-lg" title="Export Postcard Image">
+      <span>📸</span>
+      <span class="hidden sm:inline">CAPTURE</span>
+    </button>
+    <button id="shareLinkBtn" class="btn-ghost px-3 py-1.5 rounded-full text-xs font-cinzel tracking-wider flex items-center gap-1.5 text-amber-200 shadow-lg" title="Copy Personalized Link">
+      <span>🔗</span>
+      <span class="hidden sm:inline">SHARE</span>
+    </button>
+  </div>
+
+  <!-- Interactive Controls Toolbar (Floating Bottom) -->
+  <footer class="absolute bottom-3 sm:bottom-5 inset-x-0 z-30 flex justify-center px-3 pointer-events-none">
+    <div class="glass-dock pointer-events-auto rounded-2xl p-2.5 sm:p-3 max-w-2xl w-full flex flex-col gap-2.5 shadow-2xl transition-all">
+      
+      <!-- Top Row: Name Editor & Music Mode Switch -->
+      <div class="flex flex-col sm:flex-row items-center gap-2 w-full">
+        <!-- Name Input -->
+        <div class="flex items-center bg-black/55 border border-white/10 rounded-xl px-3 py-1.5 w-full sm:w-auto flex-1 focus-within:border-amber-400/60 transition-colors">
+          <span class="text-amber-400 text-[11px] font-bold mr-2 tracking-wider font-cinzel">FOR:</span>
+          <input 
+            id="nameInput" 
+            type="text" 
+            maxlength="16" 
+            value="FATIMA" 
+            spellcheck="false"
+            placeholder="ENTER NAME..." 
+            class="bg-transparent text-xs sm:text-sm font-bold tracking-widest text-amber-200 uppercase w-full placeholder-gray-500/80 font-mono-code"
+            title="Type any name to weave it into every flower, leaf, and stem"
+          />
+        </div>
+
+        <!-- Serenade / Auto Play Toggle -->
+        <div class="flex items-center gap-1.5 w-full sm:w-auto">
+          <button 
+            id="serenadeBtn" 
+            class="btn-gold flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-1.5 rounded-xl text-xs font-cinzel tracking-wide shadow-md active:scale-95"
+            title="Auto-play the song serenade note-by-note">
+            <span id="serenadeIcon">▶</span>
+            <span id="serenadeLabel">Auto Serenade</span>
+          </button>
+
+          <!-- Breeze Animation Trigger -->
+          <button 
+            id="breezeBtn"
+            class="btn-ghost flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs text-rose-200 transition active:scale-95"
+            title="Send a gust of wind through the code bouquet">
+            <span>🌸</span>
+            <span>Breeze</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom Row: Bloom Slider, Palettes & Volume -->
+      <div class="flex items-center justify-between gap-3 text-xs text-gray-300 pt-1 border-t border-white/5 flex-wrap sm:flex-nowrap">
+        
+        <!-- Interactive Bloom Scrubber -->
+        <div class="flex items-center gap-2 flex-1 min-w-[170px]">
+          <span class="text-amber-300 text-[11px] font-mono-code flex items-center gap-1 cursor-pointer" id="bloomReplayBtn" title="Replay Bloom">
+            ↺ Bloom:
+          </span>
+          <input 
+            id="bloomSlider" 
+            type="range" 
+            min="0" 
+            max="1" 
+            step="0.01" 
+            value="1" 
+            class="w-full h-1 bg-white/10 rounded-lg cursor-pointer"
+            title="Scrub to watch every character of FATIMA bloom into lilies"
+          />
+          <span id="bloomPercent" class="text-[10px] text-gray-400 font-mono w-7 text-right">100%</span>
+        </div>
+
+        <!-- Botanical Palette Selectors -->
+        <div class="flex items-center gap-1.5">
+          <span class="text-[10px] text-gray-400 font-cinzel hidden sm:inline">PALETTE:</span>
+          <button data-palette="ruby" class="palette-btn w-5 h-5 rounded-full bg-rose-600 ring-2 ring-amber-400 transition transform hover:scale-110 shadow" title="Imperial Ruby"></button>
+          <button data-palette="blush" class="palette-btn w-5 h-5 rounded-full bg-pink-400 hover:ring-2 ring-amber-400 transition transform hover:scale-110 shadow" title="Silken Blush"></button>
+          <button data-palette="amber" class="palette-btn w-5 h-5 rounded-full bg-amber-400 hover:ring-2 ring-amber-400 transition transform hover:scale-110 shadow" title="Warm Amber"></button>
+          <button data-palette="moonlight" class="palette-btn w-5 h-5 rounded-full bg-purple-500 hover:ring-2 ring-amber-400 transition transform hover:scale-110 shadow" title="Moonlit Lavender"></button>
+        </div>
+
+        <!-- Volume Control -->
+        <div class="flex items-center gap-1.5 pl-2 border-l border-white/10">
+          <button id="muteBtn" class="text-gray-300 hover:text-amber-300 text-xs transition" title="Mute/Unmute">🔊</button>
+          <input id="volumeSlider" type="range" min="0" max="1" step="0.05" value="0.7" class="w-12 h-1 bg-white/10 rounded-lg cursor-pointer">
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Love Letter Modal -->
+  <div id="letterModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300">
+    <div class="glass-card max-w-lg w-full rounded-2xl p-6 sm:p-8 flex flex-col gap-4 text-center relative transform scale-95 transition-transform duration-300">
+      <button id="closeLetterBtn" class="absolute top-4 right-4 text-gray-400 hover:text-white text-lg">✕</button>
+      
+      <div class="w-12 h-12 mx-auto rounded-full bg-gradient-to-tr from-amber-500 to-rose-500 flex items-center justify-center text-xl shadow-lg">
+        ✉
+      </div>
+
+      <h3 class="font-serif-title italic text-2xl font-bold text-amber-200">A Celestial Keepsake</h3>
+      <p id="letterRecipient" class="font-cinzel text-xs tracking-widest text-rose-300 uppercase">For Fatima</p>
+
+      <textarea id="letterContent" rows="5" class="bg-black/40 border border-white/15 rounded-xl p-3 text-sm text-gray-200 font-serif-title focus:border-amber-400 transition leading-relaxed resize-none">Every letter of this garden spells your name. Like a melody coded in starlight, these blooming lilies whisper a timeless serenade — crafted with love, code, and celestial light.</textarea>
+
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="saveLetterBtn" class="btn-gold px-5 py-2 rounded-xl text-xs font-cinzel tracking-wider">Save Dedication</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Toast -->
+  <div id="toast" class="fixed bottom-24 z-50 px-4 py-2 bg-black/85 border border-amber-400/40 rounded-full text-xs font-cinzel text-amber-200 shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300 left-1/2 -translate-x-1/2">
+    Personalized Link Copied ♥
+  </div>
+
+  <!-- JavaScript Engine -->
+  <script>
+    // --- Celestial Acoustic Music Box ("Can't Help Falling in Love") ---
+    const SONG_MELODY = [
+      { note: 'C4', freq: 261.63, lyric: "Wise", bass: 130.81, chord: [261.63, 329.63, 392.00], beat: 1.2 },
+      { note: 'E4', freq: 329.63, lyric: "men", bass: 130.81, chord: [261.63, 329.63, 392.00], beat: 1.0 },
+      { note: 'G4', freq: 392.00, lyric: "say", bass: 130.81, chord: [261.63, 392.00, 523.25], beat: 1.6 },
+      { note: 'G4', freq: 392.00, lyric: "only", bass: 164.81, chord: [196.00, 246.94, 329.63], beat: 1.0 },
+      { note: 'A4', freq: 440.00, lyric: "fools", bass: 174.61, chord: [220.00, 261.63, 349.23], beat: 1.5 },
+      { note: 'F4', freq: 349.23, lyric: "rush", bass: 174.61, chord: [220.00, 261.63, 349.23], beat: 1.2 },
+      { note: 'E4', freq: 329.63, lyric: "in", bass: 130.81, chord: [261.63, 329.63, 392.00], beat: 2.2 },
+      { note: 'D4', freq: 293.66, lyric: "...", bass: 146.83, chord: [220.00, 293.66, 369.99], beat: 0.8 },
+      { note: 'E4', freq: 329.63, lyric: "but", bass: 130.81, chord: [261.63, 329.63, 392.00], beat: 1.0 },
+      { note: 'F4', freq: 349.23, lyric: "I", bass: 174.61, chord: [220.00, 261.63, 349.23], beat: 1.2 },
+      { note: 'G4', freq: 392.00, lyric: "can't", bass: 130.81, chord: [261.63, 329.63, 392.00], beat: 1.5 },
+      { note: 'A4', freq: 440.00, lyric: "help", bass: 174.61, chord: [220.00, 261.63, 349.23], beat: 1.6 },
+      { note: 'G4', freq: 392.00, lyric: "falling", bass: 196.00, chord: [246.94, 293.66, 392.00], beat: 1.4 },
+      { note: 'F4', freq: 349.23, lyric: "in", bass: 174.61, chord: [220.00, 261.63, 349.23], beat: 1.0 },
+      { note: 'E4', freq: 329.63, lyric: "love", bass: 130.81, chord: [261.63, 329.63, 392.00], beat: 2.0 },
+      { note: 'D4', freq: 293.66, lyric: "with", bass: 146.83, chord: [220.00, 293.66, 369.99], beat: 1.2 },
+      { note: 'C4', freq: 261.63, lyric: "you,", bass: 130.81, chord: [261.63, 329.63, 523.25], beat: 1.8 },
+      { note: 'C5', freq: 523.25, lyric: "you, Fatima ♥", bass: 130.81, chord: [261.63, 329.63, 523.25], beat: 3.5 }
+    ];
+
+    class CelestialMusicBox {
+      constructor() {
+        this.ctx = null;
+        this.masterGain = null;
+        this.delayNode = null;
+        this.noteIndex = 0;
+        this.volume = 0.7;
+        this.isMuted = false;
+        this.isAutoPlaying = false;
+      }
+
+      init() {
+        if (this.ctx) return;
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        this.ctx = new AudioContext();
+
+        this.masterGain = this.ctx.createGain();
+        this.masterGain.gain.setValueAtTime(this.volume, this.ctx.currentTime);
+
+        this.delayNode = this.ctx.createDelay();
+        this.delayNode.delayTime.value = 0.28;
+        const feedback = this.ctx.createGain();
+        feedback.gain.value = 0.32;
+
+        this.delayNode.connect(feedback);
+        feedback.connect(this.delayNode);
+        this.delayNode.connect(this.masterGain);
+
+        this.masterGain.connect(this.ctx.destination);
+      }
+
+      setVolume(val) {
+        this.volume = parseFloat(val);
+        if (this.masterGain && !this.isMuted) {
+          this.masterGain.gain.setValueAtTime(this.volume, this.ctx.currentTime);
+        }
+      }
+
+      toggleMute() {
+        this.isMuted = !this.isMuted;
+        if (this.masterGain) {
+          this.masterGain.gain.setValueAtTime(this.isMuted ? 0 : this.volume, this.ctx.currentTime);
+        }
+        return this.isMuted;
+      }
+
+      playTone(freq, timeOffset = 0, gainLevel = 0.35, duration = 2.0, isBass = false) {
+        if (!this.ctx || this.isMuted) return;
+        try {
+          const t = this.ctx.currentTime + timeOffset;
+          const osc1 = this.ctx.createOscillator();
+          const gain1 = this.ctx.createGain();
+          let osc2 = null, gain2 = null;
+
+          if (isBass) {
+            osc1.type = 'triangle';
+            osc1.frequency.setValueAtTime(freq, t);
+          } else {
+            osc1.type = 'sine';
+            osc1.frequency.setValueAtTime(freq, t);
+            osc2 = this.ctx.createOscillator();
+            osc2.type = 'triangle';
+            osc2.frequency.setValueAtTime(freq * 2.002, t);
+          }
+
+          gain1.gain.setValueAtTime(0.0001, t);
+          gain1.gain.exponentialRampToValueAtTime(gainLevel, t + 0.008);
+          gain1.gain.exponentialRampToValueAtTime(0.0001, t + duration);
+
+          osc1.connect(gain1);
+          if (osc2) {
+            gain2 = this.ctx.createGain();
+            gain2.gain.setValueAtTime(gainLevel * 0.35, t);
+            gain2.gain.exponentialRampToValueAtTime(0.0001, t + duration * 0.5);
+            osc2.connect(gain2);
+            gain2.connect(gain1);
+            osc2.start(t);
+            osc2.stop(t + duration);
+          }
+
+          gain1.connect(this.masterGain);
+          gain1.connect(this.delayNode);
+
+          osc1.start(t);
+          osc1.stop(t + duration + 0.1);
+        } catch (e) {}
+      }
+
+      nextNote() {
+        const item = SONG_MELODY[this.noteIndex % SONG_MELODY.length];
+        this.playTone(item.freq, 0, 0.32, 2.0, false);
+
+        if (item.bass) {
+          this.playTone(item.bass, 0.015, 0.19, 2.4, true);
+        }
+
+        if (item.chord) {
+          item.chord.forEach((f, idx) => {
+            if (Math.abs(f - item.freq) > 8) {
+              this.playTone(f, 0.04 + idx * 0.035, 0.1, 1.4, false);
+            }
+          });
+        }
+
+        const currentLyric = item.lyric;
+        const currentBeat = item.beat;
+        this.noteIndex = (this.noteIndex + 1) % SONG_MELODY.length;
+        return { lyric: currentLyric, beat: currentBeat };
+      }
+    }
+
+    const musicBox = new CelestialMusicBox();
+
+    // --- Botanical Color Themes ---
+    const PALETTES = {
+      crimsonRed: {
+        base: [225, 29, 72],       // Rose 600
+        tip: [251, 113, 133],      // Rose 400
+        throat: [136, 19, 55],     // Deep Ruby
+        stamen: [245, 158, 11]     // Golden Pollen
+      },
+      goldenAmber: {
+        base: [234, 179, 8],       // Yellow 500
+        tip: [254, 240, 138],      // Sun Yellow
+        throat: [180, 83, 9],      // Warm Rust
+        stamen: [217, 119, 6]
+      },
+      blushPink: {
+        base: [244, 114, 182],     // Soft Blossom Pink
+        tip: [253, 232, 240],      // Off-white pink
+        throat: [157, 23, 77],     // Dark Berry
+        stamen: [251, 146, 60]
+      },
+      royalViolet: {
+        base: [168, 85, 247],      // Royal Purple
+        tip: [216, 180, 254],      // Lilac
+        throat: [88, 28, 135],     // Deep Velvet
+        stamen: [234, 179, 8]
+      },
+      ivoryPeach: {
+        base: [254, 215, 170],     // Warm Peach
+        tip: [255, 247, 237],      // Pure Ivory White
+        throat: [194, 65, 12],     // Warm Cinnamon
+        stamen: [249, 115, 22]
+      },
+      ribbonGold: {
+        base: [251, 191, 36],
+        tip: [254, 243, 199],
+        throat: [180, 83, 9]
+      }
+    };
+
+    const ASCII_DECORATORS = ['✦', '♥', '✿', '*', '+', '•', '♪', '♫'];
+
+    let activePaletteKey = 'ruby';
+    let currentRecipientName = "FATIMA";
+
+    // --- Canvas & Rendering Setup ---
+    const canvas = document.getElementById('gardenCanvas');
+    const ctx = canvas.getContext('2d');
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+
+    let bloomProgress = 1.0;
+    let isAutoBlooming = false;
+    let autoBloomStartTime = 0;
+    const AUTO_BLOOM_DURATION = 3200;
+
+    // Point cloud storing the ASCII code bouquet
+    let bouquetPoints = [];
+
+    // Interactive Particles & Life
+    const fireflies = [];
+    const driftingPetals = [];
+    const soundRipples = [];
+    const floatingNotes = [];
+
+    // Math Helpers
+    function lerp(a, b, t) { return a + (b - a) * t; }
+    function easeOutBack(t) {
+      const c1 = 1.70158;
+      const c3 = c1 + 1;
+      return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+    }
+    function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
+
+    // --- Firefly Particle System ---
+    function initFireflies() {
+      fireflies.length = 0;
+      const count = 42;
+      for (let i = 0; i < count; i++) {
+        fireflies.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.7,
+          vy: (Math.random() - 0.5) * 0.5,
+          radius: Math.random() * 2.2 + 1.2,
+          pulse: Math.random() * Math.PI * 2,
+          pulseSpeed: Math.random() * 0.03 + 0.015,
+          hue: Math.random() < 0.75 ? 48 : 340
+        });
+      }
+    }
+
+    // --- Spawn Drifting Velvet Petals ---
+    function spawnDriftingPetal(originX, originY) {
+      if (driftingPetals.length > 35) return;
+      driftingPetals.push({
+        x: originX !== undefined ? originX : (Math.random() * width * 0.6 + width * 0.2),
+        y: originY !== undefined ? originY : (Math.random() * height * 0.4 + height * 0.2),
+        vx: (Math.random() - 0.5) * 1.8 + 0.3,
+        vy: Math.random() * 1.6 + 0.8,
+        angle: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 0.04,
+        scale: Math.random() * 0.35 + 0.35,
+        alpha: 1.0,
+        decay: Math.random() * 0.006 + 0.004,
+        swayPhase: Math.random() * Math.PI * 2,
+        char: currentRecipientName[Math.floor(Math.random() * currentRecipientName.length)] || '✿'
+      });
+    }
+
+    // --- Sound Ripples & Floating Glyphs ---
+    function triggerSoundRipple(x, y) {
+      soundRipples.push({
+        x: x,
+        y: y,
+        radius: 10,
+        maxRadius: Math.min(width, height) * 0.35,
+        alpha: 0.9,
+        color: 'rgba(247, 214, 119, 0.7)'
+      });
+
+      const symbols = ['♪', '♫', '♥', '✦', '✿'];
+      const cleanName = currentRecipientName.replace(/\s+/g, '') || "FATIMA";
+      for (let i = 0; i < 4; i++) {
+        const char = Math.random() < 0.55 ? symbols[Math.floor(Math.random() * symbols.length)] : cleanName[Math.floor(Math.random() * cleanName.length)];
+        floatingNotes.push({
+          x: x + (Math.random() - 0.5) * 45,
+          y: y + (Math.random() - 0.5) * 30,
+          vx: (Math.random() - 0.5) * 2,
+          vy: -Math.random() * 2.5 - 1.2,
+          char: char,
+          alpha: 1.0,
+          size: Math.floor(Math.random() * 8) + 16,
+          color: Math.random() < 0.5 ? '#fde68a' : '#fbcfe8'
+        });
+      }
+    }
+
+    // --- Resize Canvas ---
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      canvas.style.width = width + 'px';
+      canvas.style.height = height + 'px';
+
+      ctx.scale(dpr, dpr);
+      initFireflies();
+    }
+    window.addEventListener('resize', resize);
+
+    // ==================== ASCII / CODE BOUQUET GENERATOR ====================
+    // Woven with FATIMA across every flower petal, leaf, stem, and ribbon
+    function generateBouquetData() {
+      bouquetPoints = [];
+      const cleanName = currentRecipientName.replace(/\s+/g, '') || "FATIMA";
+      let nameCharCursor = 0;
+
+      function getNextChar() {
+        // Interweave name characters with romantic decorators (exact original implementation)
+        if (Math.random() < 0.18) {
+          return ASCII_DECORATORS[Math.floor(Math.random() * ASCII_DECORATORS.length)];
+        }
+        const char = cleanName[nameCharCursor % cleanName.length];
+        nameCharCursor++;
+        return char;
+      }
+
+      // Palette selector helper according to active theme
+      function getPalette(role) {
+        if (activePaletteKey === 'blush') {
+          return role === 'centerHeart' ? PALETTES.crimsonRed : PALETTES.blushPink;
+        }
+        if (activePaletteKey === 'amber') {
+          return role === 'centerHeart' ? PALETTES.goldenAmber : PALETTES.ivoryPeach;
+        }
+        if (activePaletteKey === 'moonlight') {
+          return role === 'centerHeart' ? PALETTES.royalViolet : PALETTES.blushPink;
+        }
+        // Default Ruby / Multi-tone harmony
+        switch (role) {
+          case 'topCrown': return PALETTES.crimsonRed;
+          case 'upperLeft': return PALETTES.blushPink;
+          case 'upperRight': return PALETTES.royalViolet;
+          case 'midUpper': return PALETTES.crimsonRed;
+          case 'leftFlank': return PALETTES.blushPink;
+          case 'rightFlank': return PALETTES.goldenAmber;
+          case 'lowerLeft': return PALETTES.goldenAmber;
+          case 'lowerRight': return PALETTES.crimsonRed;
+          case 'centerHeart': return PALETTES.ivoryPeach;
+          default: return PALETTES.crimsonRed;
+        }
+      }
+
+      // Build a detailed blooming Lily composed of FATIMA characters
+      function buildLily(cx, cy, scale, angleOffset, palette, bloomDelayFactor = 0) {
+        const petalCount = 6;
+        const petalLength = 82 * scale;
+        const maxPetalWidth = 24 * scale;
+
+        // 6 Curved Lily Tepals
+        for (let p = 0; p < petalCount; p++) {
+          const petalBaseAngle = angleOffset + (p * (Math.PI * 2 / petalCount));
+          const isOuterTepal = p % 2 === 1;
+          const pLength = isOuterTepal ? petalLength * 0.94 : petalLength;
+          const pWidth = isOuterTepal ? maxPetalWidth * 0.88 : maxPetalWidth;
+
+          for (let u = 0.08; u <= 1.0; u += 0.045) {
+            const curveArch = Math.sin(u * Math.PI) * 8 * scale;
+            const distFromCenter = u * pLength;
+            const widthProfile = Math.sin(Math.pow(u, 0.75) * Math.PI) * pWidth;
+            const lateralStep = 3.2;
+
+            for (let v = -widthProfile; v <= widthProfile; v += lateralStep) {
+              const normV = widthProfile > 0 ? Math.abs(v) / widthProfile : 0;
+              const actualAngle = petalBaseAngle + (v * 0.012) / scale;
+              const px = cx + Math.cos(actualAngle) * distFromCenter - Math.sin(actualAngle) * curveArch;
+              const py = cy + Math.sin(actualAngle) * distFromCenter * 0.88 + Math.cos(actualAngle) * curveArch;
+
+              // Color gradients (throat -> base -> tip)
+              let r, g, b;
+              if (u < 0.28) {
+                const t = u / 0.28;
+                r = lerp(palette.throat[0], palette.base[0], t);
+                g = lerp(palette.throat[1], palette.base[1], t);
+                b = lerp(palette.throat[2], palette.base[2], t);
+              } else {
+                const t = (u - 0.28) / 0.72;
+                r = lerp(palette.base[0], palette.tip[0], t);
+                g = lerp(palette.base[1], palette.tip[1], t);
+                b = lerp(palette.base[2], palette.tip[2], t);
+              }
+
+              // Lily freckles / papillae speckles near the throat
+              if (u > 0.15 && u < 0.48 && normV < 0.65 && Math.random() < 0.22) {
+                r = Math.max(0, palette.throat[0] - 25);
+                g = 10;
+                b = Math.max(0, palette.throat[2] - 15);
+              }
+
+              // Petal central highlight vein
+              if (Math.abs(v) < lateralStep * 0.8) {
+                r = Math.min(255, r + 25);
+                g = Math.min(255, g + 25);
+                b = Math.min(255, b + 25);
+              }
+
+              bouquetPoints.push({
+                originX: px,
+                originY: py,
+                x: px,
+                y: py,
+                r: Math.round(r),
+                g: Math.round(g),
+                b: Math.round(b),
+                flowerCenterX: cx,
+                flowerCenterY: cy,
+                char: getNextChar(),
+                classicChar: ASCII_DECORATORS[Math.floor(Math.random() * ASCII_DECORATORS.length)],
+                type: 'petal',
+                distFromFlower: distFromCenter,
+                bloomDelay: bloomDelayFactor + (u * 0.25),
+                swayWeight: (py + 260) / 450
+              });
+            }
+          }
+        }
+
+        // Stamens & Golden Pollen Anthers
+        for (let s = 0; s < 6; s++) {
+          const stamenAngle = angleOffset + (s * (Math.PI * 2 / 6)) + 0.3;
+          const stamenLen = petalLength * 0.52;
+          for (let st = 0.15; st <= 1.0; st += 0.08) {
+            const sx = cx + Math.cos(stamenAngle) * (stamenLen * st);
+            const sy = cy + Math.sin(stamenAngle) * (stamenLen * st * 0.9) - (Math.sin(st * Math.PI) * 7 * scale);
+            const isTip = st >= 0.88;
+
+            bouquetPoints.push({
+              originX: sx,
+              originY: sy,
+              x: sx,
+              y: sy,
+              r: isTip ? palette.stamen[0] : 230,
+              g: isTip ? palette.stamen[1] : 240,
+              b: isTip ? palette.stamen[2] : 180,
+              flowerCenterX: cx,
+              flowerCenterY: cy,
+              char: isTip ? '✦' : getNextChar(),
+              classicChar: isTip ? '●' : ':',
+              type: 'stamen',
+              distFromFlower: stamenLen * st,
+              bloomDelay: bloomDelayFactor + 0.35,
+              swayWeight: (sy + 260) / 450
+            });
+          }
+        }
+      }
+
+      // Elegant curving emerald leaves composed of FATIMA characters
+      function buildLeaf(startX, startY, ctrlX, ctrlY, endX, endY, maxWidth) {
+        const steps = 38;
+        for (let i = 0; i <= steps; i++) {
+          const t = i / steps;
+          const bx = (1 - t) * (1 - t) * startX + 2 * (1 - t) * t * ctrlX + t * t * endX;
+          const by = (1 - t) * (1 - t) * startY + 2 * (1 - t) * t * ctrlY + t * t * endY;
+          const w = Math.sin(t * Math.PI) * maxWidth;
+          for (let j = -w; j <= w; j += 3.2) {
+            const nx = -(ctrlY - startY) * 0.015;
+            const ny = (ctrlX - startX) * 0.015;
+            const len = Math.hypot(nx, ny) || 1;
+            const lx = bx + (nx / len) * j;
+            const ly = by + (ny / len) * j;
+
+            bouquetPoints.push({
+              originX: lx,
+              originY: ly,
+              x: lx,
+              y: ly,
+              r: Math.round(lerp(22, 52, t)),
+              g: Math.round(lerp(140, 210, 1 - Math.abs(j) / (w + 0.1))),
+              b: Math.round(lerp(45, 95, t)),
+              flowerCenterX: startX,
+              flowerCenterY: startY,
+              char: getNextChar(),
+              classicChar: '•',
+              type: 'leaf',
+              distFromFlower: t * 100,
+              bloomDelay: t * 0.2,
+              swayWeight: (ly + 260) / 450
+            });
+          }
+        }
+      }
+
+      // Bouquet Stems meeting at bottom ribbon tie
+      function buildStems(origins, tiePointX, tiePointY) {
+        origins.forEach(([fx, fy]) => {
+          const steps = 34;
+          for (let i = 0; i <= steps; i++) {
+            const t = i / steps;
+            const sx = lerp(fx, tiePointX, t) + Math.sin(t * Math.PI) * (fx * 0.15);
+            const sy = lerp(fy, tiePointY, t);
+
+            for (let thick = -2.5; thick <= 2.5; thick += 2.2) {
+              bouquetPoints.push({
+                originX: sx + thick,
+                originY: sy,
+                x: sx + thick,
+                y: sy,
+                r: Math.round(lerp(25, 45, t)),
+                g: Math.round(lerp(120, 175, t)),
+                b: Math.round(lerp(35, 60, t)),
+                flowerCenterX: tiePointX,
+                flowerCenterY: tiePointY,
+                char: getNextChar(),
+                classicChar: '|',
+                type: 'stem',
+                distFromFlower: 0,
+                bloomDelay: 0.05,
+                swayWeight: (sy + 260) / 450 * 0.35
+              });
+            }
+          }
+        });
+
+        // Lower stems extending below tie
+        for (let st = 0; st < 16; st++) {
+          const offsetX = (st - 8) * 3.8;
+          for (let y = tiePointY; y <= tiePointY + 65; y += 4.5) {
+            const t = (y - tiePointY) / 65;
+            bouquetPoints.push({
+              originX: tiePointX + offsetX + (offsetX * t * 0.35),
+              originY: y,
+              x: tiePointX + offsetX,
+              y: y,
+              r: 30,
+              g: Math.round(lerp(130, 80, t)),
+              b: 40,
+              flowerCenterX: tiePointX,
+              flowerCenterY: tiePointY,
+              char: getNextChar(),
+              classicChar: '|',
+              type: 'stem',
+              distFromFlower: 0,
+              bloomDelay: 0,
+              swayWeight: 0.1
+            });
+          }
+        }
+      }
+
+      // Satin Bow & Dangling Ribbons composed of FATIMA characters
+      function buildRibbon(tieX, tieY) {
+        for (let side = -1; side <= 1; side += 2) {
+          for (let a = 0; a < Math.PI * 2; a += 0.16) {
+            const rx = tieX + side * (Math.cos(a) * 36 + 18);
+            const ry = tieY + Math.sin(a) * 14;
+            bouquetPoints.push({
+              originX: rx,
+              originY: ry,
+              x: rx,
+              y: ry,
+              r: PALETTES.ribbonGold.base[0],
+              g: PALETTES.ribbonGold.base[1],
+              b: PALETTES.ribbonGold.base[2],
+              flowerCenterX: tieX,
+              flowerCenterY: tieY,
+              char: getNextChar(),
+              classicChar: '∞',
+              type: 'ribbon',
+              distFromFlower: 0,
+              bloomDelay: 0.15,
+              swayWeight: 0.15
+            });
+          }
+        }
+
+        for (let side = -1; side <= 1; side += 2) {
+          for (let t = 0; t <= 1; t += 0.05) {
+            const tx = tieX + (side * 12) + (side * t * 24) + Math.sin(t * 5) * 6;
+            const ty = tieY + (t * 70);
+            bouquetPoints.push({
+              originX: tx,
+              originY: ty,
+              x: tx,
+              y: ty,
+              r: PALETTES.ribbonGold.base[0],
+              g: PALETTES.ribbonGold.base[1],
+              b: PALETTES.ribbonGold.base[2],
+              flowerCenterX: tieX,
+              flowerCenterY: tieY,
+              char: getNextChar(),
+              classicChar: '~',
+              type: 'ribbon',
+              distFromFlower: 0,
+              bloomDelay: 0.2,
+              swayWeight: 0.2
+            });
+          }
+        }
+      }
+
+      // --- ASSEMBLE COMPLETE COMPOSITION ---
+      const tieX = 0;
+      const tieY = 180;
+
+      // 1. Surrounding Emerald Foliage
+      buildLeaf(-30, 100, -140, 80, -170, 150, 15);
+      buildLeaf(-20, 80, -165, 0, -180, 80, 17);
+      buildLeaf(-10, 40, -180, -70, -160, 20, 16);
+      buildLeaf(30, 100, 140, 80, 170, 150, 15);
+      buildLeaf(20, 80, 165, 0, 180, 80, 17);
+      buildLeaf(10, 40, 180, -70, 160, 20, 16);
+      buildLeaf(-12, -70, -110, -145, -95, -190, 12);
+      buildLeaf(12, -70, 110, -145, 95, -190, 12);
+
+      // 2. All 9 Blooming Lilies (The tall green stalks NOW BLOOM as well!)
+      const flowerOrigins = [
+        [0, -215],   // 0. Top Center Crown Lily (on the tall center stalk!)
+        [-65, -175], // 1. Upper-Left Lily (on the tall left stalk!)
+        [65, -175],  // 2. Upper-Right Lily (on the tall right stalk!)
+        [0, -100],   // 3. Mid-Upper Lily
+        [-88, -48],  // 4. Left Flank Lily
+        [88, -42],   // 5. Right Flank Lily
+        [-72, 65],   // 6. Lower-Left Lily
+        [72, 68],    // 7. Lower-Right Lily
+        [0, 12]      // 8. Centerpiece Heart Lily
+      ];
+
+      // 3. Stems connecting all 9 blooming lilies to the tie point
+      buildStems(flowerOrigins, tieX, tieY);
+
+      // 4. Build all 9 Lilies composed of FATIMA characters
+      buildLily(0, -215, 1.05, -Math.PI / 2, getPalette('topCrown'), 0.04);
+      buildLily(-65, -175, 0.98, -Math.PI * 0.68, getPalette('upperLeft'), 0.08);
+      buildLily(65, -175, 0.98, -Math.PI * 0.32, getPalette('upperRight'), 0.08);
+      buildLily(0, -100, 1.08, -Math.PI / 2, getPalette('midUpper'), 0.12);
+      buildLily(-88, -48, 0.98, -Math.PI * 0.72, getPalette('leftFlank'), 0.16);
+      buildLily(88, -42, 0.98, -Math.PI * 0.28, getPalette('rightFlank'), 0.18);
+      buildLily(-72, 65, 0.92, Math.PI * 0.85, getPalette('lowerLeft'), 0.22);
+      buildLily(72, 68, 0.94, Math.PI * 0.18, getPalette('lowerRight'), 0.24);
+      buildLily(0, 12, 1.18, -Math.PI / 2 + 0.2, getPalette('centerHeart'), 0.28);
+
+      // 5. Satin Ribbon
+      buildRibbon(tieX, tieY);
+    }
+
+    // --- Render Ribbon Plaque Dedicated to Fatima ---
+    function renderNameBadge(ctx, time) {
+      ctx.save();
+      const badgeY = 185;
+      const pulse = Math.sin(time * 3) * 0.2 + 0.8;
+
+      const cleanName = (currentRecipientName || "FATIMA").toUpperCase().trim();
+      const badgeText = `✦  FOR ${cleanName}  ✦`;
+      ctx.font = 'bold 12.5px "Cinzel", "Fira Code", monospace';
+      const textWidth = ctx.measureText(badgeText).width;
+      const padX = 22;
+      const padY = 9;
+
+      // Dark translucent glass backing
+      ctx.fillStyle = 'rgba(12, 8, 20, 0.92)';
+      ctx.strokeStyle = `rgba(251, 191, 36, ${0.45 * pulse + 0.35})`;
+      ctx.lineWidth = 1.6;
+      
+      const rectX = -textWidth / 2 - padX;
+      const rectY = badgeY - 10 - padY / 2;
+      const rectW = textWidth + padX * 2;
+      const rectH = 20 + padY;
+      const radius = 6;
+
+      ctx.beginPath();
+      ctx.roundRect(rectX, rectY, rectW, rectH, radius);
+      ctx.fill();
+      ctx.stroke();
+
+      // Gold inner pinstripe
+      ctx.strokeStyle = 'rgba(254, 240, 138, 0.25)';
+      ctx.lineWidth = 0.8;
+      ctx.beginPath();
+      ctx.roundRect(rectX + 2.5, rectY + 2.5, rectW - 5, rectH - 5, radius - 1);
+      ctx.stroke();
+
+      // Golden Typography
+      ctx.fillStyle = '#fef08a';
+      ctx.shadowColor = 'rgba(251, 191, 36, 0.95)';
+      ctx.shadowBlur = 12 * pulse;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(badgeText, 0, badgeY - 0.5);
+
+      ctx.restore();
+    }
+
+    // ==================== MAIN RENDER LOOP ====================
+    function animate(timestamp) {
+      // Celestial night backdrop with motion trail
+      ctx.fillStyle = 'rgba(5, 4, 10, 0.42)';
+      ctx.fillRect(0, 0, width, height);
+
+      const time = timestamp * 0.002;
+
+      // Handle Auto Bloom
+      if (isAutoBlooming) {
+        const elapsed = timestamp - autoBloomStartTime;
+        const progress = Math.min(1.0, elapsed / AUTO_BLOOM_DURATION);
+        bloomProgress = easeOutCubic(progress);
+
+        const slider = document.getElementById('bloomSlider');
+        const percentLabel = document.getElementById('bloomPercent');
+        if (slider) slider.value = bloomProgress;
+        if (percentLabel) percentLabel.textContent = `${Math.round(bloomProgress * 100)}%`;
+
+        if (progress >= 1.0) isAutoBlooming = false;
+      }
+
+      // 1. Draw Wandering Bioluminescent Fireflies
+      for (let i = 0; i < fireflies.length; i++) {
+        const f = fireflies[i];
+        f.x += f.vx + Math.sin(time + f.pulse) * 0.5;
+        f.y += f.vy + Math.cos(time + f.pulse) * 0.4;
+        f.pulse += f.pulseSpeed;
+
+        if (f.x < 0) f.x = width;
+        if (f.x > width) f.x = 0;
+        if (f.y < 0) f.y = height;
+        if (f.y > height) f.y = 0;
+
+        const alpha = Math.abs(Math.sin(f.pulse)) * 0.8 + 0.2;
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
+        ctx.fillStyle = f.hue === 48 ? `rgba(254, 240, 138, ${alpha})` : `rgba(253, 164, 175, ${alpha})`;
+        ctx.shadowColor = f.hue === 48 ? '#fef08a' : '#f43f5e';
+        ctx.shadowBlur = 14;
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // 2. Draw Expanding Tap Sound Ripples
+      for (let r = soundRipples.length - 1; r >= 0; r--) {
+        const rip = soundRipples[r];
+        rip.radius += 5.2;
+        rip.alpha -= 0.016;
+        if (rip.alpha <= 0 || rip.radius >= rip.maxRadius) {
+          soundRipples.splice(r, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(rip.x, rip.y, rip.radius, 0, Math.PI * 2);
+        ctx.strokeStyle = rip.color.replace('0.7', rip.alpha.toFixed(2));
+        ctx.lineWidth = 2.4;
+        ctx.shadowColor = rip.color;
+        ctx.shadowBlur = 12;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 3. Draw Floating Musical Glyphs
+      for (let n = floatingNotes.length - 1; n >= 0; n--) {
+        const fn = floatingNotes[n];
+        fn.x += fn.vx;
+        fn.y += fn.vy;
+        fn.alpha -= 0.018;
+        if (fn.alpha <= 0) {
+          floatingNotes.splice(n, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.globalAlpha = fn.alpha;
+        ctx.fillStyle = fn.color;
+        ctx.font = `bold ${fn.size}px "Fira Code", monospace`;
+        ctx.shadowColor = fn.color;
+        ctx.shadowBlur = 10;
+        ctx.fillText(fn.char, fn.x, fn.y);
+        ctx.restore();
+      }
+
+      // 4. Draw Drifting Falling Velvet Petals with FATIMA characters
+      for (let p = driftingPetals.length - 1; p >= 0; p--) {
+        const dp = driftingPetals[p];
+        dp.x += dp.vx + Math.sin(time * 2 + dp.swayPhase) * 0.8;
+        dp.y += dp.vy;
+        dp.angle += dp.rotSpeed;
+        dp.alpha -= dp.decay;
+
+        if (dp.alpha <= 0 || dp.y > height + 50) {
+          driftingPetals.splice(p, 1);
+          continue;
+        }
+
+        ctx.save();
+        ctx.translate(dp.x, dp.y);
+        ctx.rotate(dp.angle);
+        ctx.globalAlpha = dp.alpha;
+        ctx.font = 'bold 16px "Fira Code", monospace';
+        ctx.fillStyle = '#f43f5e';
+        ctx.shadowColor = '#f43f5e';
+        ctx.shadowBlur = 8;
+        ctx.fillText(dp.char, 0, 0);
+        ctx.restore();
+      }
+
+      // ==================== 5. RENDER THE FATIMA CODE BOUQUET ====================
+      const centerX = width / 2;
+      const centerY = height < 700 ? height * 0.52 : height * 0.49;
+      const baseScale = Math.min(width / 480, height / 760);
+      const bouquetScale = Math.max(0.68, Math.min(1.28, baseScale));
+
+      ctx.save();
+      ctx.translate(centerX, centerY);
+      ctx.scale(bouquetScale, bouquetScale);
+
+      ctx.font = 'bold 9.5px "Fira Code", monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      const totalPoints = bouquetPoints.length;
+      for (let i = 0; i < totalPoints; i++) {
+        const pt = bouquetPoints[i];
+
+        // Bloom interpolation based on bloomProgress slider
+        let ptBloom = 1.0;
+        if (bloomProgress < 1.0) {
+          const ptStart = pt.bloomDelay;
+          if (bloomProgress < ptStart) continue;
+          const localProgress = Math.min(1.0, (bloomProgress - ptStart) / 0.45);
+          ptBloom = easeOutBack(localProgress);
+        }
+
+        const bloomedX = pt.flowerCenterX + (pt.originX - pt.flowerCenterX) * ptBloom;
+        const bloomedY = pt.flowerCenterY + (pt.originY - pt.flowerCenterY) * ptBloom;
+
+        // Harmonic wind sway physics
+        const swayAmp = pt.swayWeight * 14;
+        const swayOffset = Math.sin(time + bloomedY * 0.012 + bloomedX * 0.004) * swayAmp;
+
+        const renderX = bloomedX + swayOffset;
+        const renderY = bloomedY;
+
+        ctx.fillStyle = `rgb(${pt.r}, ${pt.g}, ${pt.b})`;
+
+        // Ambient glowing highlights on petals
+        if (i % 21 === 0 && pt.type === 'petal') {
+          ctx.shadowColor = `rgba(${pt.r}, ${pt.g}, ${pt.b}, 0.85)`;
+          ctx.shadowBlur = 6;
+        } else {
+          ctx.shadowBlur = 0;
+        }
+
+        ctx.fillText(pt.char, renderX, renderY);
+      }
+
+      // 6. Render Gold Satin Ribbon Plaque
+      renderNameBadge(ctx, time);
+
+      ctx.restore();
+
+      requestAnimationFrame(animate);
+    }
+
+    // --- Interactive Tap & Serenade Trigger ---
+    function triggerFloralTap(screenX, screenY) {
+      const res = musicBox.nextNote();
+      updateLyricDisplay(res.lyric);
+
+      const tapX = screenX !== undefined ? screenX : width / 2;
+      const tapY = screenY !== undefined ? screenY : height / 2;
+
+      triggerSoundRipple(tapX, tapY);
+      spawnDriftingPetal(tapX, tapY);
+      spawnDriftingPetal(tapX + (Math.random() - 0.5) * 60, tapY + (Math.random() - 0.5) * 60);
+    }
+
+    function updateLyricDisplay(text) {
+      const lyricText = document.getElementById('lyricText');
+      const lyricContainer = document.getElementById('lyricContainer');
+      if (lyricText && lyricContainer) {
+        lyricText.textContent = `"${text}"`;
+        lyricContainer.classList.remove('lyric-animate');
+        void lyricContainer.offsetWidth; // trigger reflow
+        lyricContainer.classList.add('lyric-animate');
+      }
+    }
+
+    // Auto Serenade Loop
+    function startAutoSerenade() {
+      musicBox.isAutoPlaying = true;
+      document.getElementById('serenadeIcon').textContent = '⏸';
+      document.getElementById('serenadeLabel').textContent = 'Pause Serenade';
+      document.getElementById('serenadeBtn').classList.add('ring-2', 'ring-amber-300');
+
+      function step() {
+        if (!musicBox.isAutoPlaying) return;
+        const res = musicBox.nextNote();
+        updateLyricDisplay(res.lyric);
+
+        const autoX = width / 2 + (Math.random() - 0.5) * (width * 0.35);
+        const autoY = height / 2 + (Math.random() - 0.5) * (height * 0.35);
+        triggerSoundRipple(autoX, autoY);
+        spawnDriftingPetal(autoX, autoY);
+
+        const delay = (res.beat || 1.2) * 580;
+        setTimeout(step, delay);
+      }
+      step();
+    }
+
+    function stopAutoSerenade() {
+      musicBox.isAutoPlaying = false;
+      document.getElementById('serenadeIcon').textContent = '▶';
+      document.getElementById('serenadeLabel').textContent = 'Auto Serenade';
+      document.getElementById('serenadeBtn').classList.remove('ring-2', 'ring-amber-300');
+    }
+
+    function startAutoBloom() {
+      bloomProgress = 0;
+      isAutoBlooming = true;
+      autoBloomStartTime = performance.now();
+    }
+
+    // ==================== EVENT LISTENERS ====================
+    canvas.addEventListener('pointerdown', (e) => {
+      musicBox.init();
+      triggerFloralTap(e.clientX, e.clientY);
+    });
+
+    const serenadeBtn = document.getElementById('serenadeBtn');
+    serenadeBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      musicBox.init();
+      if (musicBox.isAutoPlaying) {
+        stopAutoSerenade();
+      } else {
+        startAutoSerenade();
+      }
+    });
+
+    const breezeBtn = document.getElementById('breezeBtn');
+    breezeBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      for (let i = 0; i < 8; i++) {
+        setTimeout(() => {
+          spawnDriftingPetal(width * 0.2 + Math.random() * width * 0.6, height * 0.3);
+        }, i * 120);
+      }
+      musicBox.playTone(880, 0, 0.2, 1.2);
+    });
+
+    const bloomSlider = document.getElementById('bloomSlider');
+    const bloomPercent = document.getElementById('bloomPercent');
+    bloomSlider.addEventListener('input', (e) => {
+      isAutoBlooming = false;
+      bloomProgress = parseFloat(e.target.value);
+      bloomPercent.textContent = `${Math.round(bloomProgress * 100)}%`;
+    });
+
+    const bloomReplayBtn = document.getElementById('bloomReplayBtn');
+    bloomReplayBtn.addEventListener('click', () => {
+      startAutoBloom();
+    });
+
+    const volumeSlider = document.getElementById('volumeSlider');
+    volumeSlider.addEventListener('input', (e) => {
+      musicBox.setVolume(e.target.value);
+    });
+
+    const muteBtn = document.getElementById('muteBtn');
+    muteBtn.addEventListener('click', () => {
+      const isMuted = musicBox.toggleMute();
+      muteBtn.textContent = isMuted ? '🔇' : '🔊';
+    });
+
+    // Real-time Name Input: Immediately re-weaves the entire bouquet
+    const nameInput = document.getElementById('nameInput');
+    const dedicationTitle = document.getElementById('dedicationTitle');
+    const letterRecipient = document.getElementById('letterRecipient');
+    nameInput.addEventListener('input', (e) => {
+      currentRecipientName = e.target.value.toUpperCase().trim() || "FATIMA";
+      dedicationTitle.textContent = `SPECIALLY CRAFTED FOR ${currentRecipientName}`;
+      letterRecipient.textContent = `For ${currentRecipientName}`;
+      generateBouquetData();
+    });
+
+    // Palette Switchers
+    document.querySelectorAll('.palette-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        document.querySelectorAll('.palette-btn').forEach(b => b.classList.remove('ring-2', 'ring-amber-400'));
+        btn.classList.add('ring-2', 'ring-amber-400');
+        activePaletteKey = btn.dataset.palette;
+        generateBouquetData();
+        musicBox.playTone(783.99, 0, 0.25, 1.2);
+      });
+    });
+
+    // Love Letter Modal
+    const letterModal = document.getElementById('letterModal');
+    const openLetterBtn = document.getElementById('openLetterBtn');
+    const closeLetterBtn = document.getElementById('closeLetterBtn');
+    const saveLetterBtn = document.getElementById('saveLetterBtn');
+    const shareLinkBtn = document.getElementById('shareLinkBtn');
+    const exportCardBtn = document.getElementById('exportCardBtn');
+    const toast = document.getElementById('toast');
+
+    openLetterBtn.addEventListener('click', () => {
+      letterModal.classList.remove('opacity-0', 'pointer-events-none');
+      letterModal.querySelector('.glass-card').classList.remove('scale-95');
+      musicBox.playTone(659.25, 0, 0.2, 1.0);
+    });
+
+    closeLetterBtn.addEventListener('click', () => {
+      letterModal.classList.add('opacity-0', 'pointer-events-none');
+      letterModal.querySelector('.glass-card').classList.add('scale-95');
+    });
+
+    saveLetterBtn.addEventListener('click', () => {
+      letterModal.classList.add('opacity-0', 'pointer-events-none');
+      letterModal.querySelector('.glass-card').classList.add('scale-95');
+      showToast("Dedication note saved ♥");
+    });
+
+    // Shareable Deep Link Generator
+    shareLinkBtn.addEventListener('click', () => {
+      const name = encodeURIComponent(currentRecipientName);
+      const note = encodeURIComponent(document.getElementById('letterContent').value);
+      const url = `${window.location.origin}${window.location.pathname}#to=${name}&palette=${activePaletteKey}&note=${note}`;
+      
+      navigator.clipboard.writeText(url).then(() => {
+        showToast("Personalized gift link copied!");
+      }).catch(() => {
+        showToast("Link ready in address bar!");
+        window.location.hash = `to=${name}&palette=${activePaletteKey}`;
+      });
+      musicBox.playTone(880, 0, 0.25, 1.2);
+    });
+
+    // High-Res Postcard Capture & Download
+    exportCardBtn.addEventListener('click', () => {
+      const dataUrl = canvas.toDataURL('image/png');
+      const link = document.createElement('a');
+      link.download = `Code_Flowers_For_${currentRecipientName}.png`;
+      link.href = dataUrl;
+      link.click();
+      showToast("Botanical keepsake image downloaded!");
+      musicBox.playTone(1046.50, 0, 0.25, 1.4);
+    });
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'pointer-events-none');
+      }, 3000);
+    }
+
+    // Read URL Hash Parameters on Boot
+    function parseUrlHash() {
+      const hash = window.location.hash.substring(1);
+      if (!hash) return;
+      const params = new URLSearchParams(hash);
+      if (params.get('to')) {
+        currentRecipientName = decodeURIComponent(params.get('to')).toUpperCase();
+        nameInput.value = currentRecipientName;
+        dedicationTitle.textContent = `SPECIALLY CRAFTED FOR ${currentRecipientName}`;
+        letterRecipient.textContent = `For ${currentRecipientName}`;
+      }
+      if (params.get('palette')) {
+        activePaletteKey = params.get('palette');
+      }
+      if (params.get('note')) {
+        document.getElementById('letterContent').value = decodeURIComponent(params.get('note'));
+      }
+    }
+
+    // --- Boot Initialization ---
+    window.addEventListener('DOMContentLoaded', () => {
+      parseUrlHash();
+      resize();
+      generateBouquetData();
+      startAutoBloom();
+      requestAnimationFrame(animate);
+    });
+  </script>
+</body>
+</html>
