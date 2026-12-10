@@ -8,8 +8,6 @@ import {
   Clock,
   Plus,
   Trash2,
-  Sparkles,
-  Volume2,
   Disc,
 } from "lucide-react";
 import { useSleepTimerStore } from "@/store/sleep-timer-store";
@@ -68,33 +66,34 @@ export function SleepTimerModal() {
       />
 
       {/* Modal Dialog */}
-      <div className="relative z-10 w-full max-w-md rounded-3xl bg-zinc-950/95 border border-white/10 shadow-[0_25px_80px_rgba(0,0,0,0.95),0_0_1px_1px_rgba(212,175,55,0.25)] p-6 select-none animate-in zoom-in-95 duration-200 flex flex-col gap-5">
+      <div className="relative z-10 w-full max-w-md rounded-2xl bg-aether-dark border border-aether-border shadow-2xl p-6 select-none animate-in zoom-in-95 duration-200 flex flex-col gap-5">
         {/* Header */}
-        <div className="flex items-center justify-between pb-3 border-b border-white/10">
+        <div className="flex items-center justify-between pb-3 border-b border-aether-border">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-[#D4AF37]/15 border border-[#D4AF37]/35 flex items-center justify-center text-[#D4AF37] shadow-inner">
+            <div className="w-10 h-10 rounded-xl bg-aether-copper/15 border border-aether-copper/35 flex items-center justify-center text-aether-copper shadow-inner">
               <Moon className="w-5 h-5" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-sm font-bold text-white tracking-wide">
+                <h2 className="font-serif font-normal text-xl text-aether-text">
                   Sleep Timer
                 </h2>
                 {isActive && (
-                  <span className="text-[9px] font-mono px-2 py-0.5 rounded-full font-semibold border bg-[#D4AF37]/20 text-[#F3E5AB] border-[#D4AF37]/50 animate-pulse">
-                    {isFadingOut ? "FADING OUT" : "COUNTDOWN"}
+                  <span className="text-[10px] font-medium px-2 py-0.5 rounded-md border bg-aether-copper/20 text-aether-copper-bright border-aether-copper/45 animate-pulse">
+                    {isFadingOut ? "Fading out" : "Active"}
                   </span>
                 )}
               </div>
-              <p className="text-[11px] text-zinc-400 mt-0.5">
-                Gentle 10-Second Acoustic Attenuation
+              <p className="text-xs text-aether-subdued mt-0.5">
+                Gradual 10-second fade-out before pause
               </p>
             </div>
           </div>
 
           <button
             onClick={closeModal}
-            className="p-2 rounded-xl text-zinc-400 hover:text-white hover:bg-white/10 transition"
+            aria-label="Close Sleep Timer"
+            className="p-2 rounded-xl text-aether-subdued hover:text-aether-text hover:bg-aether-surface transition"
             title="Close (Esc)"
           >
             <X className="w-4 h-4" />
@@ -105,20 +104,18 @@ export function SleepTimerModal() {
         {isActive ? (
           <div className="flex flex-col items-center gap-4 py-3">
             {/* Countdown Clock Face */}
-            <div className="relative w-44 h-44 rounded-full border border-white/10 flex flex-col items-center justify-center bg-black/40 shadow-inner">
+            <div className="relative w-44 h-44 rounded-full border border-aether-border flex flex-col items-center justify-center bg-aether-black/50 shadow-inner">
               <div
-                className={`absolute inset-0 rounded-full border-2 border-[#D4AF37] ${
-                  isFadingOut
-                    ? "animate-ping opacity-30"
-                    : "shadow-[0_0_20px_rgba(212,175,55,0.25)]"
+                className={`absolute inset-0 rounded-full border-2 border-aether-copper ${
+                  isFadingOut ? "animate-ping opacity-30" : ""
                 }`}
               />
 
-              <Timer className="w-6 h-6 text-[#D4AF37] mb-1" />
-              <span className="text-3xl font-bold font-mono text-white tracking-tight tabular-nums">
+              <Timer className="w-6 h-6 text-aether-copper mb-1" />
+              <span className="text-3xl font-bold font-mono text-aether-text tracking-tight tabular-nums">
                 {formatCountdown(remainingSeconds)}
               </span>
-              <span className="text-[10px] font-mono text-zinc-400 uppercase tracking-widest mt-1">
+              <span className="text-[11px] text-aether-subdued mt-1">
                 {isFadingOut
                   ? "Fading volume out..."
                   : mode === "end_of_track"
@@ -131,15 +128,15 @@ export function SleepTimerModal() {
             <div className="flex items-center gap-3 w-full mt-2">
               <button
                 onClick={addFiveMinutes}
-                className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-2xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-white text-xs font-medium transition"
+                className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl bg-aether-surface hover:bg-aether-elevated border border-aether-border text-aether-text text-xs font-medium transition"
               >
-                <Plus className="w-3.5 h-3.5 text-[#D4AF37]" />
+                <Plus className="w-3.5 h-3.5 text-aether-copper" />
                 <span>Add 5 Min</span>
               </button>
 
               <button
                 onClick={cancelTimer}
-                className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-2xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 text-xs font-medium transition"
+                className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 text-xs font-medium transition"
               >
                 <Trash2 className="w-3.5 h-3.5" />
                 <span>Cancel Timer</span>
@@ -155,17 +152,17 @@ export function SleepTimerModal() {
                 <button
                   key={mins}
                   onClick={() => startMinutesTimer(mins)}
-                  className="flex items-center justify-between p-3.5 rounded-2xl bg-white/[0.03] hover:bg-[#D4AF37]/15 border border-white/5 hover:border-[#D4AF37]/40 text-left transition group"
+                  className="flex items-center justify-between p-3.5 rounded-xl bg-aether-surface hover:bg-aether-copper/15 border border-aether-border-subtle hover:border-aether-copper/45 text-left transition group"
                 >
                   <div className="flex flex-col">
-                    <span className="text-sm font-bold text-white group-hover:text-[#F3E5AB]">
-                      {mins} Minutes
+                    <span className="text-sm font-semibold text-aether-text group-hover:text-aether-copper-bright">
+                      <span className="font-mono tabular-nums">{mins}</span> Minutes
                     </span>
-                    <span className="text-[10px] text-zinc-500">
+                    <span className="text-[11px] text-aether-muted">
                       Standard Session
                     </span>
                   </div>
-                  <Clock className="w-4 h-4 text-zinc-500 group-hover:text-[#D4AF37] transition" />
+                  <Clock className="w-4 h-4 text-aether-muted group-hover:text-aether-copper transition" />
                 </button>
               ))}
             </div>
@@ -174,41 +171,41 @@ export function SleepTimerModal() {
             {currentTrack && (
               <button
                 onClick={startEndOfTrackTimer}
-                className="flex items-center justify-between p-3.5 rounded-2xl bg-gradient-to-r from-[#D4AF37]/15 via-[#D4AF37]/5 to-transparent border border-[#D4AF37]/35 hover:border-[#D4AF37]/60 text-left transition group"
+                className="flex items-center justify-between p-3.5 rounded-xl bg-aether-surface border border-aether-copper/35 hover:border-aether-copper/60 text-left transition group"
               >
                 <div className="flex items-center gap-3 min-w-0 pr-2">
-                  <div className="w-8 h-8 rounded-xl bg-[#D4AF37]/20 border border-[#D4AF37]/40 flex items-center justify-center text-[#D4AF37] shrink-0">
+                  <div className="w-8 h-8 rounded-lg bg-aether-copper/20 border border-aether-copper/40 flex items-center justify-center text-aether-copper shrink-0">
                     <Disc className="w-4 h-4" />
                   </div>
                   <div className="flex flex-col min-w-0">
-                    <span className="text-xs font-bold text-white truncate">
+                    <span className="text-xs font-semibold text-aether-text truncate">
                       End of Current Track
                     </span>
-                    <span className="text-[10px] text-[#F3E5AB] truncate mt-0.5">
-                      {currentTrack.title} ({formatCountdown(trackRemainingSec)}{" "}
+                    <span className="text-[11px] text-aether-copper-bright truncate mt-0.5">
+                      {currentTrack.title} (<span className="font-mono tabular-nums">{formatCountdown(trackRemainingSec)}</span>{" "}
                       left)
                     </span>
                   </div>
                 </div>
 
-                <span className="text-[10px] font-mono text-[#D4AF37] font-semibold uppercase shrink-0">
+                <span className="text-[11px] text-aether-copper-bright font-medium shrink-0">
                   Select
                 </span>
               </button>
             )}
 
             {/* Custom Minutes Slider */}
-            <div className="p-3.5 rounded-2xl bg-white/[0.02] border border-white/5 flex flex-col gap-2.5">
+            <div className="p-3.5 rounded-xl bg-aether-surface border border-aether-border-subtle flex flex-col gap-2.5">
               <div className="flex items-center justify-between text-xs">
-                <span className="text-zinc-400 font-medium">Custom Time</span>
-                <span className="text-white font-mono font-bold text-sm text-[#F3E5AB]">
+                <span className="text-aether-subdued font-medium">Custom Time</span>
+                <span className="font-mono font-bold text-sm text-aether-copper-bright tabular-nums">
                   {customMinutes} min
                 </span>
               </div>
 
-              <div className="relative flex items-center w-full h-1.5 bg-zinc-800 rounded-full">
+              <div className="relative flex items-center w-full h-1.5 bg-aether-highlight rounded-full">
                 <div
-                  className="h-full bg-gradient-to-r from-[#C5A059] to-[#F3E5AB] rounded-full pointer-events-none"
+                  className="h-full bg-gradient-to-r from-aether-copper-deep via-aether-copper to-aether-copper-bright rounded-full pointer-events-none"
                   style={{
                     width: `${((customMinutes - 5) / (120 - 5)) * 100}%`,
                   }}
@@ -220,13 +217,14 @@ export function SleepTimerModal() {
                   step={5}
                   value={customMinutes}
                   onChange={(e) => setCustomMinutes(parseInt(e.target.value, 10))}
+                  aria-label="Custom timer minutes"
                   className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
                 />
               </div>
 
               <button
                 onClick={() => startMinutesTimer(customMinutes)}
-                className="mt-1 w-full py-2.5 rounded-xl bg-[#D4AF37] hover:bg-[#F3E5AB] text-black font-semibold text-xs tracking-wider uppercase transition shadow-md"
+                className="mt-1 w-full py-2.5 rounded-xl bg-aether-copper hover:bg-aether-copper-bright text-[#0B0A09] font-semibold text-xs transition shadow-sm"
               >
                 Start {customMinutes} Min Timer
               </button>
@@ -235,11 +233,10 @@ export function SleepTimerModal() {
         )}
 
         {/* Acoustic Protection Note */}
-        <div className="pt-3 border-t border-white/10 flex items-start gap-2.5 text-[10px] text-zinc-500 font-mono">
-          <Sparkles className="w-3.5 h-3.5 text-[#D4AF37] shrink-0 mt-0.5" />
+        <div className="pt-3 border-t border-aether-border flex items-start gap-2.5 text-[11px] text-aether-muted">
+          <Clock className="w-3.5 h-3.5 text-aether-copper shrink-0 mt-0.5" />
           <span>
-            Aether automatically attenuates playback over 10 seconds before
-            pausing to eliminate abrupt audio cuts and prevent acoustic shock.
+            Playback fades out smoothly over 10 seconds before pausing to avoid abrupt audio cuts.
           </span>
         </div>
       </div>

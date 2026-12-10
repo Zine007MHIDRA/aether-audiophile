@@ -188,9 +188,9 @@ export function TrackContextMenu() {
       {/* Toast Feedback Notification */}
       {toastMessage && (
         <div className="fixed top-6 left-1/2 -translate-x-1/2 z-[100] animate-in fade-in slide-in-from-top-4 duration-200 pointer-events-none">
-          <div className="flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-zinc-950/95 border border-[#D4AF37]/40 text-[#F3E5AB] text-xs font-medium shadow-[0_10px_30px_rgba(0,0,0,0.8),0_0_20px_rgba(212,175,55,0.2)] backdrop-blur-xl">
-            <div className="w-4 h-4 rounded-full bg-[#D4AF37]/20 border border-[#D4AF37]/50 flex items-center justify-center shrink-0">
-              <Check className="w-2.5 h-2.5 text-[#D4AF37]" />
+          <div className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-aether-surface border border-aether-copper/45 text-aether-copper-bright text-xs font-medium shadow-2xl">
+            <div className="w-4 h-4 rounded-full bg-aether-copper/20 border border-aether-copper/50 flex items-center justify-center shrink-0">
+              <Check className="w-2.5 h-2.5 text-aether-copper" />
             </div>
             <span>{toastMessage}</span>
           </div>
@@ -205,11 +205,11 @@ export function TrackContextMenu() {
             top: `${adjustedPos.y}px`,
             left: `${adjustedPos.x}px`,
           }}
-          className="fixed z-[90] w-60 rounded-2xl bg-zinc-950/95 backdrop-blur-2xl border border-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.85),0_0_1px_1px_rgba(230,194,128,0.15)] py-2 text-xs select-none animate-in fade-in zoom-in-95 duration-150"
+          className="fixed z-[90] w-60 rounded-2xl bg-aether-surface border border-aether-border shadow-2xl py-2 text-xs select-none animate-in fade-in zoom-in-95 duration-150"
         >
           {/* Header Preview */}
-          <div className="flex items-center gap-3 px-3.5 py-2 mb-1.5 border-b border-white/10">
-            <div className="w-9 h-9 rounded-lg overflow-hidden bg-aether-elevated shrink-0 border border-white/10">
+          <div className="flex items-center gap-3 px-3.5 py-2 mb-1.5 border-b border-aether-border">
+            <div className="w-9 h-9 rounded-lg overflow-hidden bg-aether-elevated shrink-0 border border-aether-border">
               <img
                 src={getHighResThumbnail(track.thumbnail, track.id)}
                 alt={track.title}
@@ -217,10 +217,10 @@ export function TrackContextMenu() {
               />
             </div>
             <div className="flex flex-col min-w-0 pr-1">
-              <span className="font-semibold text-white truncate text-xs">
+              <span className="font-semibold text-aether-text truncate text-xs">
                 {track.title}
               </span>
-              <span className="text-zinc-400 text-[11px] truncate">
+              <span className="text-aether-subdued text-[11px] truncate">
                 {track.artist}
               </span>
             </div>
@@ -230,37 +230,37 @@ export function TrackContextMenu() {
           <div className="flex flex-col px-1.5 space-y-0.5">
             <button
               onClick={handlePlayNow}
-              className="flex items-center gap-2.5 w-full px-2.5 py-2 rounded-xl text-zinc-300 hover:text-white hover:bg-white/10 transition text-left"
+              className="flex items-center gap-2.5 w-full px-2.5 py-2 rounded-xl text-aether-subdued hover:text-aether-text hover:bg-aether-elevated transition text-left"
             >
-              <Play className="w-3.5 h-3.5 fill-[#D4AF37] text-[#D4AF37]" />
+              <Play className="w-3.5 h-3.5 fill-aether-copper text-aether-copper" />
               <span>Play Now</span>
             </button>
 
             <button
               onClick={handlePlayNext}
-              className="flex items-center gap-2.5 w-full px-2.5 py-2 rounded-xl text-zinc-300 hover:text-white hover:bg-white/10 transition text-left"
+              className="flex items-center gap-2.5 w-full px-2.5 py-2 rounded-xl text-aether-subdued hover:text-aether-text hover:bg-aether-elevated transition text-left"
             >
-              <CornerDownRight className="w-3.5 h-3.5 text-zinc-400" />
+              <CornerDownRight className="w-3.5 h-3.5 text-aether-muted" />
               <span>Play Next</span>
             </button>
 
             <button
               onClick={handleAddToQueue}
-              className="flex items-center gap-2.5 w-full px-2.5 py-2 rounded-xl text-zinc-300 hover:text-white hover:bg-white/10 transition text-left"
+              className="flex items-center gap-2.5 w-full px-2.5 py-2 rounded-xl text-aether-subdued hover:text-aether-text hover:bg-aether-elevated transition text-left"
             >
-              <ListPlus className="w-3.5 h-3.5 text-zinc-400" />
+              <ListPlus className="w-3.5 h-3.5 text-aether-muted" />
               <span>Add to Queue</span>
             </button>
 
             <button
               onClick={handleToggleVault}
-              className="flex items-center gap-2.5 w-full px-2.5 py-2 rounded-xl text-zinc-300 hover:text-white hover:bg-white/10 transition text-left"
+              className="flex items-center gap-2.5 w-full px-2.5 py-2 rounded-xl text-aether-subdued hover:text-aether-text hover:bg-aether-elevated transition text-left"
             >
               <Bookmark
                 className={`w-3.5 h-3.5 ${
                   isLiked
-                    ? "fill-[#D4AF37] text-[#D4AF37]"
-                    : "text-zinc-400"
+                    ? "fill-aether-copper text-aether-copper"
+                    : "text-aether-muted"
                 }`}
               />
               <span>{isLiked ? "Remove from The Vault" : "Save to The Vault"}</span>
@@ -275,13 +275,13 @@ export function TrackContextMenu() {
               <button
                 type="button"
                 onClick={() => setShowPlaylistSubmenu((prev) => !prev)}
-                className="flex items-center justify-between w-full px-2.5 py-2 rounded-xl text-zinc-300 hover:text-white hover:bg-white/10 transition text-left"
+                className="flex items-center justify-between w-full px-2.5 py-2 rounded-xl text-aether-subdued hover:text-aether-text hover:bg-aether-elevated transition text-left"
               >
                 <div className="flex items-center gap-2.5">
-                  <FolderPlus className="w-3.5 h-3.5 text-zinc-400" />
+                  <FolderPlus className="w-3.5 h-3.5 text-aether-muted" />
                   <span>Add to Playlist</span>
                 </div>
-                <ChevronRight className="w-3.5 h-3.5 text-zinc-500" />
+                <ChevronRight className="w-3.5 h-3.5 text-aether-muted" />
               </button>
 
               {/* Nested Playlist Submenu */}
@@ -290,18 +290,18 @@ export function TrackContextMenu() {
                   style={{
                     left: openSubmenuLeft ? "-228px" : "228px",
                   }}
-                  className="absolute top-0 w-56 rounded-2xl bg-zinc-950/95 backdrop-blur-2xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.85)] p-1.5 flex flex-col gap-0.5 max-h-60 overflow-y-auto animate-in fade-in duration-100 z-10"
+                  className="absolute top-0 w-56 rounded-2xl bg-aether-surface border border-aether-border shadow-2xl p-1.5 flex flex-col gap-0.5 max-h-60 overflow-y-auto animate-in fade-in duration-100 z-10"
                 >
                   <button
                     onClick={handleCreateNewPlaylist}
-                    className="flex items-center gap-2 w-full px-2.5 py-1.5 rounded-lg text-xs text-[#D4AF37] hover:bg-[#D4AF37]/15 transition font-medium text-left"
+                    className="flex items-center gap-2 w-full px-2.5 py-1.5 rounded-lg text-xs text-aether-copper-bright hover:bg-aether-copper/15 transition font-medium text-left"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>New Playlist...</span>
                   </button>
 
                   {playlists.length > 0 && (
-                    <div className="h-px bg-white/10 my-1" />
+                    <div className="h-px bg-aether-border my-1" />
                   )}
 
                   {playlists.map((pl) => (
@@ -310,9 +310,9 @@ export function TrackContextMenu() {
                       onClick={() =>
                         handleAddToSpecificPlaylist(pl.id, pl.name)
                       }
-                      className="flex items-center gap-2 w-full px-2.5 py-1.5 rounded-lg text-xs text-zinc-300 hover:text-white hover:bg-white/10 transition text-left truncate"
+                      className="flex items-center gap-2 w-full px-2.5 py-1.5 rounded-lg text-xs text-aether-subdued hover:text-aether-text hover:bg-aether-elevated transition text-left truncate"
                     >
-                      <ListMusic className="w-3.5 h-3.5 text-zinc-500 shrink-0" />
+                      <ListMusic className="w-3.5 h-3.5 text-aether-muted shrink-0" />
                       <span className="truncate">{pl.name}</span>
                     </button>
                   ))}
@@ -320,21 +320,21 @@ export function TrackContextMenu() {
               )}
             </div>
 
-            <div className="h-px bg-white/10 my-1" />
+            <div className="h-px bg-aether-border my-1" />
 
             <button
               onClick={handleGoToArtist}
-              className="flex items-center gap-2.5 w-full px-2.5 py-2 rounded-xl text-zinc-300 hover:text-white hover:bg-white/10 transition text-left"
+              className="flex items-center gap-2.5 w-full px-2.5 py-2 rounded-xl text-aether-subdued hover:text-aether-text hover:bg-aether-elevated transition text-left"
             >
-              <User className="w-3.5 h-3.5 text-zinc-400" />
+              <User className="w-3.5 h-3.5 text-aether-muted" />
               <span>Go to Artist</span>
             </button>
 
             <button
               onClick={handleCopyShareLink}
-              className="flex items-center gap-2.5 w-full px-2.5 py-2 rounded-xl text-zinc-300 hover:text-white hover:bg-white/10 transition text-left"
+              className="flex items-center gap-2.5 w-full px-2.5 py-2 rounded-xl text-aether-subdued hover:text-aether-text hover:bg-aether-elevated transition text-left"
             >
-              <Link2 className="w-3.5 h-3.5 text-zinc-400" />
+              <Link2 className="w-3.5 h-3.5 text-aether-muted" />
               <span>Copy Share Link</span>
             </button>
           </div>

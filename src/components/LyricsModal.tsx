@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState, useRef } from "react";
-import { X, Sparkles } from "lucide-react";
+import { X, Mic2 } from "lucide-react";
 import { usePlayerStore } from "@/store/player-store";
 
 interface ParsedLyric {
@@ -93,23 +93,24 @@ export function LyricsModal() {
   }
 
   return (
-    <div className="fixed inset-0 z-50 bg-aether-black/95 backdrop-blur-3xl p-8 overflow-y-auto flex flex-col items-center select-none animate-in fade-in duration-300">
+    <div className="fixed inset-0 z-50 bg-aether-black/95 backdrop-blur-2xl p-8 overflow-y-auto flex flex-col items-center select-none animate-in fade-in duration-300">
       {/* Header */}
-      <div className="w-full max-w-3xl flex items-center justify-between pb-6 border-b border-aether-border/40 sticky top-0 bg-transparent backdrop-blur-md z-10">
+      <div className="w-full max-w-3xl flex items-center justify-between pb-6 border-b border-aether-border sticky top-0 bg-transparent z-10">
         <div className="flex items-center gap-3.5">
-          <Sparkles className="w-5 h-5 text-aether-gold" />
+          <Mic2 className="w-5 h-5 text-aether-copper" />
           <div className="flex flex-col">
-            <span className="text-white font-bold text-base tracking-wide truncate">
+            <span className="font-serif font-normal text-aether-text text-2xl truncate">
               {currentTrack.title}
             </span>
-            <span className="text-aether-gold text-xs font-mono uppercase tracking-widest mt-0.5">
+            <span className="text-aether-copper-bright text-xs font-medium mt-0.5">
               {currentTrack.artist}
             </span>
           </div>
         </div>
         <button
           onClick={toggleLyrics}
-          className="p-2 rounded-full hover:bg-aether-elevated text-aether-subdued hover:text-white transition border border-aether-border/40"
+          aria-label="Close lyrics"
+          className="p-2 rounded-xl hover:bg-aether-surface text-aether-subdued hover:text-aether-text transition border border-aether-border"
         >
           <X className="w-5 h-5" />
         </button>
@@ -118,8 +119,8 @@ export function LyricsModal() {
       {/* Lyrics Scroller */}
       <div className="w-full max-w-3xl py-20 flex flex-col gap-8 text-center select-text">
         {loading ? (
-          <div className="text-aether-subdued text-xs font-mono uppercase tracking-widest animate-pulse my-20">
-            Fetching acoustic telemetry & lyrics...
+          <div className="text-aether-subdued text-xs font-medium animate-pulse my-20">
+            Loading synced lyrics...
           </div>
         ) : syncedLyrics.length > 0 ? (
           syncedLyrics.map((line, idx) => {
@@ -128,10 +129,10 @@ export function LyricsModal() {
               <p
                 key={idx}
                 ref={isActive ? activeLineRef : null}
-                className={`transition-all duration-300 font-medium text-2xl md:text-4xl cursor-default tracking-tight leading-relaxed ${
+                className={`transition-all duration-300 text-2xl md:text-4xl cursor-default tracking-tight leading-relaxed ${
                   isActive
-                    ? "text-aether-gold scale-105 font-bold drop-shadow-[0_0_20px_rgba(230,194,128,0.3)]"
-                    : "text-white/25 hover:text-white/50"
+                    ? "font-serif font-normal text-aether-copper-bright scale-105"
+                    : "font-sans font-medium text-aether-text/25 hover:text-aether-text/55"
                 }`}
               >
                 {line.text}
@@ -139,12 +140,12 @@ export function LyricsModal() {
             );
           })
         ) : plainLyrics ? (
-          <div className="text-white/80 whitespace-pre-line text-lg leading-loose font-serif">
+          <div className="text-aether-text/85 whitespace-pre-line text-xl leading-loose font-serif">
             {plainLyrics}
           </div>
         ) : (
-          <div className="text-aether-subdued text-sm font-mono my-20">
-            Acoustic transcripts unavailable for this track.
+          <div className="text-aether-subdued text-sm my-20">
+            Lyrics unavailable for this track.
           </div>
         )}
       </div>

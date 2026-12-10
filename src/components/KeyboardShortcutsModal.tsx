@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { X, Command, Sparkles, Keyboard } from "lucide-react";
+import { X, Keyboard } from "lucide-react";
 import { usePlayerStore } from "@/store/player-store";
 import { useEqualizerStore } from "@/store/equalizer-store";
 import { useSleepTimerStore } from "@/store/sleep-timer-store";
@@ -253,29 +253,27 @@ export function KeyboardShortcutsModal() {
       />
 
       {/* Modal Dialog */}
-      <div className="relative z-10 w-full max-w-lg rounded-2xl bg-zinc-950/95 border border-white/10 shadow-[0_25px_70px_rgba(0,0,0,0.9),0_0_1px_1px_rgba(212,175,55,0.2)] p-6 select-none animate-in zoom-in-95 duration-200">
+      <div className="relative z-10 w-full max-w-lg rounded-2xl bg-aether-dark border border-aether-border shadow-2xl p-6 select-none animate-in zoom-in-95 duration-200">
         {/* Header */}
-        <div className="flex items-center justify-between pb-4 border-b border-white/10">
+        <div className="flex items-center justify-between pb-4 border-b border-aether-border">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/30 flex items-center justify-center text-[#D4AF37]">
+            <div className="w-9 h-9 rounded-xl bg-aether-copper/15 border border-aether-copper/35 flex items-center justify-center text-aether-copper">
               <Keyboard className="w-4 h-4" />
             </div>
             <div>
-              <h2 className="text-sm font-semibold text-white tracking-wide flex items-center gap-2">
+              <h2 className="font-serif font-normal text-xl text-aether-text flex items-center gap-2">
                 Keyboard Shortcuts
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#D4AF37]/20 text-[#F3E5AB] border border-[#D4AF37]/40">
-                  Hi-Fi Hotkeys
-                </span>
               </h2>
-              <p className="text-[11px] text-zinc-400 mt-0.5">
-                Control playback and navigate seamlessly from your keyboard
+              <p className="text-xs text-aether-subdued mt-0.5">
+                Control playback and navigate from your keyboard
               </p>
             </div>
           </div>
 
           <button
             onClick={() => setIsOpen(false)}
-            className="p-1.5 rounded-xl text-zinc-400 hover:text-white hover:bg-white/10 transition"
+            aria-label="Close Keyboard Shortcuts"
+            className="p-1.5 rounded-xl text-aether-subdued hover:text-aether-text hover:bg-aether-surface transition"
           >
             <X className="w-4 h-4" />
           </button>
@@ -285,19 +283,19 @@ export function KeyboardShortcutsModal() {
         <div className="py-4 space-y-5 max-h-[60vh] overflow-y-auto custom-scrollbar pr-1">
           {SHORTCUT_GROUPS.map((group) => (
             <div key={group.group}>
-              <span className="text-[10px] font-mono tracking-widest text-[#D4AF37] uppercase font-bold block mb-2">
+              <span className="text-xs font-semibold text-aether-copper-bright block mb-2">
                 {group.group}
               </span>
               <div className="space-y-1.5">
                 {group.shortcuts.map((sc) => (
                   <div
                     key={sc.key}
-                    className="flex items-center justify-between px-3 py-2 rounded-xl bg-white/[0.03] border border-white/5 text-xs"
+                    className="flex items-center justify-between px-3 py-2 rounded-xl bg-aether-surface border border-aether-border-subtle text-xs"
                   >
-                    <span className="text-zinc-300 font-medium">
+                    <span className="text-aether-text font-medium">
                       {sc.action}
                     </span>
-                    <kbd className="px-2.5 py-1 rounded-lg bg-zinc-900 border border-white/15 text-[11px] font-mono text-[#F3E5AB] shadow-inner font-semibold">
+                    <kbd className="px-2.5 py-1 rounded-md bg-aether-elevated border border-aether-border text-[11px] font-mono text-aether-copper-bright font-semibold">
                       {sc.key}
                     </kbd>
                   </div>
@@ -308,9 +306,9 @@ export function KeyboardShortcutsModal() {
         </div>
 
         {/* Footer */}
-        <div className="pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-zinc-500 font-mono">
+        <div className="pt-3 border-t border-aether-border flex items-center justify-between text-[11px] text-aether-muted">
           <span>Press &ldquo;?&rdquo; anytime to toggle</span>
-          <span>Aether Audio Engine</span>
+          <span>Aether Audio Studio</span>
         </div>
       </div>
     </div>

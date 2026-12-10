@@ -5,7 +5,6 @@ import {
   X,
   Sliders,
   RotateCcw,
-  Sparkles,
   Power,
   Volume2,
   Check,
@@ -87,7 +86,7 @@ export function AudioEqualizerModal() {
       gridLevels.forEach((db) => {
         const y = centerY - db * pixelsPerDb;
         ctx.beginPath();
-        ctx.strokeStyle = db === 0 ? "rgba(212, 175, 55, 0.35)" : "rgba(255, 255, 255, 0.05)";
+        ctx.strokeStyle = db === 0 ? "rgba(217, 119, 66, 0.4)" : "rgba(245, 240, 232, 0.06)";
         ctx.lineWidth = db === 0 ? 1.5 : 1;
         if (db !== 0) ctx.setLineDash([3, 4]);
         ctx.moveTo(20, y);
@@ -96,7 +95,7 @@ export function AudioEqualizerModal() {
         ctx.setLineDash([]);
 
         // Label dB
-        ctx.fillStyle = db === 0 ? "rgba(212, 175, 55, 0.7)" : "rgba(255, 255, 255, 0.25)";
+        ctx.fillStyle = db === 0 ? "rgba(237, 160, 109, 0.8)" : "rgba(181, 173, 163, 0.45)";
         ctx.font = "9px monospace";
         ctx.textAlign = "right";
         ctx.fillText(`${db > 0 ? "+" : ""}${db}dB`, 18, y + 3);
@@ -152,8 +151,8 @@ export function AudioEqualizerModal() {
       ctx.lineTo(0, height);
       ctx.closePath();
       const fillGrad = ctx.createLinearGradient(0, 0, 0, height);
-      fillGrad.addColorStop(0, isEnabled ? "rgba(212, 175, 55, 0.25)" : "rgba(255, 255, 255, 0.04)");
-      fillGrad.addColorStop(1, "rgba(212, 175, 55, 0)");
+      fillGrad.addColorStop(0, isEnabled ? "rgba(217, 119, 66, 0.26)" : "rgba(245, 240, 232, 0.04)");
+      fillGrad.addColorStop(1, "rgba(217, 119, 66, 0)");
       ctx.fillStyle = fillGrad;
       ctx.fill();
       ctx.restore();
@@ -175,9 +174,9 @@ export function AudioEqualizerModal() {
 
         ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, p2.x, p2.y);
       }
-      ctx.strokeStyle = isEnabled ? "#F3E5AB" : "rgba(255, 255, 255, 0.3)";
+      ctx.strokeStyle = isEnabled ? "#EDA06D" : "rgba(245, 240, 232, 0.3)";
       ctx.lineWidth = 2.5;
-      ctx.shadowColor = isEnabled ? "#D4AF37" : "transparent";
+      ctx.shadowColor = isEnabled ? "#D97742" : "transparent";
       ctx.shadowBlur = isEnabled ? 10 : 0;
       ctx.stroke();
       ctx.shadowBlur = 0;
@@ -190,12 +189,12 @@ export function AudioEqualizerModal() {
 
         ctx.beginPath();
         ctx.arc(x, y, 4.5, 0, Math.PI * 2);
-        ctx.fillStyle = isEnabled ? "#F3E5AB" : "#666";
+        ctx.fillStyle = isEnabled ? "#EDA06D" : "#8D857B";
         ctx.fill();
 
         ctx.beginPath();
         ctx.arc(x, y, 7, 0, Math.PI * 2);
-        ctx.strokeStyle = isEnabled ? "#D4AF37" : "#444";
+        ctx.strokeStyle = isEnabled ? "#D97742" : "#554F49";
         ctx.lineWidth = 1.5;
         ctx.stroke();
       });
@@ -224,30 +223,30 @@ export function AudioEqualizerModal() {
       />
 
       {/* Modal Card */}
-      <div className="relative z-10 w-full max-w-xl rounded-3xl bg-zinc-950/95 border border-white/10 shadow-[0_25px_80px_rgba(0,0,0,0.95),0_0_1px_1px_rgba(212,175,55,0.25)] p-6 select-none animate-in zoom-in-95 duration-200 flex flex-col gap-5">
+      <div className="relative z-10 w-full max-w-xl rounded-2xl bg-aether-dark border border-aether-border shadow-2xl p-6 select-none animate-in zoom-in-95 duration-200 flex flex-col gap-5">
         {/* Header */}
-        <div className="flex items-center justify-between pb-3 border-b border-white/10">
+        <div className="flex items-center justify-between pb-3 border-b border-aether-border">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-[#D4AF37]/15 border border-[#D4AF37]/35 flex items-center justify-center text-[#D4AF37] shadow-inner">
+            <div className="w-10 h-10 rounded-xl bg-aether-copper/15 border border-aether-copper/35 flex items-center justify-center text-aether-copper shadow-inner">
               <Sliders className="w-5 h-5" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-sm font-bold text-white tracking-wide">
+                <h2 className="font-serif font-normal text-xl text-aether-text">
                   Acoustic DSP Equalizer
                 </h2>
                 <span
-                  className={`text-[9px] font-mono px-2 py-0.5 rounded-full font-semibold border ${
+                  className={`text-[10px] font-medium px-2 py-0.5 rounded-md border ${
                     isEnabled
-                      ? "bg-[#D4AF37]/20 text-[#F3E5AB] border-[#D4AF37]/50"
-                      : "bg-zinc-800 text-zinc-400 border-zinc-700"
+                      ? "bg-aether-copper/20 text-aether-copper-bright border-aether-copper/45"
+                      : "bg-aether-surface text-aether-muted border-aether-border"
                   }`}
                 >
-                  {isEnabled ? "ACTIVE" : "BYPASSED"}
+                  {isEnabled ? "Active" : "Bypassed"}
                 </span>
               </div>
-              <p className="text-[11px] text-zinc-400 mt-0.5">
-                5-Band Master Filter with Bezier Spline Frequency Modeling
+              <p className="text-xs text-aether-subdued mt-0.5">
+                5-Band Master Filter with Bezier Spline Curve
               </p>
             </div>
           </div>
@@ -256,10 +255,11 @@ export function AudioEqualizerModal() {
             {/* DSP Master Power Button */}
             <button
               onClick={() => setIsEnabled(!isEnabled)}
+              aria-label={isEnabled ? "Bypass Equalizer" : "Enable Equalizer"}
               className={`p-2 rounded-xl border transition flex items-center justify-center ${
                 isEnabled
-                  ? "bg-[#D4AF37]/20 border-[#D4AF37]/50 text-[#F3E5AB] shadow-[0_0_15px_rgba(212,175,55,0.3)]"
-                  : "bg-zinc-900 border-white/10 text-zinc-500 hover:text-white"
+                  ? "bg-aether-copper/20 border-aether-copper/50 text-aether-copper-bright"
+                  : "bg-aether-surface border-aether-border text-aether-muted hover:text-aether-text"
               }`}
               title={isEnabled ? "Bypass Equalizer" : "Enable Equalizer"}
             >
@@ -269,7 +269,8 @@ export function AudioEqualizerModal() {
             {/* Close Modal */}
             <button
               onClick={() => setIsOpen(false)}
-              className="p-2 rounded-xl text-zinc-400 hover:text-white hover:bg-white/10 transition"
+              aria-label="Close Equalizer"
+              className="p-2 rounded-xl text-aether-subdued hover:text-aether-text hover:bg-aether-surface transition"
               title="Close Equalizer (Esc)"
             >
               <X className="w-4 h-4" />
@@ -278,7 +279,7 @@ export function AudioEqualizerModal() {
         </div>
 
         {/* Section 1: Dynamic Canvas Spline Curve */}
-        <div className="relative w-full h-32 rounded-2xl bg-black/60 border border-white/10 overflow-hidden shadow-inner flex items-center justify-center">
+        <div className="relative w-full h-32 rounded-xl bg-aether-black border border-aether-border overflow-hidden shadow-inner flex items-center justify-center">
           <canvas
             ref={canvasRef}
             className="w-full h-full block"
@@ -288,10 +289,10 @@ export function AudioEqualizerModal() {
         {/* Section 2: Preset Selector Tray */}
         <div className="flex flex-col gap-2">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest font-bold">
-              Acoustic Tuning Presets
+            <span className="text-xs font-semibold text-aether-subdued">
+              Tuning Presets
             </span>
-            <span className="text-[10px] text-[#F3E5AB] font-mono truncate max-w-xs text-right">
+            <span className="text-[11px] text-aether-copper-bright truncate max-w-xs text-right">
               {currentPreset?.description || "Custom curve adjusted"}
             </span>
           </div>
@@ -305,8 +306,8 @@ export function AudioEqualizerModal() {
                   onClick={() => applyPreset(preset.id)}
                   className={`px-3 py-1.5 rounded-xl text-xs font-medium transition whitespace-nowrap shrink-0 flex items-center gap-1.5 ${
                     isActive
-                      ? "bg-[#D4AF37] text-black font-semibold shadow-md"
-                      : "bg-white/[0.04] border border-white/10 text-zinc-300 hover:text-white hover:bg-white/10"
+                      ? "bg-aether-copper text-[#0B0A09] font-semibold shadow-sm"
+                      : "bg-aether-surface border border-aether-border text-aether-subdued hover:text-aether-text hover:bg-aether-elevated"
                   }`}
                 >
                   {isActive && <Check className="w-3 h-3 stroke-[3]" />}
@@ -325,30 +326,28 @@ export function AudioEqualizerModal() {
             return (
               <div
                 key={band.freq}
-                className="flex flex-col items-center gap-2 p-3 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-white/15 transition group"
+                className="flex flex-col items-center gap-2 p-3 rounded-xl bg-aether-surface border border-aether-border-subtle hover:border-aether-border transition group"
               >
                 {/* dB Gain Readout */}
                 <span
-                  className={`text-[11px] font-mono font-bold tabular-nums transition ${
+                  className={`text-[11px] font-mono font-semibold tabular-nums transition ${
                     gain > 0
-                      ? "text-[#F3E5AB]"
+                      ? "text-aether-copper-bright"
                       : gain < 0
-                      ? "text-zinc-400"
-                      : "text-zinc-500"
+                      ? "text-aether-subdued"
+                      : "text-aether-muted"
                   }`}
                 >
                   {gain > 0 ? `+${gain.toFixed(1)}` : gain.toFixed(1)}
-                  <span className="text-[9px] font-normal text-zinc-500 ml-0.5">
+                  <span className="text-[9px] font-normal text-aether-muted ml-0.5">
                     dB
                   </span>
                 </span>
 
                 {/* Vertical Range Slider Track */}
                 <div className="relative h-32 w-7 flex items-center justify-center my-1">
-                  {/* Zero dB Center Baseline Reference Tick */}
-                  <div className="absolute top-1/2 left-0 w-full h-px bg-white/20 pointer-events-none" />
+                  <div className="absolute top-1/2 left-0 w-full h-px bg-aether-border pointer-events-none" />
 
-                  {/* Native Vertical Slider Overlay */}
                   <input
                     type="range"
                     min={-12}
@@ -359,28 +358,27 @@ export function AudioEqualizerModal() {
                       setBandGain(idx, parseFloat(e.target.value))
                     }
                     disabled={!isEnabled}
+                    aria-label={`${band.label} gain`}
                     className="absolute inset-0 w-full h-full opacity-0 cursor-pointer disabled:cursor-not-allowed z-10"
                   />
 
-                  {/* Custom Visual Track */}
-                  <div className="w-1.5 h-full rounded-full bg-zinc-800 relative overflow-hidden pointer-events-none">
-                    {/* Fill Bar from Center (0dB) */}
+                  <div className="w-1.5 h-full rounded-full bg-aether-highlight relative overflow-hidden pointer-events-none">
                     {gain >= 0 ? (
                       <div
-                        className="absolute bottom-1/2 w-full bg-gradient-to-t from-[#C5A059] to-[#F3E5AB] rounded-full"
+                        className="absolute bottom-1/2 w-full bg-gradient-to-t from-aether-copper to-aether-copper-bright rounded-full"
                         style={{ height: `${(gain / 12) * 50}%` }}
                       />
                     ) : (
                       <div
-                        className="absolute top-1/2 w-full bg-gradient-to-b from-[#C5A059] to-zinc-600 rounded-full"
+                        className="absolute top-1/2 w-full bg-gradient-to-b from-aether-copper-deep to-aether-highlight rounded-full"
                         style={{ height: `${(Math.abs(gain) / 12) * 50}%` }}
                       />
                     )}
                   </div>
 
-                  {/* Glowing Thumb Handle */}
+                  {/* Thumb Handle */}
                   <div
-                    className="absolute w-4 h-4 rounded-full bg-[#F3E5AB] border-2 border-[#D4AF37] shadow-[0_0_12px_rgba(212,175,55,0.7)] pointer-events-none transition-transform group-hover:scale-110"
+                    className="absolute w-4 h-4 rounded-full bg-aether-copper-bright border-2 border-aether-copper pointer-events-none transition-transform group-hover:scale-110"
                     style={{
                       bottom: `calc(${((gain + 12) / 24) * 100}% - 8px)`,
                     }}
@@ -389,10 +387,10 @@ export function AudioEqualizerModal() {
 
                 {/* Frequency & Band Label */}
                 <div className="flex flex-col items-center text-center mt-1">
-                  <span className="text-[11px] font-bold text-white font-mono tracking-tight">
+                  <span className="text-[11px] font-semibold text-aether-text font-mono tracking-tight">
                     {band.freq}
                   </span>
-                  <span className="text-[9px] text-zinc-500 truncate mt-0.5">
+                  <span className="text-[10px] text-aether-subdued truncate mt-0.5">
                     {band.label}
                   </span>
                 </div>
@@ -402,17 +400,17 @@ export function AudioEqualizerModal() {
         </div>
 
         {/* Footer */}
-        <div className="pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-zinc-500 font-mono">
+        <div className="pt-3 border-t border-aether-border flex items-center justify-between text-xs text-aether-muted">
           <button
             onClick={resetToFlat}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-zinc-400 hover:text-white hover:bg-white/10 transition"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-aether-subdued hover:text-aether-text hover:bg-aether-surface transition"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Reset to Flat</span>
           </button>
 
-          <span className="text-[10px] text-zinc-500 tracking-wider uppercase">
-            32-Bit Float Dynamic Range
+          <span className="text-[11px] text-aether-muted font-mono">
+            5-Band Parametric EQ
           </span>
         </div>
       </div>

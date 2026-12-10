@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect, useCallback } from "react";
-import { Check, ShieldCheck, Sparkles, SlidersHorizontal } from "lucide-react";
+import { Check, ShieldCheck, SlidersHorizontal } from "lucide-react";
 
 interface HarmonicSliderProps {
   onVerified: (verified: boolean) => void;
@@ -92,16 +92,16 @@ export function HarmonicSlider({
 
   return (
     <div className="flex flex-col gap-1.5 w-full select-none">
-      <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-widest text-aether-muted px-1">
-        <span className="flex items-center gap-1">
-          <ShieldCheck className="w-3 h-3 text-aether-gold" />
-          Harmonic Human Authentication
+      <div className="flex items-center justify-between text-[11px] font-medium text-aether-muted px-1">
+        <span className="flex items-center gap-1.5">
+          <ShieldCheck className="w-3.5 h-3.5 text-aether-copper" />
+          Human Verification
         </span>
         {verifiedState && (
           <button
             type="button"
             onClick={handleReset}
-            className="text-aether-subdued hover:text-white transition text-[9px] underline"
+            className="text-aether-subdued hover:text-aether-text transition text-[11px] underline"
           >
             Reset
           </button>
@@ -113,42 +113,37 @@ export function HarmonicSlider({
         onPointerDown={handlePointerDown}
         className={`relative h-12 w-full rounded-xl overflow-hidden cursor-pointer transition-colors duration-200 border ${
           verifiedState
-            ? "bg-emerald-950/20 border-emerald-500/40 shadow-[0_0_15px_rgba(16,185,129,0.15)]"
+            ? "bg-emerald-950/20 border-emerald-500/40"
             : isDragging
-            ? "bg-[#0b0c10] border-aether-gold/50 shadow-[0_0_15px_rgba(212,175,55,0.15)]"
-            : "bg-[#07080b] border-aether-border/60 hover:border-aether-gold/30"
+            ? "bg-aether-dark border-aether-copper/60"
+            : "bg-aether-black border-aether-border hover:border-aether-copper/40"
         }`}
       >
-        {/* Dynamic Glow Fill */}
+        {/* Dynamic Progress Fill */}
         <div
           className={`absolute top-0 bottom-0 left-0 transition-all duration-75 ${
             verifiedState
               ? "bg-gradient-to-r from-emerald-500/30 to-emerald-400/10"
-              : "bg-gradient-to-r from-aether-gold/30 via-aether-gold/15 to-transparent"
+              : "bg-gradient-to-r from-aether-copper/30 via-aether-copper/15 to-transparent"
           }`}
           style={{ width: `${progress}%` }}
         />
 
-        {/* Shimmering Center Text */}
+        {/* Center Label */}
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none px-12">
           {verifiedState ? (
-            <div className="flex items-center gap-2 text-emerald-400 text-xs font-mono tracking-wider animate-fadeIn">
+            <div className="flex items-center gap-2 text-emerald-400 text-xs font-medium animate-fadeIn">
               <Check className="w-4 h-4 stroke-[2.5]" />
-              <span>Resonance Locked · Human Verified</span>
+              <span>Verified</span>
             </div>
           ) : (
-            <div className="flex items-center gap-2 text-xs font-mono text-aether-subdued tracking-wider">
+            <div className="flex items-center gap-2 text-xs text-aether-subdued">
               {isDragging ? (
-                <span className="text-aether-gold font-medium">
-                  Tuning resonance... {progress}%
+                <span className="text-aether-copper-bright font-medium font-mono tabular-nums">
+                  Verifying... {progress}%
                 </span>
               ) : (
-                <>
-                  <Sparkles className="w-3.5 h-3.5 text-aether-gold/70 animate-pulse" />
-                  <span className="bg-gradient-to-r from-white via-aether-muted to-white bg-clip-text text-transparent">
-                    Slide to tune harmonic access
-                  </span>
-                </>
+                <span>Slide right to verify</span>
               )}
             </div>
           )}
@@ -160,8 +155,8 @@ export function HarmonicSlider({
             isDragging ? "duration-0 scale-105" : "duration-200"
           } ${
             verifiedState
-              ? "bg-gradient-to-br from-emerald-400 to-emerald-600 text-black shadow-[0_0_12px_rgba(16,185,129,0.5)]"
-              : "bg-gradient-to-br from-[#F3E5AB] via-[#D4AF37] to-[#996515] text-[#060709] shadow-[0_0_12px_rgba(212,175,55,0.4)]"
+              ? "bg-gradient-to-br from-emerald-400 to-emerald-600 text-[#0B0A09]"
+              : "bg-gradient-to-br from-aether-copper-bright via-aether-copper to-aether-copper-deep text-[#0B0A09]"
           }`}
           style={{
             left: `calc(${progress}% * (100% - 44px) / 100 + 4px)`,

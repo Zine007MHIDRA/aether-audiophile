@@ -323,12 +323,12 @@ export function AuthModal() {
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4 animate-in fade-in duration-200 select-none">
-      <div className="w-full max-w-md bg-[#0F1117] border border-white/10 rounded-2xl p-7 shadow-2xl relative flex flex-col gap-6">
+    <div className="fixed inset-0 z-50 bg-aether-black/80 flex items-center justify-center p-4 animate-in fade-in duration-200 select-none">
+      <div className="w-full max-w-md bg-aether-dark border border-aether-border rounded-2xl p-7 shadow-2xl relative flex flex-col gap-6">
         {/* Close Button */}
         <button
           onClick={handleClose}
-          className="absolute top-5 right-5 p-2 rounded-full hover:bg-aether-elevated text-aether-muted hover:text-white transition"
+          className="absolute top-5 right-5 p-2 rounded-xl hover:bg-aether-surface text-aether-muted hover:text-aether-text transition"
           aria-label="Close"
         >
           <X className="w-4 h-4" />
@@ -339,12 +339,12 @@ export function AuthModal() {
         {/* ================================================================= */}
         {isPasswordRecovery ? (
           <div className="flex flex-col items-center text-center gap-4 py-2">
-            <div className="w-14 h-14 rounded-2xl bg-aether-elevated border border-aether-gold/40 shadow-gold-glow flex items-center justify-center text-aether-gold">
+            <div className="w-14 h-14 rounded-2xl bg-aether-surface border border-aether-copper/40 flex items-center justify-center text-aether-copper">
               <ShieldCheck className="w-7 h-7" />
             </div>
 
             <div className="flex flex-col gap-1 items-center">
-              <h2 className="text-2xl font-bold text-white tracking-tight">
+              <h2 className="font-serif font-normal text-3xl text-aether-text tracking-tight">
                 Set New Password
               </h2>
               <p className="text-aether-subdued text-xs leading-relaxed max-w-xs mt-1">
@@ -368,8 +368,8 @@ export function AuthModal() {
 
             <form onSubmit={handleUpdatePasswordSubmit} className="w-full flex flex-col gap-4 mt-1">
               <div className="flex flex-col gap-1.5 text-left">
-                <label className="text-[10px] font-mono text-aether-muted uppercase tracking-widest pl-1">
-                  New Master Password
+                <label className="text-xs font-medium text-aether-subdued pl-1">
+                  New Password
                 </label>
                 <div className="relative">
                   <Lock className="w-4 h-4 text-aether-muted absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -383,13 +383,14 @@ export function AuthModal() {
                       if (errorMsg) setErrorMsg("");
                     }}
                     placeholder="Enter at least 6 characters"
-                    className="w-full bg-aether-dark border border-aether-border/60 rounded-xl text-white text-xs pl-10 pr-10 py-3 placeholder-aether-muted focus:outline-none focus:border-aether-gold focus:ring-1 focus:ring-aether-gold/40 transition"
+                    className="w-full bg-aether-surface border border-aether-border rounded-xl text-aether-text text-xs pl-10 pr-10 py-3 placeholder-aether-muted focus:outline-none focus:border-aether-copper focus:ring-1 focus:ring-aether-copper/40 transition"
                   />
                   <button
                     type="button"
                     onClick={() => setShowNewPassword((prev) => !prev)}
-                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-aether-muted hover:text-white transition"
+                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-aether-muted hover:text-aether-text transition"
                     title={showNewPassword ? "Hide password" : "Show password"}
+                    aria-label={showNewPassword ? "Hide password" : "Show password"}
                   >
                     {showNewPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
@@ -399,8 +400,8 @@ export function AuthModal() {
               </div>
 
               <div className="flex flex-col gap-1.5 text-left">
-                <label className="text-[10px] font-mono text-aether-muted uppercase tracking-widest pl-1">
-                  Confirm Master Password
+                <label className="text-xs font-medium text-aether-subdued pl-1">
+                  Confirm Password
                 </label>
                 <div className="relative">
                   <Lock className="w-4 h-4 text-aether-muted absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -414,13 +415,14 @@ export function AuthModal() {
                       if (errorMsg) setErrorMsg("");
                     }}
                     placeholder="Confirm password"
-                    className="w-full bg-aether-dark border border-aether-border/60 rounded-xl text-white text-xs pl-10 pr-10 py-3 placeholder-aether-muted focus:outline-none focus:border-aether-gold focus:ring-1 focus:ring-aether-gold/40 transition"
+                    className="w-full bg-aether-surface border border-aether-border rounded-xl text-aether-text text-xs pl-10 pr-10 py-3 placeholder-aether-muted focus:outline-none focus:border-aether-copper focus:ring-1 focus:ring-aether-copper/40 transition"
                   />
                   <button
                     type="button"
                     onClick={() => setShowConfirmPassword((prev) => !prev)}
-                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-aether-muted hover:text-white transition"
+                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-aether-muted hover:text-aether-text transition"
                     title={showConfirmPassword ? "Hide password" : "Show password"}
+                    aria-label={showConfirmPassword ? "Hide password" : "Show password"}
                   >
                     {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
@@ -430,14 +432,14 @@ export function AuthModal() {
               <button
                 type="submit"
                 disabled={loading || !newPassword || !confirmNewPassword}
-                className="flex items-center justify-center gap-2 w-full mt-2 bg-gradient-to-r from-aether-gold-hover via-aether-gold to-aether-gold-muted text-black font-bold text-xs uppercase tracking-widest py-3.5 rounded-xl shadow-gold-glow hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-50"
+                className="flex items-center justify-center gap-2 w-full mt-2 bg-aether-copper hover:bg-aether-copper-bright text-[#0B0A09] font-semibold text-xs py-3.5 rounded-xl transition-all disabled:opacity-50"
               >
                 {loading ? (
-                  <span className="animate-pulse">Securing Master Password...</span>
+                  <span className="animate-pulse">Updating Password...</span>
                 ) : (
                   <>
-                    <ShieldCheck className="w-4 h-4 text-black" />
-                    <span>Update Master Password</span>
+                    <ShieldCheck className="w-4 h-4 text-[#0B0A09]" />
+                    <span>Update Password</span>
                   </>
                 )}
               </button>
@@ -448,18 +450,18 @@ export function AuthModal() {
           /* VIEW 2: CONFIRMATION PENDING SCREEN                               */
           /* ================================================================= */
           <div className="flex flex-col items-center text-center gap-4 py-2">
-            <div className="w-14 h-14 rounded-2xl bg-aether-elevated border border-aether-gold/40 shadow-gold-glow flex items-center justify-center text-aether-gold">
+            <div className="w-14 h-14 rounded-2xl bg-aether-surface border border-aether-copper/40 flex items-center justify-center text-aether-copper">
               <Mail className="w-7 h-7" />
             </div>
 
             <div className="flex flex-col gap-1 items-center">
-              <h2 className="text-2xl font-bold text-white tracking-tight">
+              <h2 className="font-serif font-normal text-3xl text-aether-text tracking-tight">
                 Verify Your Email
               </h2>
               <p className="text-aether-subdued text-xs leading-relaxed max-w-xs mt-1">
                 A confirmation link has been sent to:
               </p>
-              <div className="mt-2 px-3.5 py-1.5 rounded-md bg-aether-dark border border-white/10 text-aether-gold text-xs font-medium break-all">
+              <div className="mt-2 px-3.5 py-1.5 rounded-md bg-aether-surface border border-aether-border text-aether-copper-bright text-xs font-medium break-all">
                 {unconfirmedEmail}
               </div>
             </div>
@@ -484,7 +486,7 @@ export function AuthModal() {
                 type="button"
                 onClick={() => handleResendConfirmation(unconfirmedEmail)}
                 disabled={resending}
-                className="w-full py-3 px-4 rounded-xl bg-aether-elevated hover:bg-aether-elevated/80 border border-aether-gold/30 hover:border-aether-gold text-aether-gold text-xs font-semibold flex items-center justify-center gap-2 transition disabled:opacity-50"
+                className="w-full py-3 px-4 rounded-xl bg-aether-surface hover:bg-aether-elevated border border-aether-copper/35 hover:border-aether-copper text-aether-copper-bright text-xs font-semibold flex items-center justify-center gap-2 transition disabled:opacity-50"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${resending ? "animate-spin" : ""}`} />
                 <span>{resending ? "Dispatching Email..." : "Resend Confirmation Email"}</span>
@@ -497,7 +499,7 @@ export function AuthModal() {
                   setIsSignUp(false);
                   resetMessages();
                 }}
-                className="w-full py-2.5 text-xs text-aether-subdued hover:text-white transition flex items-center justify-center gap-1.5"
+                className="w-full py-2.5 text-xs text-aether-subdued hover:text-aether-text transition flex items-center justify-center gap-1.5"
               >
                 <span>Already confirmed? Sign In</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -505,8 +507,8 @@ export function AuthModal() {
             </div>
 
             {/* Helpful Supabase Rate Limit Notice */}
-            <div className="w-full mt-2 p-3 rounded-xl bg-aether-dark/80 border border-aether-border/60 text-[11px] text-aether-muted flex items-start gap-2 text-left leading-relaxed">
-              <Info className="w-4 h-4 text-aether-gold shrink-0 mt-0.5" />
+            <div className="w-full mt-2 p-3 rounded-xl bg-aether-surface border border-aether-border text-[11px] text-aether-muted flex items-start gap-2 text-left leading-relaxed">
+              <Info className="w-4 h-4 text-aether-copper shrink-0 mt-0.5" />
               <div>
                 <span className="text-aether-subdued font-semibold">Free Tier Notice:</span> Supabase free tier limits confirmation emails to 2 per hour. If you don&apos;t receive an email, you can disable &ldquo;Confirm email&rdquo; in Supabase Auth Settings &rarr; Providers &rarr; Email for instant logins.
               </div>
@@ -517,12 +519,12 @@ export function AuthModal() {
           /* VIEW 3: FORGOT PASSWORD / REQUEST RESET SCREEN                    */
           /* ================================================================= */
           <div className="flex flex-col items-center text-center gap-4 py-2">
-            <div className="w-14 h-14 rounded-2xl bg-aether-elevated border border-aether-gold/40 shadow-gold-glow flex items-center justify-center text-aether-gold">
+            <div className="w-14 h-14 rounded-2xl bg-aether-surface border border-aether-copper/40 flex items-center justify-center text-aether-copper">
               <KeyRound className="w-7 h-7" />
             </div>
 
             <div className="flex flex-col gap-1 items-center">
-              <h2 className="text-2xl font-bold text-white tracking-tight">
+              <h2 className="font-serif font-normal text-3xl text-aether-text tracking-tight">
                 Reset Password
               </h2>
               <p className="text-aether-subdued text-xs leading-relaxed max-w-xs mt-1">
@@ -545,7 +547,6 @@ export function AuthModal() {
             )}
 
             <form onSubmit={handleForgotPasswordSubmit} className="w-full flex flex-col gap-3 mt-1">
-              {/* Invisible Honeypot Field */}
               <input
                 type="text"
                 name="sanctuary_vault_trap"
@@ -558,7 +559,7 @@ export function AuthModal() {
               />
 
               <div className="flex flex-col gap-1.5 text-left">
-                <label className="text-[10px] font-mono text-aether-muted uppercase tracking-widest pl-1">
+                <label className="text-xs font-medium text-aether-subdued pl-1">
                   Email Address
                 </label>
                 <div className="relative">
@@ -571,17 +572,16 @@ export function AuthModal() {
                       setForgotEmail(e.target.value);
                       if (errorMsg) setErrorMsg("");
                     }}
-                    placeholder="audiophile@domain.com"
-                    className="w-full bg-aether-dark border border-aether-border/60 rounded-xl text-white text-xs pl-10 pr-4 py-3 placeholder-aether-muted focus:outline-none focus:border-aether-gold focus:ring-1 focus:ring-aether-gold/40 transition"
+                    placeholder="you@domain.com"
+                    className="w-full bg-aether-surface border border-aether-border rounded-xl text-aether-text text-xs pl-10 pr-4 py-3 placeholder-aether-muted focus:outline-none focus:border-aether-copper focus:ring-1 focus:ring-aether-copper/40 transition"
                   />
                 </div>
 
-                {/* Inline Disposable Email Warning */}
                 {isDisposableEmail(forgotEmail) && (
                   <div className="flex items-center gap-1.5 text-rose-300 text-[11px] px-1 pt-1 animate-in fade-in">
                     <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                     <span>
-                      Disposable/temporary email domains are prohibited for Sanctuary accounts.
+                      Disposable or temporary email domains are not allowed.
                     </span>
                   </div>
                 )}
@@ -590,13 +590,13 @@ export function AuthModal() {
               <button
                 type="submit"
                 disabled={loading || !forgotEmail.trim()}
-                className="flex items-center justify-center gap-2 w-full mt-2 bg-gradient-to-r from-aether-gold-hover via-aether-gold to-aether-gold-muted text-black font-bold text-xs uppercase tracking-widest py-3.5 rounded-xl shadow-gold-glow hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-50"
+                className="flex items-center justify-center gap-2 w-full mt-2 bg-aether-copper hover:bg-aether-copper-bright text-[#0B0A09] font-semibold text-xs py-3.5 rounded-xl transition-all disabled:opacity-50"
               >
                 {loading ? (
-                  <span className="animate-pulse">Dispatching Recovery Link...</span>
+                  <span className="animate-pulse">Sending Recovery Link...</span>
                 ) : (
                   <>
-                    <KeyRound className="w-4 h-4 text-black" />
+                    <KeyRound className="w-4 h-4 text-[#0B0A09]" />
                     <span>Send Recovery Link</span>
                   </>
                 )}
@@ -608,7 +608,7 @@ export function AuthModal() {
                   setIsForgotPassword(false);
                   resetMessages();
                 }}
-                className="w-full py-2.5 text-xs text-aether-subdued hover:text-white transition flex items-center justify-center gap-1.5 mt-1"
+                className="w-full py-2.5 text-xs text-aether-subdued hover:text-aether-text transition flex items-center justify-center gap-1.5 mt-1"
               >
                 <span>Remember your password? Back to Sign In</span>
               </button>
@@ -621,14 +621,14 @@ export function AuthModal() {
           <>
             {/* Modal Header */}
             <div className="flex flex-col items-center text-center gap-2 pt-2">
-              <div className="w-11 h-11 rounded-xl overflow-hidden border border-white/10 mb-1">
+              <div className="w-11 h-11 rounded-xl overflow-hidden border border-aether-border mb-1">
                 <img
                   src="/branding/aether-logo.jpg"
                   alt="Aether"
                   className="w-full h-full object-cover"
                 />
               </div>
-              <h2 className="text-2xl font-bold text-white tracking-tight">
+              <h2 className="font-serif font-normal text-3xl text-aether-text tracking-tight">
                 {isSignUp ? "Create Account" : "Sign In"}
               </h2>
               <p className="text-aether-subdued text-xs leading-relaxed max-w-xs">
@@ -639,7 +639,7 @@ export function AuthModal() {
             </div>
 
             {/* Tab Toggle */}
-            <div className="flex bg-aether-elevated/80 p-1 rounded-xl border border-aether-border/60">
+            <div className="flex bg-aether-surface p-1 rounded-xl border border-aether-border">
               <button
                 type="button"
                 onClick={() => {
@@ -651,8 +651,8 @@ export function AuthModal() {
                 }}
                 className={`flex-1 py-2 text-xs font-medium rounded-lg transition-all ${
                   !isSignUp
-                    ? "bg-aether-surface text-aether-gold shadow border border-aether-gold/20 font-semibold"
-                    : "text-aether-subdued hover:text-white"
+                    ? "bg-aether-elevated text-aether-copper-bright shadow border border-aether-copper/30 font-semibold"
+                    : "text-aether-subdued hover:text-aether-text"
                 }`}
               >
                 Sign In
@@ -668,8 +668,8 @@ export function AuthModal() {
                 }}
                 className={`flex-1 py-2 text-xs font-medium rounded-lg transition-all ${
                   isSignUp
-                    ? "bg-aether-surface text-aether-gold shadow border border-aether-gold/20 font-semibold"
-                    : "text-aether-subdued hover:text-white"
+                    ? "bg-aether-elevated text-aether-copper-bright shadow border border-aether-copper/30 font-semibold"
+                    : "text-aether-subdued hover:text-aether-text"
                 }`}
               >
                 Create Account
@@ -681,7 +681,7 @@ export function AuthModal() {
               <div className="flex items-center gap-2 p-3 bg-amber-950/40 border border-amber-700/50 rounded-xl text-amber-300 text-xs animate-pulse">
                 <AlertCircle className="w-4 h-4 shrink-0 text-amber-400" />
                 <span>
-                  Sanctuary security cooldown active: retry in <strong>{lockoutSecondsLeft}s</strong>
+                  Security cooldown active: retry in <strong className="font-mono">{lockoutSecondsLeft}s</strong>
                 </span>
               </div>
             )}
@@ -694,7 +694,6 @@ export function AuthModal() {
                   <span>{errorMsg}</span>
                 </div>
 
-                {/* Account Already Exists Prompt */}
                 {isAlreadyRegistered && (
                   <button
                     type="button"
@@ -704,13 +703,12 @@ export function AuthModal() {
                       setIsVerifiedHuman(false);
                       setMountedAt(Date.now());
                     }}
-                    className="self-start text-[11px] text-aether-gold underline hover:text-white font-medium pl-6 transition"
+                    className="self-start text-[11px] text-aether-copper-bright underline hover:text-aether-text font-medium pl-6 transition"
                   >
                     Switch to Sign In &rarr;
                   </button>
                 )}
 
-                {/* Email Not Confirmed Prompt */}
                 {unconfirmedInSignIn && (
                   <button
                     type="button"
@@ -718,7 +716,7 @@ export function AuthModal() {
                       setUnconfirmedEmail(cleanEmail);
                       setIsConfirmationPending(true);
                     }}
-                    className="self-start text-[11px] text-aether-gold underline hover:text-white font-medium pl-6 transition"
+                    className="self-start text-[11px] text-aether-copper-bright underline hover:text-aether-text font-medium pl-6 transition"
                   >
                     Resend confirmation link &rarr;
                   </button>
@@ -735,7 +733,6 @@ export function AuthModal() {
 
             {/* Auth Form */}
             <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-              {/* Invisible Honeypot Field */}
               <input
                 type="text"
                 name="sanctuary_vault_trap"
@@ -748,7 +745,7 @@ export function AuthModal() {
               />
 
               <div className="flex flex-col gap-1.5">
-                <label className="text-[10px] font-mono text-aether-muted uppercase tracking-widest pl-1">
+                <label className="text-xs font-medium text-aether-subdued pl-1">
                   Email Address
                 </label>
                 <div className="relative">
@@ -761,12 +758,11 @@ export function AuthModal() {
                       setEmail(e.target.value);
                       if (errorMsg) setErrorMsg("");
                     }}
-                    placeholder="audiophile@domain.com"
-                    className="w-full bg-aether-dark border border-aether-border/60 rounded-xl text-white text-xs pl-10 pr-4 py-3 placeholder-aether-muted focus:outline-none focus:border-aether-gold focus:ring-1 focus:ring-aether-gold/40 transition"
+                    placeholder="you@domain.com"
+                    className="w-full bg-aether-surface border border-aether-border rounded-xl text-aether-text text-xs pl-10 pr-4 py-3 placeholder-aether-muted focus:outline-none focus:border-aether-copper focus:ring-1 focus:ring-aether-copper/40 transition"
                   />
                 </div>
 
-                {/* Inline Fake Domain Validation Hint */}
                 {isFakeDomain && (
                   <div className="flex items-center gap-1.5 text-amber-300 text-[11px] px-1 pt-1 animate-in fade-in">
                     <AlertCircle className="w-3.5 h-3.5 shrink-0" />
@@ -776,12 +772,11 @@ export function AuthModal() {
                   </div>
                 )}
 
-                {/* Inline Disposable Email Warning */}
                 {isDisposableEmail(email) && (
                   <div className="flex items-center gap-1.5 text-rose-300 text-[11px] px-1 pt-1 animate-in fade-in">
                     <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                     <span>
-                      Disposable/temporary email domains are prohibited for Sanctuary accounts.
+                      Disposable or temporary email domains are not allowed.
                     </span>
                   </div>
                 )}
@@ -789,7 +784,7 @@ export function AuthModal() {
 
               <div className="flex flex-col gap-1.5">
                 <div className="flex items-center justify-between">
-                  <label className="text-[10px] font-mono text-aether-muted uppercase tracking-widest pl-1">
+                  <label className="text-xs font-medium text-aether-subdued pl-1">
                     Password
                   </label>
                   {!isSignUp && (
@@ -800,7 +795,7 @@ export function AuthModal() {
                         setForgotEmail(email);
                         resetMessages();
                       }}
-                      className="text-[10px] font-mono text-aether-gold hover:underline transition pr-1"
+                      className="text-[11px] text-aether-copper-bright hover:underline transition pr-1"
                     >
                       Forgot password?
                     </button>
@@ -818,13 +813,14 @@ export function AuthModal() {
                       if (errorMsg) setErrorMsg("");
                     }}
                     placeholder="••••••••••••"
-                    className="w-full bg-aether-dark border border-aether-border/60 rounded-xl text-white text-xs pl-10 pr-10 py-3 placeholder-aether-muted focus:outline-none focus:border-aether-gold focus:ring-1 focus:ring-aether-gold/40 transition"
+                    className="w-full bg-aether-surface border border-aether-border rounded-xl text-aether-text text-xs pl-10 pr-10 py-3 placeholder-aether-muted focus:outline-none focus:border-aether-copper focus:ring-1 focus:ring-aether-copper/40 transition"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword((prev) => !prev)}
-                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-aether-muted hover:text-white transition"
+                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-aether-muted hover:text-aether-text transition"
                     title={showPassword ? "Hide password" : "Show password"}
+                    aria-label={showPassword ? "Hide password" : "Show password"}
                   >
                     {showPassword ? (
                       <EyeOff className="w-4 h-4" />
@@ -834,11 +830,9 @@ export function AuthModal() {
                   </button>
                 </div>
 
-                {/* Password Strength Entropy Meter (Sign Up) */}
                 {isSignUp && <PasswordStrengthMeter password={password} />}
               </div>
 
-              {/* Harmonic Human Authentication Slider (Sign Up verification) */}
               {isSignUp && (
                 <div className="pt-1">
                   <HarmonicSlider
@@ -861,7 +855,7 @@ export function AuthModal() {
                   lockoutSecondsLeft > 0 ||
                   (isSignUp && !isVerifiedHuman)
                 }
-                className="flex items-center justify-center gap-2 w-full mt-2 bg-gradient-to-r from-aether-gold-hover via-aether-gold to-aether-gold-muted text-black font-bold text-xs uppercase tracking-widest py-3.5 rounded-xl shadow-gold-glow hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-50"
+                className="flex items-center justify-center gap-2 w-full mt-2 bg-aether-copper hover:bg-aether-copper-bright text-[#0B0A09] font-semibold text-xs py-3.5 rounded-xl transition-all disabled:opacity-50"
               >
                 {loading ? (
                   <span className="animate-pulse">Authenticating...</span>

@@ -59,11 +59,11 @@ export function Sidebar() {
   }, [playlists, syncStatus, startBackgroundSync]);
 
   return (
-    <aside className="hidden md:flex w-64 bg-[#0B0D13] border border-white/10 rounded-2xl flex-col p-4 select-none justify-between shadow-2xl shrink-0">
+    <aside className="hidden md:flex w-64 bg-aether-dark border border-aether-border rounded-2xl flex-col p-4 select-none justify-between shadow-2xl shrink-0">
       <div className="flex flex-col gap-6 overflow-hidden">
         {/* Brand Header */}
         <div className="flex items-center gap-3.5 px-2 pt-2">
-          <div className="w-10 h-10 rounded-xl overflow-hidden border border-white/10 bg-aether-elevated shrink-0">
+          <div className="w-10 h-10 rounded-xl overflow-hidden border border-aether-border bg-aether-elevated shrink-0">
             <img
               src="/branding/aether-logo.jpg"
               alt="Aether"
@@ -71,56 +71,56 @@ export function Sidebar() {
             />
           </div>
           <div className="flex flex-col">
-            <span className="text-white font-extrabold text-base tracking-[0.25em] uppercase">
+            <span className="font-serif text-aether-text font-normal text-2xl leading-none tracking-tight">
               Aether
             </span>
-            <span className="text-[10px] text-[#D4AF37] font-semibold tracking-wider uppercase">
+            <span className="text-[11px] text-aether-copper font-medium tracking-wide mt-0.5">
               Audio Studio
             </span>
           </div>
         </div>
 
         {/* Primary Navigation */}
-        <nav className="flex flex-col gap-1.5">
-          <span className="text-[10px] font-semibold text-aether-muted uppercase tracking-[0.2em] px-3 mb-1">
+        <nav className="flex flex-col gap-1.5" aria-label="Main navigation">
+          <span className="text-[11px] font-semibold text-aether-muted px-3 mb-1">
             Menu
           </span>
           <Link
             href="/"
-            className={`flex items-center gap-3.5 px-3 py-2.5 rounded-xl font-medium text-xs tracking-wider transition-all duration-150 ${
+            className={`flex items-center gap-3.5 px-3 py-2.5 rounded-xl font-medium text-xs transition-all duration-150 ${
               pathname === "/"
-                ? "text-[#D4AF37] bg-white/10 border border-[#D4AF37]/30"
-                : "text-aether-subdued hover:text-white hover:bg-white/5"
+                ? "text-aether-copper-bright bg-aether-elevated border border-aether-copper/35"
+                : "text-aether-subdued hover:text-aether-text hover:bg-aether-surface"
             }`}
           >
-            <Compass className="w-4 h-4" />
+            <Compass className={`w-4 h-4 ${pathname === "/" ? "text-aether-copper" : ""}`} />
             <span>Discover</span>
           </Link>
           <Link
             href="/search"
-            className={`flex items-center gap-3.5 px-3 py-2.5 rounded-xl font-medium text-xs tracking-wider transition-all duration-150 ${
+            className={`flex items-center gap-3.5 px-3 py-2.5 rounded-xl font-medium text-xs transition-all duration-150 ${
               pathname === "/search"
-                ? "text-[#D4AF37] bg-white/10 border border-[#D4AF37]/30"
-                : "text-aether-subdued hover:text-white hover:bg-white/5"
+                ? "text-aether-copper-bright bg-aether-elevated border border-aether-copper/35"
+                : "text-aether-subdued hover:text-aether-text hover:bg-aether-surface"
             }`}
           >
-            <Search className="w-4 h-4" />
+            <Search className={`w-4 h-4 ${pathname === "/search" ? "text-aether-copper" : ""}`} />
             <span>Search</span>
           </Link>
           <Link
             href="/collection/tracks"
-            className={`flex items-center justify-between px-3 py-2.5 rounded-xl font-medium text-xs tracking-wider transition-all duration-150 ${
+            className={`flex items-center justify-between px-3 py-2.5 rounded-xl font-medium text-xs transition-all duration-150 ${
               pathname === "/collection/tracks"
-                ? "text-[#D4AF37] bg-white/10 border border-[#D4AF37]/30"
-                : "text-aether-subdued hover:text-white hover:bg-white/5"
+                ? "text-aether-copper-bright bg-aether-elevated border border-aether-copper/35"
+                : "text-aether-subdued hover:text-aether-text hover:bg-aether-surface"
             }`}
           >
             <div className="flex items-center gap-3.5">
-              <Bookmark className="w-4 h-4" />
+              <Bookmark className={`w-4 h-4 ${pathname === "/collection/tracks" ? "text-aether-copper" : ""}`} />
               <span>Vault</span>
             </div>
             {likedCount > 0 && (
-              <span className="text-[10px] font-mono bg-white/10 px-2 py-0.5 rounded-md border border-white/10 text-[#D4AF37]">
+              <span className="text-[10px] font-mono tabular-nums bg-aether-surface px-2 py-0.5 rounded-md border border-aether-border text-aether-copper-bright">
                 {likedCount}
               </span>
             )}
@@ -130,21 +130,23 @@ export function Sidebar() {
         {/* Playlists Section */}
         <div className="flex flex-col gap-2 flex-1 overflow-hidden">
           <div className="flex items-center justify-between px-3">
-            <span className="text-[10px] font-semibold text-aether-muted uppercase tracking-[0.2em]">
+            <span className="text-[11px] font-semibold text-aether-muted">
               Playlists
             </span>
             <div className="flex items-center gap-1">
               <button
                 onClick={openImportModal}
-                className="p-1 rounded-md text-aether-subdued hover:text-aether-gold hover:bg-aether-elevated transition"
+                className="p-1 rounded-md text-aether-subdued hover:text-aether-copper-bright hover:bg-aether-elevated transition"
                 title="Import Playlist (Spotify, YouTube, Deezer, Apple Music, CSV)"
+                aria-label="Import playlist"
               >
                 <UploadCloud className="w-3.5 h-3.5" />
               </button>
               <button
                 onClick={() => openCreateModal("create")}
-                className="p-1 rounded-md text-aether-subdued hover:text-aether-gold hover:bg-aether-elevated transition"
+                className="p-1 rounded-md text-aether-subdued hover:text-aether-copper-bright hover:bg-aether-elevated transition"
                 title="Create New Blank Playlist"
+                aria-label="Create new playlist"
               >
                 <Plus className="w-3.5 h-3.5" />
               </button>
@@ -153,10 +155,10 @@ export function Sidebar() {
 
           {/* Background Audio Sync Status Pill */}
           {syncStatus && syncStatus.isSyncing && (
-            <div className="mx-1 px-2.5 py-1.5 rounded-xl bg-[#D4AF37]/10 border border-[#D4AF37]/30 flex items-center gap-2 text-[10px] font-mono text-[#F3E5AB] animate-pulse">
-              <Disc className="w-3 h-3 animate-spin text-[#D4AF37] shrink-0" />
+            <div className="mx-1 px-2.5 py-1.5 rounded-xl bg-aether-copper/10 border border-aether-copper/30 flex items-center gap-2 text-[11px] text-aether-copper-bright">
+              <Disc className="w-3 h-3 animate-spin text-aether-copper shrink-0" />
               <span className="truncate">
-                Syncing playlist audio: {syncStatus.resolved} / {syncStatus.total}
+                Syncing audio: <span className="font-mono tabular-nums">{syncStatus.resolved}/{syncStatus.total}</span>
               </span>
             </div>
           )}
@@ -166,14 +168,14 @@ export function Sidebar() {
               <div className="flex flex-col gap-1">
                 <button
                   onClick={() => openCreateModal("create")}
-                  className="flex items-center gap-3 px-3 py-2 rounded-xl text-xs text-aether-muted hover:text-aether-gold hover:bg-aether-elevated/40 transition text-left"
+                  className="flex items-center gap-3 px-3 py-2 rounded-xl text-xs text-aether-muted hover:text-aether-copper-bright hover:bg-aether-elevated/60 transition text-left"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span className="text-[11px]">New Playlist...</span>
                 </button>
                 <button
                   onClick={openImportModal}
-                  className="flex items-center gap-3 px-3 py-2 rounded-xl text-xs text-aether-muted hover:text-aether-gold hover:bg-aether-elevated/40 transition text-left"
+                  className="flex items-center gap-3 px-3 py-2 rounded-xl text-xs text-aether-muted hover:text-aether-copper-bright hover:bg-aether-elevated/60 transition text-left"
                 >
                   <UploadCloud className="w-3.5 h-3.5" />
                   <span className="text-[11px]">Import Playlist...</span>
@@ -189,8 +191,8 @@ export function Sidebar() {
                       href={`/playlist/${pl.id}`}
                       className={`group flex items-center justify-between px-3 py-2 rounded-xl text-xs truncate transition ${
                         pathname === `/playlist/${pl.id}`
-                          ? "text-aether-gold bg-aether-gold-glow/40 border border-aether-gold/20"
-                          : "text-aether-subdued hover:text-white hover:bg-aether-elevated/50"
+                          ? "text-aether-copper-bright bg-aether-elevated border border-aether-copper/25"
+                          : "text-aether-subdued hover:text-aether-text hover:bg-aether-surface"
                       }`}
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
@@ -199,7 +201,7 @@ export function Sidebar() {
                       </div>
                       {isLocal && (
                         <span
-                          className="w-1.5 h-1.5 rounded-full bg-amber-400/70 shrink-0 group-hover:scale-125 transition"
+                          className="w-1.5 h-1.5 rounded-full bg-aether-copper/80 shrink-0 group-hover:scale-125 transition"
                           title="Local Vault collection"
                         />
                       )}
@@ -215,7 +217,7 @@ export function Sidebar() {
                       setIsSyncingAll(false);
                     }}
                     disabled={isSyncingAll}
-                    className="w-full mt-1 flex items-center justify-center gap-1.5 py-1 px-2 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-300 text-[10px] font-mono transition"
+                    className="w-full mt-1 flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg bg-aether-copper/10 hover:bg-aether-copper/20 border border-aether-copper/30 text-aether-copper-bright text-[11px] font-medium transition"
                     title="Upload all local playlists to Supabase Cloud"
                   >
                     <CloudUpload
@@ -229,10 +231,10 @@ export function Sidebar() {
                   </button>
                 )}
 
-                <div className="pt-1.5 flex items-center gap-1 border-t border-aether-border/20 mt-1">
+                <div className="pt-1.5 flex items-center gap-1 border-t border-aether-border mt-1">
                   <button
                     onClick={() => openCreateModal("create")}
-                    className="flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-[10px] text-aether-muted hover:text-aether-gold hover:bg-aether-elevated/40 transition"
+                    className="flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-[11px] text-aether-muted hover:text-aether-copper-bright hover:bg-aether-surface transition"
                     title="Create New Playlist"
                   >
                     <Plus className="w-3 h-3" />
@@ -240,7 +242,7 @@ export function Sidebar() {
                   </button>
                   <button
                     onClick={openImportModal}
-                    className="flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-[10px] text-aether-muted hover:text-aether-gold hover:bg-aether-elevated/40 transition"
+                    className="flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-[11px] text-aether-muted hover:text-aether-copper-bright hover:bg-aether-surface transition"
                     title="Import Playlist"
                   >
                     <UploadCloud className="w-3 h-3" />
@@ -254,23 +256,23 @@ export function Sidebar() {
       </div>
 
       {/* User Auth Section */}
-      <div className="pt-3 border-t border-aether-border/40">
+      <div className="pt-3 border-t border-aether-border">
         {user ? (
-          <div className="flex items-center justify-between p-2 rounded-xl bg-aether-surface/60 border border-aether-border/50">
+          <div className="flex items-center justify-between p-2 rounded-xl bg-aether-surface border border-aether-border">
             <button
               onClick={openSecurityModal}
               className="flex items-center gap-2.5 min-w-0 pr-1 text-left hover:opacity-90 transition group flex-1"
-              title="Open Sanctuary Security Center"
+              title="Open Account Security Center"
             >
-              <div className="w-7 h-7 rounded-lg bg-aether-gold/15 border border-aether-gold/30 flex items-center justify-center text-aether-gold shrink-0 group-hover:border-aether-gold transition">
+              <div className="w-7 h-7 rounded-lg bg-aether-copper/15 border border-aether-copper/30 flex items-center justify-center text-aether-copper shrink-0 group-hover:border-aether-copper transition">
                 <User className="w-4 h-4" />
               </div>
               <div className="flex flex-col min-w-0">
-                <span className="text-white text-[11px] font-semibold truncate group-hover:text-aether-gold transition">
+                <span className="text-aether-text text-[11px] font-semibold truncate group-hover:text-aether-copper-bright transition">
                   {user.email?.split("@")[0]}
                 </span>
-                <span className="text-[9px] text-aether-gold font-mono truncate flex items-center gap-1">
-                  <span>Security & Key</span> &rarr;
+                <span className="text-[10px] text-aether-copper truncate">
+                  Security &amp; Key
                 </span>
               </div>
             </button>
@@ -278,6 +280,7 @@ export function Sidebar() {
               onClick={signOut}
               className="p-1.5 text-aether-muted hover:text-rose-400 rounded-lg hover:bg-aether-elevated transition"
               title="Sign Out"
+              aria-label="Sign Out"
             >
               <LogOut className="w-3.5 h-3.5" />
             </button>
@@ -285,7 +288,7 @@ export function Sidebar() {
         ) : (
           <button
             onClick={openAuthModal}
-            className="flex items-center justify-center gap-2 w-full py-2.5 px-3 rounded-xl bg-aether-surface hover:bg-aether-elevated border border-aether-gold/30 hover:border-aether-gold text-aether-gold font-medium text-xs tracking-wider transition shadow-sm"
+            className="flex items-center justify-center gap-2 w-full py-2.5 px-3 rounded-xl bg-aether-surface hover:bg-aether-elevated border border-aether-copper/35 hover:border-aether-copper text-aether-copper-bright font-medium text-xs transition shadow-sm"
           >
             <LogIn className="w-3.5 h-3.5" />
             <span>Sign In / Join</span>
@@ -294,14 +297,14 @@ export function Sidebar() {
 
         <button
           onClick={() => window.dispatchEvent(new KeyboardEvent("keydown", { key: "?" }))}
-          className="flex items-center justify-between w-full px-2.5 py-1.5 rounded-lg text-[11px] text-zinc-500 hover:text-zinc-300 hover:bg-white/[0.04] transition mt-2"
+          className="flex items-center justify-between w-full px-2.5 py-1.5 rounded-lg text-[11px] text-aether-muted hover:text-aether-text hover:bg-aether-surface transition mt-2"
           title="View Keyboard Shortcuts (?)"
         >
           <span className="flex items-center gap-2">
-            <Keyboard className="w-3.5 h-3.5 text-[#D4AF37]" />
+            <Keyboard className="w-3.5 h-3.5 text-aether-copper" />
             <span>Hotkeys</span>
           </span>
-          <kbd className="px-1.5 py-0.5 rounded bg-zinc-900 border border-white/10 font-mono text-[9px] text-[#F3E5AB]">
+          <kbd className="px-1.5 py-0.5 rounded bg-aether-surface border border-aether-border font-mono text-[10px] text-aether-copper-bright">
             ?
           </kbd>
         </button>

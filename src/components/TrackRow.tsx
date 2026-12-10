@@ -65,34 +65,34 @@ export function TrackRow({
       role="button"
       aria-label={`Play ${track.title} by ${track.artist}`}
       onContextMenu={handleContextMenu}
-      className={`group flex items-center justify-between px-3 py-2.5 rounded-xl transition cursor-pointer select-none text-xs focus-visible:ring-2 focus-visible:ring-[#D4AF37] focus-visible:outline-none ${
+      className={`group flex items-center justify-between px-3 py-2.5 rounded-xl transition cursor-pointer select-none text-xs focus-visible:ring-2 focus-visible:ring-aether-copper focus-visible:outline-none ${
         isCurrent
-          ? "bg-[#D4AF37]/10 border border-[#D4AF37]/30"
-          : "border border-transparent hover:bg-white/5 hover:border-white/10"
+          ? "bg-aether-copper/12 border border-aether-copper/35"
+          : "border border-transparent hover:bg-aether-surface hover:border-aether-border"
       }`}
     >
       {/* Left: Index / Equalizer & Track Details */}
       <div className="flex items-center gap-3.5 flex-1 min-w-0 pr-4">
         {/* Index or Live Equalizer */}
-        <div className="w-5 text-center text-aether-muted text-[11px] font-mono shrink-0 flex items-center justify-center">
+        <div className="w-5 text-center text-aether-muted text-[11px] font-mono tabular-nums shrink-0 flex items-center justify-center">
           {isCurrent && isPlaying ? (
             <div className="flex items-end gap-0.5 h-3.5">
-              <span className="w-0.5 bg-[#D4AF37] rounded-full animate-[pulse_0.6s_ease-in-out_infinite] h-full" />
-              <span className="w-0.5 bg-[#F3E5AB] rounded-full animate-[pulse_0.9s_ease-in-out_infinite_0.15s] h-2.5" />
-              <span className="w-0.5 bg-[#D4AF37] rounded-full animate-[pulse_0.75s_ease-in-out_infinite_0.3s] h-3.5" />
+              <span className="w-0.5 bg-aether-copper rounded-full animate-[pulse_0.6s_ease-in-out_infinite] h-full" />
+              <span className="w-0.5 bg-aether-copper-bright rounded-full animate-[pulse_0.9s_ease-in-out_infinite_0.15s] h-2.5" />
+              <span className="w-0.5 bg-aether-copper rounded-full animate-[pulse_0.75s_ease-in-out_infinite_0.3s] h-3.5" />
             </div>
           ) : isCurrent ? (
-            <Play className="w-3.5 h-3.5 fill-[#D4AF37] text-[#D4AF37]" />
+            <Play className="w-3.5 h-3.5 fill-aether-copper text-aether-copper" />
           ) : (
             <>
               <span className="group-hover:hidden">{track.rank ? `#${track.rank}` : index + 1}</span>
-              <Play className="w-3.5 h-3.5 fill-[#D4AF37] text-[#D4AF37] hidden group-hover:block" />
+              <Play className="w-3.5 h-3.5 fill-aether-copper text-aether-copper hidden group-hover:block" />
             </>
           )}
         </div>
 
         {/* Artwork Thumbnail */}
-        <div className="w-10 h-10 rounded-lg overflow-hidden bg-aether-highlight shrink-0 shadow border border-aether-border/40">
+        <div className="w-10 h-10 rounded-lg overflow-hidden bg-aether-highlight shrink-0 shadow border border-aether-border">
           <img
             src={thumbnailSrc}
             alt={track.title}
@@ -104,8 +104,8 @@ export function TrackRow({
         {/* Title & Artist */}
         <div className="flex flex-col min-w-0">
           <span
-            className={`font-medium tracking-wide truncate ${
-              isCurrent ? "text-[#F3E5AB] font-semibold" : "text-white"
+            className={`font-medium truncate ${
+              isCurrent ? "text-aether-copper-bright font-semibold" : "text-aether-text"
             }`}
           >
             {track.title}
@@ -119,7 +119,7 @@ export function TrackRow({
       {/* Center: Album */}
       <div
         className={`hidden md:block w-1/4 truncate text-[11px] pr-4 transition-colors ${
-          isCurrent ? "text-zinc-300 font-medium" : "text-aether-muted group-hover:text-zinc-300"
+          isCurrent ? "text-aether-subdued font-medium" : "text-aether-muted group-hover:text-aether-subdued"
         }`}
       >
         {track.album || "Single"}
@@ -135,10 +135,11 @@ export function TrackRow({
                 e.stopPropagation();
                 onMoveUp?.();
               }}
-              className={`p-1 rounded hover:bg-white/10 transition ${
+              aria-label="Move track up"
+              className={`p-1 rounded hover:bg-aether-elevated transition ${
                 onMoveUp
-                  ? "text-zinc-400 hover:text-[#D4AF37]"
-                  : "text-zinc-600 opacity-25 cursor-not-allowed"
+                  ? "text-aether-subdued hover:text-aether-copper-bright"
+                  : "text-aether-muted opacity-25 cursor-not-allowed"
               }`}
               title="Move up"
             >
@@ -150,10 +151,11 @@ export function TrackRow({
                 e.stopPropagation();
                 onMoveDown?.();
               }}
-              className={`p-1 rounded hover:bg-white/10 transition ${
+              aria-label="Move track down"
+              className={`p-1 rounded hover:bg-aether-elevated transition ${
                 onMoveDown
-                  ? "text-zinc-400 hover:text-[#D4AF37]"
-                  : "text-zinc-600 opacity-25 cursor-not-allowed"
+                  ? "text-aether-subdued hover:text-aether-copper-bright"
+                  : "text-aether-muted opacity-25 cursor-not-allowed"
               }`}
               title="Move down"
             >
@@ -167,15 +169,16 @@ export function TrackRow({
             e.stopPropagation();
             toggleLike(track);
           }}
+          aria-label={isLiked ? "Remove from Vault" : "Save to Vault"}
           className={`p-1 rounded transition ${
             isLiked
-              ? "text-aether-gold opacity-100"
-              : "opacity-0 group-hover:opacity-100 hover:text-white"
+              ? "text-aether-copper opacity-100"
+              : "opacity-0 group-hover:opacity-100 hover:text-aether-text"
           }`}
           title={isLiked ? "Saved in Vault" : "Save to Vault"}
         >
           <Bookmark
-            className={`w-3.5 h-3.5 ${isLiked ? "fill-aether-gold" : ""}`}
+            className={`w-3.5 h-3.5 ${isLiked ? "fill-aether-copper" : ""}`}
           />
         </button>
 
@@ -185,7 +188,8 @@ export function TrackRow({
               e.stopPropagation();
               onRemove();
             }}
-            className="p-1 rounded text-zinc-500 hover:text-red-400 hover:bg-red-500/10 transition opacity-0 group-hover:opacity-100"
+            aria-label="Remove track"
+            className="p-1 rounded text-aether-muted hover:text-rose-400 hover:bg-rose-500/10 transition opacity-0 group-hover:opacity-100"
             title="Remove from collection"
           >
             <Trash2 className="w-3.5 h-3.5" />
@@ -198,7 +202,8 @@ export function TrackRow({
             e.stopPropagation();
             openContextMenu(track, { x: e.clientX, y: e.clientY }, tracksContext);
           }}
-          className="p-1 rounded text-zinc-400 hover:text-white transition opacity-60 md:opacity-0 group-hover:opacity-100 hover:bg-white/10"
+          aria-label="More options"
+          className="p-1 rounded text-aether-subdued hover:text-aether-text transition opacity-60 md:opacity-0 group-hover:opacity-100 hover:bg-aether-elevated"
           title="More options"
         >
           <MoreHorizontal className="w-3.5 h-3.5" />

@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "High-fidelity, zero-storage music player for discerning listeners",
     start_url: "/",
     display: "standalone",
-    background_color: "#060709",
-    theme_color: "#060709",
+    background_color: "#0B0A09",
+    theme_color: "#0B0A09",
     orientation: "portrait-primary",
     icons: [
       {

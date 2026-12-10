@@ -261,11 +261,11 @@ export default function PlaylistPage() {
   return (
     <div className="flex-1 flex flex-col">
       {/* Header Banner */}
-      <div className="bg-gradient-to-b from-aether-surface via-aether-elevated to-aether-dark p-6 md:p-12 flex flex-col sm:flex-row sm:items-end justify-between gap-6 border-b border-aether-border/30">
+      <div className="bg-gradient-to-b from-aether-surface via-aether-elevated to-aether-dark p-6 md:p-12 flex flex-col sm:flex-row sm:items-end justify-between gap-6 border-b border-aether-border">
         <div className="flex items-center sm:items-end gap-5">
           {/* Cover Artwork */}
           <div
-            className={`w-24 h-24 sm:w-36 sm:h-36 md:w-44 md:h-44 rounded-2xl border border-aether-gold/40 flex items-center justify-center text-aether-gold shadow-gold-glow shrink-0 overflow-hidden relative ${
+            className={`w-24 h-24 sm:w-36 sm:h-36 md:w-44 md:h-44 rounded-2xl border border-aether-copper/40 flex items-center justify-center text-aether-copper shadow-copper-glow shrink-0 overflow-hidden relative ${
               activePreset
                 ? `bg-gradient-to-br ${activePreset.css}`
                 : "bg-gradient-to-br from-aether-surface via-aether-elevated to-aether-highlight"
@@ -273,8 +273,8 @@ export default function PlaylistPage() {
           >
             {activePreset ? (
               <div className="flex flex-col items-center justify-center gap-1.5 p-3 text-center">
-                <ListMusic className="w-10 h-10 sm:w-16 sm:h-16 text-white drop-shadow-lg" />
-                <span className="text-[10px] font-mono tracking-widest uppercase text-white/80 font-bold hidden sm:block">
+                <ListMusic className="w-10 h-10 sm:w-16 sm:h-16 text-aether-text drop-shadow-lg" />
+                <span className="text-[11px] font-medium text-aether-text/90 hidden sm:block">
                   {activePreset.name}
                 </span>
               </div>
@@ -286,47 +286,47 @@ export default function PlaylistPage() {
                 className="w-full h-full object-cover"
               />
             ) : (
-              <ListMusic className="w-10 h-10 sm:w-16 sm:h-16 text-aether-gold" />
+              <ListMusic className="w-10 h-10 sm:w-16 sm:h-16 text-aether-copper" />
             )}
           </div>
 
           {/* Details */}
           <div className="flex flex-col gap-1 sm:gap-2 max-w-xl">
             <div className="flex items-center gap-2">
-              <span className="text-[#D4AF37] text-xs font-semibold tracking-wider uppercase">
+              <span className="text-aether-copper-bright text-xs font-medium tracking-wide">
                 Custom Playlist
               </span>
 
               {/* Cloud Sync Status Pill */}
               {isLocal ? (
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-950/40 border border-amber-800/40 text-amber-300 text-[10px] font-mono">
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-aether-copper/15 border border-aether-copper/30 text-aether-copper-bright text-[11px] font-medium">
                   <Cloud className="w-2.5 h-2.5" />
-                  <span>Local Studio Vault</span>
+                  <span>Local Vault</span>
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-950/40 border border-emerald-800/40 text-emerald-300 text-[10px] font-mono">
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-950/40 border border-emerald-800/40 text-emerald-300 text-[11px] font-medium">
                   <CheckCircle className="w-2.5 h-2.5" />
-                  <span>Cloud Synchronized</span>
+                  <span>Cloud Synced</span>
                 </span>
               )}
             </div>
 
-            <h1 className="text-2xl sm:text-4xl md:text-5xl font-black text-white tracking-tight">
+            <h1 className="font-serif font-normal text-3xl sm:text-5xl md:text-6xl text-aether-text tracking-[-0.02em] leading-[1.05]">
               {playlist?.name || "Curated Playlist"}
             </h1>
 
             {playlist?.description && (
-              <p className="text-aether-subdued text-xs font-light leading-relaxed">
+              <p className="text-aether-subdued text-xs leading-relaxed">
                 {playlist.description}
               </p>
             )}
 
-            <div className="flex items-center gap-2 text-xs text-aether-subdued mt-1 font-mono">
+            <div className="flex items-center gap-2 text-xs text-aether-subdued mt-1 font-mono tabular-nums">
               <span>
-                {tracks.length} {tracks.length === 1 ? "Composition" : "Compositions"}
+                {tracks.length} {tracks.length === 1 ? "Track" : "Tracks"}
               </span>
               <span>•</span>
-              <span className="text-zinc-400">{runtimeFormatted}</span>
+              <span className="text-aether-muted">{runtimeFormatted}</span>
             </div>
           </div>
         </div>
@@ -336,9 +336,9 @@ export default function PlaylistPage() {
           {tracks.length > 0 && (
             <button
               onClick={() => playTrack(tracks[0], tracks)}
-              className="flex items-center gap-2 bg-gradient-to-r from-aether-gold-hover via-aether-gold to-aether-gold-muted text-black font-bold text-xs uppercase tracking-widest px-5 py-3 rounded-full shadow-gold-glow hover:scale-105 active:scale-95 transition-all"
+              className="flex items-center gap-2 bg-aether-copper hover:bg-aether-copper-bright text-[#0B0A09] font-semibold text-xs px-5 py-3 rounded-xl shadow-copper-glow transition-all"
             >
-              <Play className="w-4 h-4 fill-black text-black" />
+              <Play className="w-4 h-4 fill-[#0B0A09] text-[#0B0A09]" />
               <span>Play</span>
             </button>
           )}
@@ -347,7 +347,7 @@ export default function PlaylistPage() {
           {playlist && (
             <button
               onClick={() => openEditModal(playlist)}
-              className="flex items-center gap-1.5 px-4 py-3 rounded-full bg-white/5 hover:bg-white/10 border border-aether-border/60 hover:border-aether-gold/40 text-zinc-300 hover:text-[#D4AF37] text-xs font-medium transition"
+              className="flex items-center gap-1.5 px-4 py-3 rounded-xl bg-aether-surface hover:bg-aether-elevated border border-aether-border hover:border-aether-copper/45 text-aether-subdued hover:text-aether-copper-bright text-xs font-medium transition"
               title="Edit Collection & Artwork"
             >
               <Edit3 className="w-3.5 h-3.5" />
@@ -360,7 +360,7 @@ export default function PlaylistPage() {
             <button
               onClick={handleManualSync}
               disabled={isSyncing}
-              className="flex items-center gap-1.5 px-4 py-3 rounded-full bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-300 text-xs font-medium transition disabled:opacity-50"
+              className="flex items-center gap-1.5 px-4 py-3 rounded-xl bg-aether-copper/15 hover:bg-aether-copper/25 border border-aether-copper/35 text-aether-copper-bright text-xs font-medium transition disabled:opacity-50"
               title="Upload to Supabase Cloud"
             >
               {isSyncing ? (
@@ -376,24 +376,24 @@ export default function PlaylistPage() {
           <div className="relative">
             <button
               onClick={() => setExportMenuOpen((prev) => !prev)}
-              className="flex items-center gap-1.5 px-4 py-3 rounded-full bg-white/5 hover:bg-white/10 border border-aether-border/60 text-zinc-300 hover:text-white text-xs font-medium transition"
+              className="flex items-center gap-1.5 px-4 py-3 rounded-xl bg-aether-surface hover:bg-aether-elevated border border-aether-border text-aether-subdued hover:text-aether-text text-xs font-medium transition"
               title="Export Playlist"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Export</span>
-              <ChevronDown className="w-3 h-3 text-zinc-500" />
+              <ChevronDown className="w-3 h-3 text-aether-muted" />
             </button>
 
             {exportMenuOpen && (
-              <div className="absolute right-0 mt-2 w-48 bg-aether-surface border border-aether-border/80 rounded-xl p-1.5 shadow-2xl z-20 flex flex-col gap-1">
+              <div className="absolute right-0 mt-2 w-48 bg-aether-surface border border-aether-border rounded-xl p-1.5 shadow-2xl z-20 flex flex-col gap-1">
                 <button
                   onClick={() => {
                     exportPlaylist(id, "m3u");
                     setExportMenuOpen(false);
                   }}
-                  className="flex items-center gap-2 p-2 rounded-lg text-left text-xs text-zinc-300 hover:text-white hover:bg-white/5 transition"
+                  className="flex items-center gap-2 p-2 rounded-lg text-left text-xs text-aether-subdued hover:text-aether-text hover:bg-aether-elevated transition"
                 >
-                  <Download className="w-3.5 h-3.5 text-[#D4AF37]" />
+                  <Download className="w-3.5 h-3.5 text-aether-copper" />
                   <span>Download .M3U8</span>
                 </button>
                 <button
@@ -401,9 +401,9 @@ export default function PlaylistPage() {
                     exportPlaylist(id, "json");
                     setExportMenuOpen(false);
                   }}
-                  className="flex items-center gap-2 p-2 rounded-lg text-left text-xs text-zinc-300 hover:text-white hover:bg-white/5 transition"
+                  className="flex items-center gap-2 p-2 rounded-lg text-left text-xs text-aether-subdued hover:text-aether-text hover:bg-aether-elevated transition"
                 >
-                  <Download className="w-3.5 h-3.5 text-[#D4AF37]" />
+                  <Download className="w-3.5 h-3.5 text-aether-copper" />
                   <span>Download .JSON</span>
                 </button>
               </div>
@@ -413,8 +413,9 @@ export default function PlaylistPage() {
           {/* Delete Playlist Button */}
           <button
             onClick={handleDelete}
-            className="p-3 rounded-full hover:bg-rose-950/40 border border-aether-border/60 hover:border-rose-700/60 text-aether-subdued hover:text-rose-400 transition"
+            className="p-3 rounded-xl hover:bg-rose-950/40 border border-aether-border hover:border-rose-700/60 text-aether-subdued hover:text-rose-400 transition"
             title="Delete Playlist"
+            aria-label="Delete playlist"
           >
             <Trash2 className="w-4 h-4" />
           </button>
@@ -427,57 +428,58 @@ export default function PlaylistPage() {
         {tracks.length > 5 && (
           <div className="flex items-center justify-between gap-4">
             <div className="relative flex-1 max-w-sm">
-              <Search className="w-3.5 h-3.5 text-zinc-500 absolute left-3 top-3 pointer-events-none" />
+              <Search className="w-3.5 h-3.5 text-aether-muted absolute left-3 top-3 pointer-events-none" />
               <input
                 type="text"
                 value={filterQuery}
                 onChange={(e) => setFilterQuery(e.target.value)}
                 placeholder="Filter tracks in playlist..."
-                className="w-full bg-aether-dark/80 border border-aether-border/50 rounded-xl text-white text-xs pl-8 pr-3 py-2 placeholder-zinc-600 focus:outline-none focus:border-aether-gold transition"
+                className="w-full bg-aether-surface border border-aether-border rounded-xl text-aether-text text-xs pl-8 pr-3 py-2 placeholder-aether-muted focus:outline-none focus:border-aether-copper transition"
               />
               {filterQuery && (
                 <button
                   onClick={() => setFilterQuery("")}
-                  className="absolute right-3 top-2.5 text-zinc-500 hover:text-white text-xs"
+                  className="absolute right-3 top-2.5 text-aether-muted hover:text-aether-text text-xs"
+                  aria-label="Clear filter"
                 >
                   ×
                 </button>
               )}
             </div>
 
-            <span className="text-[11px] font-mono text-zinc-500 hidden sm:block">
-              {filteredTracks.length} of {tracks.length} compositions
+            <span className="text-[11px] font-mono tabular-nums text-aether-muted hidden sm:block">
+              {filteredTracks.length} of {tracks.length} tracks
             </span>
           </div>
         )}
 
         {loading ? (
-          <div className="text-aether-gold text-xs font-mono tracking-widest uppercase animate-pulse py-12 text-center">
-            Fetching playlist compositions...
+          <div className="text-aether-copper-bright text-xs font-medium animate-pulse py-12 text-center">
+            Loading playlist tracks...
           </div>
         ) : tracks.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-20 gap-4 text-center">
             <ListMusic className="w-12 h-12 text-aether-muted stroke-[1.5]" />
-            <h2 className="text-xl font-bold text-white tracking-tight">
-              This playlist has no compositions yet
+            <h2 className="font-serif font-normal text-2xl text-aether-text tracking-tight">
+              This playlist has no tracks yet
             </h2>
             <p className="text-aether-subdued text-xs max-w-sm leading-relaxed">
               Find tracks in Discover or Search to add them to this playlist.
             </p>
             <Link
               href="/search"
-              className="flex items-center gap-2 bg-gradient-to-r from-aether-gold-hover via-aether-gold to-aether-gold-muted text-black font-bold text-xs uppercase tracking-widest px-6 py-3 rounded-full hover:scale-105 active:scale-95 transition-all shadow-gold-glow mt-3"
+              className="flex items-center gap-2 bg-aether-copper hover:bg-aether-copper-bright text-[#0B0A09] font-semibold text-xs px-6 py-3 rounded-xl transition-all mt-3"
             >
               <Compass className="w-4 h-4" />
-              <span>Explore Catalog</span>
+              <span>Browse Catalog</span>
             </Link>
           </div>
         ) : (
           <div className="flex flex-col">
-            <div className="border-b border-aether-border/30 pb-2 px-3 flex items-center justify-between text-[10px] font-mono text-aether-muted uppercase tracking-widest mb-2">
+            <div className="border-b border-aether-border pb-2 px-3 flex items-center justify-between text-[11px] text-aether-muted mb-2">
               <div className="flex items-center gap-4">
-                <span className="w-5 text-center">#</span>
-                <span>Composition</span>
+                <span className="w-5 text-center font-mono">#</span>
+                <span>Track</span>
               </div>
               <div className="flex items-center gap-6">
                 <Clock className="w-3.5 h-3.5" />
@@ -517,17 +519,17 @@ export default function PlaylistPage() {
                         Math.min(prev + CHUNK_SIZE, filteredTracks.length)
                       )
                     }
-                    className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-aether-elevated hover:bg-aether-highlight border border-aether-gold/30 hover:border-aether-gold text-aether-gold text-xs font-mono tracking-wider transition shadow-sm hover:scale-105 active:scale-95"
+                    className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-aether-elevated hover:bg-aether-highlight border border-aether-copper/35 hover:border-aether-copper text-aether-copper-bright text-xs font-medium transition shadow-sm"
                   >
                     <span>
-                      Showing {visibleCount} of {filteredTracks.length} compositions • Load 200 more
+                      Showing <span className="font-mono tabular-nums">{visibleCount}</span> of <span className="font-mono tabular-nums">{filteredTracks.length}</span> tracks • Load 200 more
                     </span>
                   </button>
                   <button
                     onClick={() => setVisibleCount(filteredTracks.length)}
-                    className="flex items-center gap-2 px-4 py-2.5 rounded-full bg-aether-surface hover:bg-aether-elevated border border-aether-border/60 hover:border-aether-gold/50 text-white text-xs font-mono tracking-wider transition shadow-sm hover:scale-105 active:scale-95"
+                    className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-aether-surface hover:bg-aether-elevated border border-aether-border hover:border-aether-copper/50 text-aether-text text-xs font-medium transition shadow-sm"
                   >
-                    <span>Show All ({filteredTracks.length})</span>
+                    <span>Show All (<span className="font-mono tabular-nums">{filteredTracks.length}</span>)</span>
                   </button>
                 </div>
               </div>

@@ -10,9 +10,7 @@ import {
   Disc,
   Clock,
   Trash2,
-  Sparkles,
   Flame,
-  Layers,
   Music2,
 } from "lucide-react";
 import { Track } from "@/types/music";
@@ -24,50 +22,50 @@ const MOODS = [
   {
     name: "Nocturne Ambient",
     sub: "Atmospheric & Calm",
-    gradient: "from-[#14151C] to-[#1E1F2A]",
+    gradient: "from-[#191614] to-[#231F1B]",
     query: "Ambient Nocturne Calm Atmospheric",
   },
   {
-    name: "Obsidian Electronic",
+    name: "Carbon Electronic",
     sub: "Deep Synth & Bass",
-    gradient: "from-[#12141C] to-[#252838]",
+    gradient: "from-[#161413] to-[#26211D]",
     query: "Electronic Synthwave Deep Bass Melodic",
   },
   {
     name: "Neoclassical & Piano",
     sub: "Strings & Keys",
-    gradient: "from-[#16151B] to-[#2B2735]",
+    gradient: "from-[#1A1614] to-[#29221D]",
     query: "Neoclassical Piano Strings Contemporary",
   },
   {
     name: "Deep House & Groove",
     sub: "Late Night Melodic",
-    gradient: "from-[#15171B] to-[#222731]",
+    gradient: "from-[#171513] to-[#28221C]",
     query: "Deep House Melodic Late Night",
   },
   {
     name: "Lo-Fi Resonance",
     sub: "Tapes & Vinyl Heat",
-    gradient: "from-[#181615] to-[#2D2824]",
+    gradient: "from-[#1B1714] to-[#2E251E]",
     query: "Lo-Fi Hip Hop Chill Beats Vinyl",
   },
   {
     name: "Cinematic Horizons",
     sub: "Film Scores & Epics",
-    gradient: "from-[#12161A] to-[#202933]",
+    gradient: "from-[#151413] to-[#241E1A]",
     query: "Cinematic Film Score Hans Zimmer Orchestral",
   },
   {
     name: "Soul & Warm Jazz",
     sub: "Analog Brass & Rhodes",
-    gradient: "from-[#1A1615] to-[#332A24]",
+    gradient: "from-[#1D1713] to-[#32241B]",
     query: "Soul Jazz Rhodes Analog Brass Warm",
   },
   {
-    name: "Audiophile Masters",
-    sub: "Ultra High-Fidelity Reference",
-    gradient: "from-[#1C1814] to-[#382E22]",
-    query: "Audiophile Reference Hi-Res Acoustic Master",
+    name: "Acoustic Reference",
+    sub: "Studio Vocal & Unplugged",
+    gradient: "from-[#1E1814] to-[#362519]",
+    query: "Audiophile Reference Acoustic Unplugged",
   },
 ];
 
@@ -201,14 +199,14 @@ function SearchContent() {
       {/* Search Input Bar & Quick Filters */}
       <div className="flex flex-col gap-3 max-w-2xl">
         <div className="relative w-full">
-          <SearchIcon className="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-aether-gold" />
+          <SearchIcon className="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-aether-copper" />
           <input
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search artist, composition, acoustic master... (Press / to focus)"
+            placeholder="Search artist, track, or album... (Press / to focus)"
             autoFocus
-            className="w-full bg-aether-surface/80 border border-aether-border/60 text-white placeholder-aether-muted text-xs tracking-wider rounded-2xl pl-12 pr-10 py-3.5 focus:outline-none focus:border-aether-gold/80 focus:ring-1 focus:ring-aether-gold/50 transition-all shadow-inner"
+            className="w-full bg-aether-surface border border-aether-border text-aether-text placeholder-aether-muted text-xs rounded-xl pl-12 pr-10 py-3.5 focus:outline-none focus:border-aether-copper focus:ring-1 focus:ring-aether-copper/50 transition-all shadow-inner"
           />
           {query && (
             <button
@@ -216,8 +214,9 @@ function SearchContent() {
                 setQuery("");
                 window.history.replaceState(null, "", "/search");
               }}
-              className="absolute right-3.5 top-1/2 -translate-y-1/2 p-1 text-aether-muted hover:text-white transition"
+              className="absolute right-3.5 top-1/2 -translate-y-1/2 p-1 text-aether-muted hover:text-aether-text transition"
               title="Clear Search"
+              aria-label="Clear search"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -226,15 +225,15 @@ function SearchContent() {
 
         {/* Quick Suggestion Pills */}
         <div className="flex items-center gap-1.5 overflow-x-auto custom-scrollbar pb-1 text-[11px]">
-          <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-wider shrink-0 mr-1 flex items-center gap-1">
-            <Flame className="w-3 h-3 text-[#D4AF37]" />
+          <span className="text-[11px] font-medium text-aether-muted shrink-0 mr-1 flex items-center gap-1">
+            <Flame className="w-3 h-3 text-aether-copper" />
             Trending:
           </span>
           {QUICK_FILTERS.map((filter) => (
             <button
               key={filter}
               onClick={() => handleSelectQuery(filter)}
-              className="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/10 hover:border-[#D4AF37]/50 hover:bg-[#D4AF37]/10 text-zinc-300 hover:text-[#F3E5AB] transition whitespace-nowrap shrink-0 text-[11px]"
+              className="px-2.5 py-1 rounded-md bg-aether-surface border border-aether-border hover:border-aether-copper/50 hover:bg-aether-copper/10 text-aether-subdued hover:text-aether-copper-bright transition whitespace-nowrap shrink-0 text-[11px]"
             >
               {filter}
             </button>
@@ -244,9 +243,9 @@ function SearchContent() {
 
       {/* Loading Indicator */}
       {loading && (
-        <div className="flex items-center gap-2 text-aether-gold text-xs font-mono tracking-widest uppercase animate-pulse">
-          <span className="w-2 h-2 rounded-full bg-[#D4AF37] animate-ping" />
-          <span>Scanning global frequency catalog...</span>
+        <div className="flex items-center gap-2 text-aether-copper-bright text-xs font-medium animate-pulse">
+          <span className="w-2 h-2 rounded-full bg-aether-copper animate-ping" />
+          <span>Searching music catalog...</span>
         </div>
       )}
 
@@ -254,13 +253,13 @@ function SearchContent() {
       {!query && recentSearches.length > 0 && (
         <div className="flex flex-col gap-2.5 max-w-2xl animate-in fade-in duration-200">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-mono font-semibold text-zinc-400 uppercase tracking-widest flex items-center gap-1.5">
-              <Clock className="w-3 h-3 text-[#D4AF37]" />
+            <span className="text-xs font-semibold text-aether-subdued flex items-center gap-1.5">
+              <Clock className="w-3.5 h-3.5 text-aether-copper" />
               Recent Searches
             </span>
             <button
               onClick={clearAllRecentSearches}
-              className="text-[10px] text-zinc-500 hover:text-rose-400 transition flex items-center gap-1"
+              className="text-[11px] text-aether-muted hover:text-rose-400 transition flex items-center gap-1"
             >
               <Trash2 className="w-3 h-3" />
               <span>Clear History</span>
@@ -272,14 +271,15 @@ function SearchContent() {
               <div
                 key={term}
                 onClick={() => handleSelectQuery(term)}
-                className="group flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-900/90 border border-white/10 hover:border-[#D4AF37]/40 hover:bg-[#D4AF37]/10 text-zinc-300 hover:text-white text-xs cursor-pointer transition shadow-sm"
+                className="group flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-aether-surface border border-aether-border hover:border-aether-copper/45 hover:bg-aether-copper/10 text-aether-subdued hover:text-aether-text text-xs cursor-pointer transition shadow-sm"
               >
-                <Clock className="w-3 h-3 text-zinc-500 group-hover:text-[#D4AF37] transition" />
+                <Clock className="w-3 h-3 text-aether-muted group-hover:text-aether-copper transition" />
                 <span>{term}</span>
                 <button
                   onClick={(e) => removeRecentSearch(e, term)}
-                  className="p-0.5 rounded text-zinc-500 hover:text-white hover:bg-white/10 ml-0.5 transition"
+                  className="p-0.5 rounded text-aether-muted hover:text-aether-text hover:bg-aether-highlight ml-0.5 transition"
                   title="Remove from history"
+                  aria-label={`Remove ${term} from search history`}
                 >
                   <X className="w-2.5 h-2.5" />
                 </button>
@@ -291,13 +291,13 @@ function SearchContent() {
 
       {/* Results Category Tabs (Visible when results exist) */}
       {!loading && results.length > 0 && (
-        <div className="flex items-center gap-2 border-b border-white/10 pb-3">
+        <div className="flex items-center gap-2 border-b border-aether-border pb-3">
           <button
             onClick={() => setActiveTab("all")}
             className={`px-3 py-1.5 rounded-xl text-xs font-medium transition ${
               activeTab === "all"
-                ? "bg-[#D4AF37] text-black font-semibold shadow-md"
-                : "text-zinc-400 hover:text-white hover:bg-white/5"
+                ? "bg-aether-copper text-[#0B0A09] font-semibold"
+                : "text-aether-subdued hover:text-aether-text hover:bg-aether-surface"
             }`}
           >
             All Results ({results.length})
@@ -308,11 +308,11 @@ function SearchContent() {
               onClick={() => setActiveTab("spotlight")}
               className={`px-3 py-1.5 rounded-xl text-xs font-medium transition ${
                 activeTab === "spotlight"
-                  ? "bg-[#D4AF37] text-black font-semibold shadow-md"
-                  : "text-zinc-400 hover:text-white hover:bg-white/5"
+                  ? "bg-aether-copper text-[#0B0A09] font-semibold"
+                  : "text-aether-subdued hover:text-aether-text hover:bg-aether-surface"
               }`}
             >
-              Prime Spotlight
+              Top Result
             </button>
           )}
 
@@ -320,11 +320,11 @@ function SearchContent() {
             onClick={() => setActiveTab("tracks")}
             className={`px-3 py-1.5 rounded-xl text-xs font-medium transition ${
               activeTab === "tracks"
-                ? "bg-[#D4AF37] text-black font-semibold shadow-md"
-                : "text-zinc-400 hover:text-white hover:bg-white/5"
+                ? "bg-aether-copper text-[#0B0A09] font-semibold"
+                : "text-aether-subdued hover:text-aether-text hover:bg-aether-surface"
             }`}
           >
-            Compositions ({results.length})
+            Tracks ({results.length})
           </button>
         </div>
       )}
@@ -337,18 +337,15 @@ function SearchContent() {
               {/* Top Spotlight Result */}
               {topResult && (
                 <div className="lg:col-span-1 flex flex-col gap-3">
-                  <span className="text-[10px] font-semibold text-aether-muted uppercase tracking-[0.2em]">
-                    Prime Result
+                  <span className="text-xs font-semibold text-aether-muted">
+                    Top Result
                   </span>
                   <div
                     onClick={() => playTrack(topResult, results)}
-                    className="group bg-aether-surface/50 hover:bg-aether-surface border border-aether-border/40 hover:border-aether-gold/30 p-6 rounded-2xl flex flex-col justify-between cursor-pointer transition relative shadow-xl overflow-hidden"
+                    className="group bg-aether-surface hover:bg-aether-elevated border border-aether-border hover:border-aether-copper/45 p-6 rounded-2xl flex flex-col justify-between cursor-pointer transition relative shadow-xl overflow-hidden"
                   >
-                    {/* Ambient Gold Radial Glow Behind Artwork */}
-                    <div className="absolute top-4 left-4 w-36 h-36 bg-[#D4AF37]/20 rounded-full blur-2xl pointer-events-none group-hover:bg-[#D4AF37]/30 transition-all duration-500" />
-
                     {/* Artwork Container */}
-                    <div className="relative w-28 h-28 rounded-xl overflow-hidden bg-aether-highlight shadow-xl mb-5 border border-white/10 group-hover:border-[#D4AF37]/40 transition-all duration-300 shrink-0 z-10">
+                    <div className="relative w-28 h-28 rounded-xl overflow-hidden bg-aether-highlight shadow-lg mb-5 border border-aether-border group-hover:border-aether-copper/45 transition-all duration-300 shrink-0 z-10">
                       <img
                         src={getHighResThumbnail(
                           topResult.thumbnail,
@@ -361,24 +358,23 @@ function SearchContent() {
                     </div>
 
                     {/* Metadata */}
-                    <div className="z-10 pr-12">
-                      <h3 className="text-xl font-bold text-white tracking-tight truncate">
+                    <div className="z-10 pr-14">
+                      <h3 className="font-serif font-normal text-3xl text-aether-text tracking-[-0.02em] leading-tight line-clamp-2">
                         {topResult.title}
                       </h3>
                       <div className="flex flex-wrap items-center gap-2 mt-2">
-                        <span className="text-[9px] font-mono font-semibold text-[#D4AF37] bg-[#D4AF37]/15 border border-[#D4AF37]/30 px-2 py-0.5 rounded tracking-wider uppercase">
-                          Master
-                        </span>
-                        <span className="text-[9px] font-mono font-semibold text-[#F3E5AB] bg-[#D4AF37]/10 border border-[#D4AF37]/25 px-2 py-0.5 rounded tracking-wider uppercase">
-                          24-Bit / 96kHz Hi-Res
-                        </span>
-                        <span className="text-zinc-400 text-xs truncate">
+                        <span className="text-aether-subdued text-xs font-medium truncate">
                           {topResult.artist}
                         </span>
+                        {topResult.durationFormatted && (
+                          <span className="text-[11px] font-mono tabular-nums text-aether-copper-bright bg-aether-copper/10 border border-aether-copper/30 px-2 py-0.5 rounded-md">
+                            {topResult.durationFormatted}
+                          </span>
+                        )}
                       </div>
                     </div>
 
-                    {/* Floating Circular Gold Play/Pause Button */}
+                    {/* Circular Copper Play/Pause Button */}
                     <button
                       onClick={(e) => {
                         e.stopPropagation();
@@ -388,13 +384,14 @@ function SearchContent() {
                           playTrack(topResult, results);
                         }
                       }}
-                      className="absolute bottom-6 right-6 w-12 h-12 rounded-full bg-gradient-to-tr from-[#C5A059] via-[#D4AF37] to-[#F3E5AB] text-black flex items-center justify-center shadow-[0_8px_24px_rgba(212,175,55,0.45)] hover:scale-110 active:scale-95 transition-all duration-200 z-10"
+                      aria-label={isTopPlaying ? `Pause ${topResult.title}` : `Play ${topResult.title}`}
+                      className="absolute bottom-6 right-6 w-12 h-12 rounded-full bg-aether-copper hover:bg-aether-copper-bright text-[#0B0A09] flex items-center justify-center shadow-copper-glow hover:scale-105 active:scale-95 transition-all duration-150 z-10"
                       title={isTopPlaying ? "Pause" : "Play"}
                     >
                       {isTopPlaying ? (
-                        <Pause className="w-5 h-5 fill-black text-black" />
+                        <Pause className="w-5 h-5 fill-[#0B0A09] text-[#0B0A09]" />
                       ) : (
-                        <Play className="w-5 h-5 fill-black text-black ml-0.5" />
+                        <Play className="w-5 h-5 fill-[#0B0A09] text-[#0B0A09] ml-0.5" />
                       )}
                     </button>
                   </div>
@@ -404,8 +401,8 @@ function SearchContent() {
               {/* Compositions Songs List */}
               {activeTab === "all" && (
                 <div className="lg:col-span-2 flex flex-col gap-3">
-                  <span className="text-[10px] font-semibold text-aether-muted uppercase tracking-[0.2em]">
-                    Compositions
+                  <span className="text-xs font-semibold text-aether-muted">
+                    Top Tracks
                   </span>
                   <div className="flex flex-col">
                     {results.slice(0, 5).map((track, idx) => (
@@ -425,10 +422,10 @@ function SearchContent() {
           {/* Extended Discography List */}
           {(activeTab === "all" || activeTab === "tracks") && (
             <div className="flex flex-col gap-3">
-              <span className="text-[10px] font-semibold text-aether-muted uppercase tracking-[0.2em]">
+              <span className="text-xs font-semibold text-aether-muted">
                 {activeTab === "tracks"
-                  ? `All Compositions (${results.length})`
-                  : "Extended Discography"}
+                  ? `All Results (${results.length})`
+                  : "More Results"}
               </span>
               <div className="flex flex-col">
                 {(activeTab === "tracks" ? results : results.slice(5)).map(
@@ -449,19 +446,19 @@ function SearchContent() {
 
       {/* Zero Results State */}
       {!loading && query && results.length === 0 && (
-        <div className="p-12 rounded-2xl border border-dashed border-white/10 text-center flex flex-col items-center justify-center gap-3 max-w-md mx-auto my-8">
-          <Music2 className="w-8 h-8 text-zinc-600 mb-1" />
-          <h3 className="text-sm font-semibold text-white">
-            No acoustic matches found
+        <div className="p-12 rounded-2xl border border-dashed border-aether-border text-center flex flex-col items-center justify-center gap-3 max-w-md mx-auto my-8">
+          <Music2 className="w-8 h-8 text-aether-muted mb-1" />
+          <h3 className="text-sm font-semibold text-aether-text">
+            No matching tracks found
           </h3>
-          <p className="text-xs text-zinc-400">
-            We couldn&apos;t find matching compositions for &ldquo;{query}&rdquo;.
+          <p className="text-xs text-aether-subdued">
+            We couldn&apos;t find matching tracks for &ldquo;{query}&rdquo;.
             Try searching by artist name, album, or explore curated soundscapes
             below.
           </p>
           <button
             onClick={() => setQuery("")}
-            className="mt-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs text-white font-medium transition"
+            className="mt-2 px-4 py-2 rounded-xl bg-aether-surface hover:bg-aether-elevated border border-aether-border text-xs text-aether-text font-medium transition"
           >
             Clear Search
           </button>
@@ -471,9 +468,9 @@ function SearchContent() {
       {/* Curated Soundscape Discovery Trays */}
       {!loading && !query && (
         <div className="flex flex-col gap-4 mt-2">
-          <div className="flex items-center gap-2 border-b border-aether-border/30 pb-3">
-            <Disc className="w-4 h-4 text-aether-gold" />
-            <h2 className="text-xs font-bold text-white tracking-wider uppercase">
+          <div className="flex items-center gap-2 border-b border-aether-border pb-3">
+            <Disc className="w-4 h-4 text-aether-copper" />
+            <h2 className="font-serif font-normal text-2xl text-aether-text tracking-[-0.01em]">
               Curated Soundscapes
             </h2>
           </div>
@@ -482,12 +479,12 @@ function SearchContent() {
               <div
                 key={mood.name}
                 onClick={() => handleSelectQuery(mood.query || mood.name)}
-                className={`p-5 rounded-2xl bg-gradient-to-br ${mood.gradient} border border-aether-border/40 hover:border-aether-gold/40 flex flex-col justify-between cursor-pointer hover:scale-[1.02] active:scale-[0.98] transition-all shadow-md group select-none`}
+                className={`p-5 rounded-xl bg-gradient-to-br ${mood.gradient} border border-aether-border hover:border-aether-copper/50 flex flex-col justify-between cursor-pointer hover:scale-[1.01] active:scale-[0.99] transition-all shadow-sm group select-none`}
               >
-                <span className="text-xs font-bold text-white tracking-wide group-hover:text-aether-gold transition">
+                <span className="font-serif font-normal text-xl text-aether-text tracking-tight group-hover:text-aether-copper-bright transition">
                   {mood.name}
                 </span>
-                <span className="text-[10px] text-aether-subdued font-mono mt-4">
+                <span className="text-[11px] text-aether-subdued mt-4">
                   {mood.sub}
                 </span>
               </div>
@@ -504,8 +501,8 @@ export default function SearchPage() {
     <Suspense
       fallback={
         <div className="flex-1 p-6 md:p-8 flex flex-col gap-4">
-          <div className="h-10 w-96 rounded-2xl bg-zinc-900/60 animate-pulse" />
-          <div className="h-32 rounded-2xl bg-zinc-900/40 animate-pulse mt-4" />
+          <div className="h-10 w-96 rounded-xl bg-aether-surface animate-pulse" />
+          <div className="h-32 rounded-2xl bg-aether-surface animate-pulse mt-4" />
         </div>
       }
     >

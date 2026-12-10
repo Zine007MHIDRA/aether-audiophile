@@ -2,7 +2,7 @@
 
 import React from "react";
 import { calculatePasswordStrength } from "@/lib/security";
-import { Check, ShieldCheck, Sparkles } from "lucide-react";
+import { Check, ShieldCheck } from "lucide-react";
 
 interface PasswordStrengthMeterProps {
   password: string;
@@ -14,18 +14,18 @@ export function PasswordStrengthMeter({ password }: PasswordStrengthMeterProps) 
   const strength = calculatePasswordStrength(password);
 
   const getBarColor = (index: number) => {
-    if (index >= strength.score) return "bg-white/10";
+    if (index >= strength.score) return "bg-aether-highlight";
     switch (strength.score) {
       case 1:
-        return "bg-rose-500 shadow-[0_0_8px_rgba(244,63,94,0.4)]";
+        return "bg-rose-500";
       case 2:
-        return "bg-amber-500 shadow-[0_0_8px_rgba(245,158,11,0.4)]";
+        return "bg-amber-500";
       case 3:
-        return "bg-aether-gold shadow-[0_0_8px_rgba(212,175,55,0.4)]";
+        return "bg-aether-copper";
       case 4:
-        return "bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.5)]";
+        return "bg-emerald-400";
       default:
-        return "bg-white/10";
+        return "bg-aether-highlight";
     }
   };
 
@@ -36,7 +36,7 @@ export function PasswordStrengthMeter({ password }: PasswordStrengthMeterProps) 
       case 2:
         return "text-amber-400";
       case 3:
-        return "text-aether-gold";
+        return "text-aether-copper-bright";
       case 4:
         return "text-emerald-400 font-semibold";
       default:
@@ -59,23 +59,23 @@ export function PasswordStrengthMeter({ password }: PasswordStrengthMeterProps) 
       </div>
 
       {/* Label & Details */}
-      <div className="flex items-center justify-between text-[11px] font-mono px-0.5">
-        <span className="text-aether-muted text-[10px] uppercase tracking-wider">
-          Security Entropy
+      <div className="flex items-center justify-between text-xs px-0.5">
+        <span className="text-aether-muted text-[11px]">
+          Password Strength
         </span>
-        <span className={`flex items-center gap-1 ${getLabelColor()}`}>
-          {strength.score === 4 && <Sparkles className="w-3 h-3 text-emerald-400" />}
+        <span className={`flex items-center gap-1 text-[11px] ${getLabelColor()}`}>
+          {strength.score === 4 && <ShieldCheck className="w-3 h-3 text-emerald-400" />}
           {strength.label}
         </span>
       </div>
 
       {/* Requirement tags */}
-      <div className="flex flex-wrap gap-1.5 pt-0.5 text-[10px] font-mono text-aether-muted">
+      <div className="flex flex-wrap gap-1.5 pt-0.5 text-[11px] text-aether-muted">
         <span
           className={`px-2 py-0.5 rounded-md border flex items-center gap-1 transition ${
             strength.hasLength8
               ? "border-emerald-500/30 text-emerald-300 bg-emerald-950/20"
-              : "border-white/5 bg-white/[0.02]"
+              : "border-aether-border-subtle bg-aether-surface"
           }`}
         >
           {strength.hasLength8 && <Check className="w-2.5 h-2.5" />} 8+ chars
@@ -84,7 +84,7 @@ export function PasswordStrengthMeter({ password }: PasswordStrengthMeterProps) 
           className={`px-2 py-0.5 rounded-md border flex items-center gap-1 transition ${
             strength.hasUpper && strength.hasLower
               ? "border-emerald-500/30 text-emerald-300 bg-emerald-950/20"
-              : "border-white/5 bg-white/[0.02]"
+              : "border-aether-border-subtle bg-aether-surface"
           }`}
         >
           {strength.hasUpper && strength.hasLower && <Check className="w-2.5 h-2.5" />} Mixed case
@@ -93,7 +93,7 @@ export function PasswordStrengthMeter({ password }: PasswordStrengthMeterProps) 
           className={`px-2 py-0.5 rounded-md border flex items-center gap-1 transition ${
             strength.hasNumber
               ? "border-emerald-500/30 text-emerald-300 bg-emerald-950/20"
-              : "border-white/5 bg-white/[0.02]"
+              : "border-aether-border-subtle bg-aether-surface"
           }`}
         >
           {strength.hasNumber && <Check className="w-2.5 h-2.5" />} Number
@@ -102,7 +102,7 @@ export function PasswordStrengthMeter({ password }: PasswordStrengthMeterProps) 
           className={`px-2 py-0.5 rounded-md border flex items-center gap-1 transition ${
             strength.hasSpecial
               ? "border-emerald-500/30 text-emerald-300 bg-emerald-950/20"
-              : "border-white/5 bg-white/[0.02]"
+              : "border-aether-border-subtle bg-aether-surface"
           }`}
         >
           {strength.hasSpecial && <Check className="w-2.5 h-2.5" />} Symbol

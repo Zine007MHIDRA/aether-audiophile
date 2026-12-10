@@ -4,7 +4,6 @@ import React, { useState, useEffect, useRef } from "react";
 import {
   X,
   Plus,
-  Sparkles,
   Link2,
   FileText,
   UploadCloud,
@@ -524,43 +523,44 @@ export function CreatePlaylistModal() {
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-xl flex items-center justify-center p-4 animate-in fade-in duration-200 select-none">
-      <div className="w-full max-w-lg bg-aether-surface border border-aether-gold/30 rounded-3xl p-6 sm:p-7 shadow-2xl relative flex flex-col gap-5 max-h-[90vh] overflow-y-auto">
+    <div className="fixed inset-0 z-50 bg-aether-black/85 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in duration-200 select-none">
+      <div className="w-full max-w-lg bg-aether-dark border border-aether-border rounded-2xl p-6 sm:p-7 shadow-2xl relative flex flex-col gap-5 max-h-[90vh] overflow-y-auto">
         <button
           onClick={closeCreateModal}
-          className="absolute top-5 right-5 p-2 rounded-full hover:bg-aether-elevated text-aether-muted hover:text-white transition"
+          aria-label="Close modal"
+          className="absolute top-5 right-5 p-2 rounded-xl hover:bg-aether-surface text-aether-muted hover:text-aether-text transition"
         >
           <X className="w-4 h-4" />
         </button>
 
         {/* Modal Header */}
         <div className="flex flex-col gap-1.5 pt-1">
-          <div className="flex items-center gap-2 text-aether-gold text-[10px] font-mono tracking-widest uppercase">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Audiophile Curation</span>
+          <div className="flex items-center gap-2 text-aether-copper-bright text-xs font-medium">
+            <Music2 className="w-3.5 h-3.5 text-aether-copper" />
+            <span>Playlist Studio</span>
           </div>
-          <h2 className="text-2xl font-bold text-white tracking-tight">
+          <h2 className="font-serif font-normal text-3xl text-aether-text tracking-tight">
             {mainTab === "create" ? "Create New Playlist" : "Import Playlist"}
           </h2>
           <p className="text-aether-subdued text-xs">
             {mainTab === "create"
-              ? "Assemble a private bespoke collection in your studio."
-              : "Import 700 to 2,000+ tracklists instantly from Spotify, YouTube, Apple Music, Deezer, or CSV files."}
+              ? "Assemble a personal collection in your studio."
+              : "Import playlists up to 2,000 tracks from Spotify, YouTube, Apple Music, Deezer, or CSV files."}
           </p>
         </div>
 
         {/* Top-Level Tabs (Create Blank vs Import) */}
         {!isProcessing && (
-          <div className="flex items-center border-b border-aether-border/60 gap-6 mt-1">
+          <div className="flex items-center border-b border-aether-border gap-6 mt-1">
             <button
               onClick={() => {
                 setMainTab("create");
                 setError(null);
               }}
-              className={`flex items-center gap-2 pb-3 font-semibold text-xs uppercase tracking-wider transition-all relative ${
+              className={`flex items-center gap-2 pb-3 font-semibold text-xs transition-all relative ${
                 mainTab === "create"
-                  ? "text-aether-gold border-b-2 border-aether-gold"
-                  : "text-aether-muted hover:text-white border-b-2 border-transparent"
+                  ? "text-aether-copper-bright border-b-2 border-aether-copper"
+                  : "text-aether-muted hover:text-aether-text border-b-2 border-transparent"
               }`}
             >
               <Plus className="w-3.5 h-3.5" />
@@ -571,10 +571,10 @@ export function CreatePlaylistModal() {
                 setMainTab("import");
                 setError(null);
               }}
-              className={`flex items-center gap-2 pb-3 font-semibold text-xs uppercase tracking-wider transition-all relative ${
+              className={`flex items-center gap-2 pb-3 font-semibold text-xs transition-all relative ${
                 mainTab === "import"
-                  ? "text-aether-gold border-b-2 border-aether-gold"
-                  : "text-aether-muted hover:text-white border-b-2 border-transparent"
+                  ? "text-aether-copper-bright border-b-2 border-aether-copper"
+                  : "text-aether-muted hover:text-aether-text border-b-2 border-transparent"
               }`}
             >
               <UploadCloud className="w-3.5 h-3.5" />
@@ -600,9 +600,9 @@ export function CreatePlaylistModal() {
               <button
                 type="button"
                 onClick={() => setImportSubTab("file")}
-                className="text-aether-gold underline text-left font-medium hover:text-white"
+                className="text-aether-copper-bright underline text-left font-medium hover:text-aether-text"
               >
-                Switch to Exportify CSV dropzone →
+                Switch to Exportify CSV dropzone &rarr;
               </button>
             </div>
           </div>
@@ -614,42 +614,42 @@ export function CreatePlaylistModal() {
         {isProcessing && (
           <div className="flex flex-col items-center justify-center py-8 px-4 gap-5 text-center">
             <div className="relative">
-              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-aether-gold/20 via-aether-gold/5 to-transparent border border-aether-gold/40 flex items-center justify-center text-aether-gold shadow-gold-glow animate-pulse">
-                <Disc className="w-8 h-8 animate-spin text-aether-gold" />
+              <div className="w-16 h-16 rounded-2xl bg-aether-surface border border-aether-copper/45 flex items-center justify-center text-aether-copper animate-pulse">
+                <Disc className="w-8 h-8 animate-spin text-aether-copper" />
               </div>
             </div>
 
             <div className="flex flex-col gap-1.5 max-w-sm">
-              <h3 className="text-base font-bold text-white tracking-tight">
-                {progress ? "Matching Compositions" : "Assembling Playlist"}
+              <h3 className="font-serif font-normal text-2xl text-aether-text">
+                {progress ? "Matching Tracks" : "Assembling Playlist"}
               </h3>
               <p className="text-aether-subdued text-xs">
                 {progress
-                  ? "Searching Aether catalog with high-fidelity 24-bit audio matching..."
-                  : "Creating instant collection and queueing background audio sync..."}
+                  ? "Searching Aether catalog to match your tracks..."
+                  : "Creating playlist and queueing background audio resolution..."}
               </p>
             </div>
 
             {progress && (
               <div className="w-full max-w-md flex flex-col gap-2">
-                <div className="flex items-center justify-between text-[11px] font-mono text-aether-muted">
-                  <span className="text-aether-gold">
-                    Importing & matching: {progress.current} / {progress.total}
+                <div className="flex items-center justify-between text-xs text-aether-muted">
+                  <span className="text-aether-copper-bright font-mono tabular-nums">
+                    Matching: {progress.current} / {progress.total}
                   </span>
-                  <span>
+                  <span className="font-mono tabular-nums">
                     {Math.round((progress.current / progress.total) * 100)}%
                   </span>
                 </div>
-                <div className="w-full h-2 bg-zinc-900 rounded-full overflow-hidden border border-zinc-800">
+                <div className="w-full h-2 bg-aether-highlight rounded-full overflow-hidden border border-aether-border">
                   <div
-                    className="h-full bg-gradient-to-r from-aether-gold-muted via-aether-gold to-aether-gold-hover transition-all duration-200"
+                    className="h-full bg-gradient-to-r from-aether-copper-deep via-aether-copper to-aether-copper-bright transition-all duration-200"
                     style={{
                       width: `${(progress.current / progress.total) * 100}%`,
                     }}
                   />
                 </div>
-                <div className="flex items-center justify-between text-[10px] text-aether-subdued">
-                  <span>{matchedCount} matched compositions</span>
+                <div className="flex items-center justify-between text-[11px] text-aether-subdued">
+                  <span>{matchedCount} matched tracks</span>
                   <button
                     onClick={() => {
                       cancelRef.current = true;
@@ -670,7 +670,7 @@ export function CreatePlaylistModal() {
         {!isProcessing && mainTab === "create" && (
           <form onSubmit={handleBlankSubmit} className="flex flex-col gap-4">
             <div className="flex flex-col gap-1.5">
-              <label className="text-[10px] font-mono text-aether-muted uppercase tracking-widest pl-1">
+              <label className="text-xs font-medium text-aether-subdued pl-1">
                 Playlist Title
               </label>
               <input
@@ -680,31 +680,31 @@ export function CreatePlaylistModal() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g. Late Night Nocturne"
-                className="w-full bg-aether-dark border border-aether-border/60 rounded-xl text-white text-xs px-3.5 py-2.5 placeholder-aether-muted focus:outline-none focus:border-aether-gold focus:ring-1 focus:ring-aether-gold/40 transition"
+                className="w-full bg-aether-surface border border-aether-border rounded-xl text-aether-text text-xs px-3.5 py-2.5 placeholder-aether-muted focus:outline-none focus:border-aether-copper focus:ring-1 focus:ring-aether-copper/40 transition"
               />
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <label className="text-[10px] font-mono text-aether-muted uppercase tracking-widest pl-1">
+              <label className="text-xs font-medium text-aether-subdued pl-1">
                 Description (Optional)
               </label>
               <textarea
                 rows={2}
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                placeholder="Atmospheric soundscapes for focus and nocturnal sessions..."
-                className="w-full bg-aether-dark border border-aether-border/60 rounded-xl text-white text-xs px-3.5 py-2 placeholder-aether-muted focus:outline-none focus:border-aether-gold focus:ring-1 focus:ring-aether-gold/40 transition resize-none"
+                placeholder="Atmospheric tracks for focus and late night listening..."
+                className="w-full bg-aether-surface border border-aether-border rounded-xl text-aether-text text-xs px-3.5 py-2 placeholder-aether-muted focus:outline-none focus:border-aether-copper focus:ring-1 focus:ring-aether-copper/40 transition resize-none"
               />
             </div>
 
             {/* Artwork Theme Selection */}
             <div className="flex flex-col gap-2">
-              <div className="flex items-center justify-between text-[10px] font-mono text-aether-muted uppercase tracking-widest pl-1">
+              <div className="flex items-center justify-between text-xs font-medium text-aether-subdued pl-1">
                 <span className="flex items-center gap-1.5">
-                  <Palette className="w-3.5 h-3.5 text-[#D4AF37]" />
+                  <Palette className="w-3.5 h-3.5 text-aether-copper" />
                   <span>Artwork Theme</span>
                 </span>
-                <span className="text-zinc-500">6 Luxury Presets</span>
+                <span className="text-aether-muted text-[11px]">6 Presets</span>
               </div>
               <div className="grid grid-cols-3 gap-2">
                 {PLAYLIST_GRADIENT_PRESETS.map((preset) => {
@@ -720,18 +720,18 @@ export function CreatePlaylistModal() {
                       }}
                       className={`flex items-center gap-2 p-2 rounded-xl border text-left transition ${
                         isSelected
-                          ? "border-[#D4AF37] bg-white/5 shadow-[0_0_12px_rgba(212,175,55,0.2)]"
-                          : "border-aether-border/50 hover:border-zinc-500 bg-aether-dark/60"
+                          ? "border-aether-copper bg-aether-elevated"
+                          : "border-aether-border hover:border-aether-subdued/40 bg-aether-surface"
                       }`}
                     >
                       <div
-                        className={`w-5 h-5 rounded-lg shrink-0 bg-gradient-to-br ${preset.css} border border-white/20 flex items-center justify-center`}
+                        className={`w-5 h-5 rounded-md shrink-0 bg-gradient-to-br ${preset.css} border border-white/20 flex items-center justify-center`}
                       >
                         {isSelected && (
                           <Check className="w-3 h-3 text-white drop-shadow" />
                         )}
                       </div>
-                      <span className="text-[11px] font-medium text-zinc-300 truncate">
+                      <span className="text-[11px] font-medium text-aether-subdued truncate">
                         {preset.name}
                       </span>
                     </button>
@@ -745,31 +745,30 @@ export function CreatePlaylistModal() {
                 value={customCover}
                 onChange={(e) => setCustomCover(e.target.value)}
                 placeholder="Or paste custom cover image URL (https://...)"
-                className="w-full bg-aether-dark/60 border border-aether-border/50 rounded-xl text-white text-[11px] px-3 py-2 placeholder-zinc-600 focus:outline-none focus:border-aether-gold transition mt-1"
+                className="w-full bg-aether-surface border border-aether-border-subtle rounded-xl text-aether-text text-[11px] px-3 py-2 placeholder-aether-muted focus:outline-none focus:border-aether-copper transition mt-1"
               />
             </div>
 
-            {/* Seed Compositions Search */}
+            {/* Seed Tracks Search */}
             <div className="flex flex-col gap-2">
-              <div className="flex items-center justify-between text-[10px] font-mono text-aether-muted uppercase tracking-widest pl-1">
+              <div className="flex items-center justify-between text-xs font-medium text-aether-subdued pl-1">
                 <span className="flex items-center gap-1.5">
-                  <Music2 className="w-3.5 h-3.5 text-[#D4AF37]" />
+                  <Music2 className="w-3.5 h-3.5 text-aether-copper" />
                   <span>Seed Tracks (Optional)</span>
                 </span>
                 {seedTracks.length > 0 && (
-                  <span className="text-aether-gold font-bold">
+                  <span className="text-aether-copper-bright font-mono text-[11px]">
                     {seedTracks.length} selected
                   </span>
                 )}
               </div>
 
-              {/* Selected Seed Pills */}
               {seedTracks.length > 0 && (
-                <div className="flex flex-wrap gap-1.5 p-2 bg-aether-dark/60 rounded-xl border border-aether-border/40">
+                <div className="flex flex-wrap gap-1.5 p-2 bg-aether-surface rounded-xl border border-aether-border-subtle">
                   {seedTracks.map((t) => (
                     <span
                       key={t.id}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#D4AF37]/15 border border-[#D4AF37]/30 text-[#F3E5AB] text-[11px]"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-aether-copper/15 border border-aether-copper/35 text-aether-copper-bright text-[11px]"
                     >
                       <span className="truncate max-w-[150px]">{t.title}</span>
                       <button
@@ -779,7 +778,8 @@ export function CreatePlaylistModal() {
                             prev.filter((item) => item.id !== t.id)
                           )
                         }
-                        className="hover:text-red-400 text-zinc-400 font-bold"
+                        className="hover:text-rose-400 text-aether-subdued font-bold"
+                        aria-label={`Remove ${t.title}`}
                       >
                         ×
                       </button>
@@ -790,7 +790,7 @@ export function CreatePlaylistModal() {
 
               {/* Search bar */}
               <div className="relative">
-                <Search className="w-3.5 h-3.5 text-zinc-500 absolute left-3 top-3 pointer-events-none" />
+                <Search className="w-3.5 h-3.5 text-aether-muted absolute left-3 top-3 pointer-events-none" />
                 <input
                   type="text"
                   value={seedQuery}
@@ -799,13 +799,13 @@ export function CreatePlaylistModal() {
                     searchSeedTracks(e.target.value);
                   }}
                   placeholder="Search catalog to add initial tracks..."
-                  className="w-full bg-aether-dark border border-aether-border/60 rounded-xl text-white text-xs pl-8 pr-3 py-2.5 placeholder-aether-muted focus:outline-none focus:border-aether-gold transition"
+                  className="w-full bg-aether-surface border border-aether-border rounded-xl text-aether-text text-xs pl-8 pr-3 py-2.5 placeholder-aether-muted focus:outline-none focus:border-aether-copper transition"
                 />
               </div>
 
               {/* Quick Results */}
               {seedResults.length > 0 && (
-                <div className="flex flex-col gap-1 bg-aether-dark/90 border border-aether-border/60 rounded-xl p-1.5 max-h-36 overflow-y-auto">
+                <div className="flex flex-col gap-1 bg-aether-surface border border-aether-border rounded-xl p-1.5 max-h-36 overflow-y-auto">
                   {seedResults.map((track) => {
                     const alreadyAdded = seedTracks.some(
                       (t) => t.id === track.id
@@ -813,13 +813,13 @@ export function CreatePlaylistModal() {
                     return (
                       <div
                         key={track.id}
-                        className="flex items-center justify-between p-1.5 rounded-lg hover:bg-white/5 transition"
+                        className="flex items-center justify-between p-1.5 rounded-lg hover:bg-aether-elevated transition"
                       >
                         <div className="flex flex-col min-w-0 pr-2">
-                          <span className="text-white text-xs truncate">
+                          <span className="text-aether-text text-xs truncate">
                             {track.title}
                           </span>
-                          <span className="text-zinc-500 text-[10px] truncate">
+                          <span className="text-aether-subdued text-[10px] truncate">
                             {track.artist}
                           </span>
                         </div>
@@ -831,10 +831,10 @@ export function CreatePlaylistModal() {
                             setSeedQuery("");
                             setSeedResults([]);
                           }}
-                          className={`px-2 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider transition ${
+                          className={`px-2 py-1 rounded-md text-[11px] font-semibold transition ${
                             alreadyAdded
-                              ? "bg-zinc-800 text-zinc-500 cursor-not-allowed"
-                              : "bg-[#D4AF37]/20 text-[#D4AF37] hover:bg-[#D4AF37] hover:text-black"
+                              ? "bg-aether-highlight text-aether-muted cursor-not-allowed"
+                              : "bg-aether-copper/20 text-aether-copper-bright hover:bg-aether-copper hover:text-[#0B0A09]"
                           }`}
                         >
                           {alreadyAdded ? "Added" : "+ Add"}
@@ -849,13 +849,13 @@ export function CreatePlaylistModal() {
             <button
               type="submit"
               disabled={blankLoading || !name.trim()}
-              className="flex items-center justify-center gap-2 w-full mt-2 bg-gradient-to-r from-aether-gold-hover via-aether-gold to-aether-gold-muted text-black font-bold text-xs uppercase tracking-widest py-3.5 rounded-xl shadow-gold-glow hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-50"
+              className="flex items-center justify-center gap-2 w-full mt-2 bg-aether-copper hover:bg-aether-copper-bright text-[#0B0A09] font-semibold text-xs py-3.5 rounded-xl transition-all disabled:opacity-50"
             >
               {blankLoading ? (
-                <span className="animate-pulse">Creating Collection...</span>
+                <span className="animate-pulse">Creating Playlist...</span>
               ) : (
                 <>
-                  <Plus className="w-4 h-4 text-black" />
+                  <Plus className="w-4 h-4 text-[#0B0A09]" />
                   <span>
                     {seedTracks.length > 0
                       ? `Create Playlist with ${seedTracks.length} Track${seedTracks.length === 1 ? "" : "s"}`
@@ -873,17 +873,17 @@ export function CreatePlaylistModal() {
         {!isProcessing && mainTab === "import" && (
           <div className="flex flex-col gap-4">
             {/* Import Sub-Option Selector */}
-            <div className="grid grid-cols-3 gap-2 bg-aether-dark/80 p-1 rounded-2xl border border-aether-border/60">
+            <div className="grid grid-cols-3 gap-2 bg-aether-surface p-1 rounded-xl border border-aether-border">
               <button
                 type="button"
                 onClick={() => {
                   setImportSubTab("url");
                   setError(null);
                 }}
-                className={`flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl text-xs font-medium transition ${
+                className={`flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-lg text-xs font-medium transition ${
                   importSubTab === "url"
-                    ? "bg-aether-surface text-aether-gold border border-aether-gold/30 shadow-sm"
-                    : "text-aether-muted hover:text-white"
+                    ? "bg-aether-elevated text-aether-copper-bright border border-aether-copper/35 shadow-sm"
+                    : "text-aether-muted hover:text-aether-text"
                 }`}
               >
                 <Link2 className="w-3.5 h-3.5 shrink-0" />
@@ -895,10 +895,10 @@ export function CreatePlaylistModal() {
                   setImportSubTab("file");
                   setError(null);
                 }}
-                className={`flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl text-xs font-medium transition ${
+                className={`flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-lg text-xs font-medium transition ${
                   importSubTab === "file"
-                    ? "bg-aether-surface text-aether-gold border border-aether-gold/30 shadow-sm"
-                    : "text-aether-muted hover:text-white"
+                    ? "bg-aether-elevated text-aether-copper-bright border border-aether-copper/35 shadow-sm"
+                    : "text-aether-muted hover:text-aether-text"
                 }`}
               >
                 <UploadCloud className="w-3.5 h-3.5 shrink-0" />
@@ -910,10 +910,10 @@ export function CreatePlaylistModal() {
                   setImportSubTab("text");
                   setError(null);
                 }}
-                className={`flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl text-xs font-medium transition ${
+                className={`flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-lg text-xs font-medium transition ${
                   importSubTab === "text"
-                    ? "bg-aether-surface text-aether-gold border border-aether-gold/30 shadow-sm"
-                    : "text-aether-muted hover:text-white"
+                    ? "bg-aether-elevated text-aether-copper-bright border border-aether-copper/35 shadow-sm"
+                    : "text-aether-muted hover:text-aether-text"
                 }`}
               >
                 <FileText className="w-3.5 h-3.5 shrink-0" />
@@ -921,31 +921,28 @@ export function CreatePlaylistModal() {
               </button>
             </div>
 
-            {/* ------------------------------------------------------------- */}
-            {/* Sub-option A: URL Input                                        */}
-            {/* ------------------------------------------------------------- */}
+            {/* Sub-option A: URL Input */}
             {importSubTab === "url" && (
               <form onSubmit={handleUrlImport} className="flex flex-col gap-4">
                 <div className="flex flex-col gap-2">
-                  <div className="flex items-center justify-between text-[10px] font-mono text-aether-muted uppercase tracking-widest pl-1">
+                  <div className="flex items-center justify-between text-xs text-aether-subdued pl-1">
                     <span>Supported Platforms</span>
-                    <span className="text-aether-gold">Up to 2,000 Tracks</span>
+                    <span className="text-aether-copper-bright font-mono text-[11px]">Up to 2,000 Tracks</span>
                   </div>
-                  {/* Platform Pills */}
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="px-2 py-1 rounded-md bg-zinc-900 border border-zinc-800 text-[10px] text-zinc-300 flex items-center gap-1">
+                    <span className="px-2 py-1 rounded-md bg-aether-surface border border-aether-border text-[11px] text-aether-subdued flex items-center gap-1.5">
                       <span className="w-1.5 h-1.5 rounded-full bg-red-500" />
                       YouTube / Music
                     </span>
-                    <span className="px-2 py-1 rounded-md bg-zinc-900 border border-zinc-800 text-[10px] text-zinc-300 flex items-center gap-1">
+                    <span className="px-2 py-1 rounded-md bg-aether-surface border border-aether-border text-[11px] text-aether-subdued flex items-center gap-1.5">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                       Spotify
                     </span>
-                    <span className="px-2 py-1 rounded-md bg-zinc-900 border border-zinc-800 text-[10px] text-zinc-300 flex items-center gap-1">
+                    <span className="px-2 py-1 rounded-md bg-aether-surface border border-aether-border text-[11px] text-aether-subdued flex items-center gap-1.5">
                       <span className="w-1.5 h-1.5 rounded-full bg-pink-500" />
                       Apple Music
                     </span>
-                    <span className="px-2 py-1 rounded-md bg-zinc-900 border border-zinc-800 text-[10px] text-zinc-300 flex items-center gap-1">
+                    <span className="px-2 py-1 rounded-md bg-aether-surface border border-aether-border text-[11px] text-aether-subdued flex items-center gap-1.5">
                       <span className="w-1.5 h-1.5 rounded-full bg-purple-500" />
                       Deezer
                     </span>
@@ -953,7 +950,7 @@ export function CreatePlaylistModal() {
                 </div>
 
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-[10px] font-mono text-aether-muted uppercase tracking-widest pl-1">
+                  <label className="text-xs font-medium text-aether-subdued pl-1">
                     Paste Playlist Web Link
                   </label>
                   <input
@@ -962,33 +959,31 @@ export function CreatePlaylistModal() {
                     value={urlInput}
                     onChange={(e) => setUrlInput(e.target.value)}
                     placeholder="https://open.spotify.com/playlist/... or youtube.com/playlist?list=..."
-                    className="w-full bg-aether-dark border border-aether-border/60 rounded-xl text-white text-xs px-3.5 py-3 placeholder-aether-muted focus:outline-none focus:border-aether-gold focus:ring-1 focus:ring-aether-gold/40 transition"
+                    className="w-full bg-aether-surface border border-aether-border rounded-xl text-aether-text text-xs px-3.5 py-3 placeholder-aether-muted focus:outline-none focus:border-aether-copper focus:ring-1 focus:ring-aether-copper/40 transition"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={urlLoading || !urlInput.trim()}
-                  className="flex items-center justify-center gap-2 w-full mt-2 bg-gradient-to-r from-aether-gold-hover via-aether-gold to-aether-gold-muted text-black font-bold text-xs uppercase tracking-widest py-3.5 rounded-xl shadow-gold-glow hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-50"
+                  className="flex items-center justify-center gap-2 w-full mt-2 bg-aether-copper hover:bg-aether-copper-bright text-[#0B0A09] font-semibold text-xs py-3.5 rounded-xl transition-all disabled:opacity-50"
                 >
                   {urlLoading ? (
                     <span className="flex items-center gap-2">
-                      <Loader2 className="w-4 h-4 animate-spin text-black" />
+                      <Loader2 className="w-4 h-4 animate-spin text-[#0B0A09]" />
                       <span>Parsing Playlist...</span>
                     </span>
                   ) : (
                     <>
-                      <ArrowRight className="w-4 h-4 text-black" />
-                      <span>Fetch & Import Playlist</span>
+                      <ArrowRight className="w-4 h-4 text-[#0B0A09]" />
+                      <span>Fetch &amp; Import Playlist</span>
                     </>
                   )}
                 </button>
               </form>
             )}
 
-            {/* ------------------------------------------------------------- */}
-            {/* Sub-option B: File Dropzone                                    */}
-            {/* ------------------------------------------------------------- */}
+            {/* Sub-option B: File Dropzone */}
             {importSubTab === "file" && (
               <form onSubmit={handleFileSubmit} className="flex flex-col gap-4">
                 <input
@@ -999,53 +994,53 @@ export function CreatePlaylistModal() {
                   className="hidden"
                 />
 
-                <div className="flex items-center justify-between text-[10px] font-mono text-aether-muted uppercase tracking-widest pl-1">
-                  <span>Direct File Ingestion</span>
-                  <span className="text-aether-gold">Unlimited 1,000+ Compositions</span>
+                <div className="flex items-center justify-between text-xs text-aether-subdued pl-1">
+                  <span>Direct File Import</span>
+                  <span className="text-aether-copper-bright font-mono text-[11px]">1,000+ Tracks</span>
                 </div>
 
                 <div
                   onClick={() => fileInputRef.current?.click()}
-                  className="border-2 border-dashed border-aether-border/70 hover:border-aether-gold/70 rounded-2xl p-6 text-center cursor-pointer transition flex flex-col items-center justify-center gap-2.5 bg-aether-dark/40 hover:bg-aether-dark/70"
+                  className="border-2 border-dashed border-aether-border hover:border-aether-copper/60 rounded-2xl p-6 text-center cursor-pointer transition flex flex-col items-center justify-center gap-2.5 bg-aether-surface/60 hover:bg-aether-surface"
                 >
-                  <div className="w-12 h-12 rounded-xl bg-aether-surface border border-aether-gold/30 flex items-center justify-center text-aether-gold">
+                  <div className="w-12 h-12 rounded-xl bg-aether-elevated border border-aether-copper/35 flex items-center justify-center text-aether-copper">
                     <UploadCloud className="w-6 h-6" />
                   </div>
                   <div className="flex flex-col gap-0.5">
-                    <span className="text-white text-xs font-semibold">
+                    <span className="text-aether-text text-xs font-semibold">
                       {file ? file.name : "Click or drop Exportify CSV / .M3U file"}
                     </span>
-                    <span className="text-aether-muted text-[10px]">
+                    <span className="text-aether-muted text-[11px]">
                       Supports Exportify CSV (Track Name, Artist, Album, Duration), .m3u, .txt
                     </span>
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between text-[10px] text-aether-subdued px-1">
+                <div className="flex items-center justify-between text-[11px] text-aether-subdued px-1">
                   <span>
                     Tip: Export any Spotify playlist with 1,000+ songs via{" "}
                     <a
                       href="https://exportify.net"
                       target="_blank"
                       rel="noreferrer"
-                      className="text-aether-gold underline hover:text-white"
+                      className="text-aether-copper-bright underline hover:text-aether-text"
                     >
                       exportify.net
                     </a>{" "}
-                    (1-click free CSV export)
+                    (free CSV export)
                   </span>
                 </div>
 
                 {parsedFileItems.length > 0 && (
                   <div className="flex flex-col gap-3">
                     <div className="flex items-center justify-between text-xs px-1">
-                      <span className="text-aether-gold font-mono text-[11px]">
-                        ✓ {parsedFileItems.length} compositions detected (Instant 1-Click Import)
+                      <span className="text-aether-copper-bright font-mono text-[11px]">
+                        ✓ {parsedFileItems.length} tracks detected
                       </span>
                     </div>
 
                     <div className="flex flex-col gap-1.5">
-                      <label className="text-[10px] font-mono text-aether-muted uppercase tracking-widest pl-1">
+                      <label className="text-xs font-medium text-aether-subdued pl-1">
                         Playlist Name
                       </label>
                       <input
@@ -1053,17 +1048,17 @@ export function CreatePlaylistModal() {
                         value={filePlaylistName}
                         onChange={(e) => setFilePlaylistName(e.target.value)}
                         placeholder="Exported Collection"
-                        className="w-full bg-aether-dark border border-aether-border/60 rounded-xl text-white text-xs px-3.5 py-2.5 placeholder-aether-muted focus:outline-none focus:border-aether-gold focus:ring-1 focus:ring-aether-gold/40 transition"
+                        className="w-full bg-aether-surface border border-aether-border rounded-xl text-aether-text text-xs px-3.5 py-2.5 placeholder-aether-muted focus:outline-none focus:border-aether-copper focus:ring-1 focus:ring-aether-copper/40 transition"
                       />
                     </div>
 
                     <button
                       type="submit"
-                      className="flex items-center justify-center gap-2 w-full mt-1 bg-gradient-to-r from-aether-gold-hover via-aether-gold to-aether-gold-muted text-black font-bold text-xs uppercase tracking-widest py-3.5 rounded-xl shadow-gold-glow hover:scale-[1.02] active:scale-[0.98] transition-all"
+                      className="flex items-center justify-center gap-2 w-full mt-1 bg-aether-copper hover:bg-aether-copper-bright text-[#0B0A09] font-semibold text-xs py-3.5 rounded-xl transition-all"
                     >
-                      <ArrowRight className="w-4 h-4 text-black" />
+                      <ArrowRight className="w-4 h-4 text-[#0B0A09]" />
                       <span>
-                        Import {parsedFileItems.length} Compositions Instantly
+                        Import {parsedFileItems.length} Tracks
                       </span>
                     </button>
                   </div>
@@ -1071,13 +1066,11 @@ export function CreatePlaylistModal() {
               </form>
             )}
 
-            {/* ------------------------------------------------------------- */}
-            {/* Sub-option C: Plain Text Tracklist                             */}
-            {/* ------------------------------------------------------------- */}
+            {/* Sub-option C: Plain Text Tracklist */}
             {importSubTab === "text" && (
               <form onSubmit={handleTextSubmit} className="flex flex-col gap-3">
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-[10px] font-mono text-aether-muted uppercase tracking-widest pl-1">
+                  <label className="text-xs font-medium text-aether-subdued pl-1">
                     Playlist Title
                   </label>
                   <input
@@ -1085,14 +1078,14 @@ export function CreatePlaylistModal() {
                     value={textPlaylistName}
                     onChange={(e) => setTextPlaylistName(e.target.value)}
                     placeholder="e.g. My Vinyl Favorites"
-                    className="w-full bg-aether-dark border border-aether-border/60 rounded-xl text-white text-xs px-3.5 py-2.5 placeholder-aether-muted focus:outline-none focus:border-aether-gold focus:ring-1 focus:ring-aether-gold/40 transition"
+                    className="w-full bg-aether-surface border border-aether-border rounded-xl text-aether-text text-xs px-3.5 py-2.5 placeholder-aether-muted focus:outline-none focus:border-aether-copper focus:ring-1 focus:ring-aether-copper/40 transition"
                   />
                 </div>
 
                 <div className="flex flex-col gap-1.5">
-                  <div className="flex items-center justify-between text-[10px] font-mono text-aether-muted uppercase tracking-widest pl-1">
-                    <span>Paste Compositions (One per line)</span>
-                    <span className="text-aether-gold">
+                  <div className="flex items-center justify-between text-xs text-aether-subdued pl-1">
+                    <span>Paste Tracks (One per line)</span>
+                    <span className="text-aether-copper-bright font-mono text-[11px]">
                       {textInput.split(/\r?\n/).filter((l) => l.trim()).length} lines
                     </span>
                   </div>
@@ -1101,17 +1094,17 @@ export function CreatePlaylistModal() {
                     value={textInput}
                     onChange={(e) => setTextInput(e.target.value)}
                     placeholder={`Daft Punk - Get Lucky\nThe Weeknd - Blinding Lights\nFleetwood Mac - Dreams\nRadiohead - Weird Fishes`}
-                    className="w-full bg-aether-dark border border-aether-border/60 rounded-xl text-white text-xs px-3.5 py-2.5 placeholder-aether-muted focus:outline-none focus:border-aether-gold focus:ring-1 focus:ring-aether-gold/40 transition resize-none font-mono"
+                    className="w-full bg-aether-surface border border-aether-border rounded-xl text-aether-text text-xs px-3.5 py-2.5 placeholder-aether-muted focus:outline-none focus:border-aether-copper focus:ring-1 focus:ring-aether-copper/40 transition resize-none font-mono"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={!textInput.trim()}
-                  className="flex items-center justify-center gap-2 w-full mt-1 bg-gradient-to-r from-aether-gold-hover via-aether-gold to-aether-gold-muted text-black font-bold text-xs uppercase tracking-widest py-3.5 rounded-xl shadow-gold-glow hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-50"
+                  className="flex items-center justify-center gap-2 w-full mt-1 bg-aether-copper hover:bg-aether-copper-bright text-[#0B0A09] font-semibold text-xs py-3.5 rounded-xl transition-all disabled:opacity-50"
                 >
-                  <ArrowRight className="w-4 h-4 text-black" />
-                  <span>Parse & Import Compositions Instantly</span>
+                  <ArrowRight className="w-4 h-4 text-[#0B0A09]" />
+                  <span>Parse &amp; Import Tracklist</span>
                 </button>
               </form>
             )}

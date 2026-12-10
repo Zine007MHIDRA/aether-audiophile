@@ -16,9 +16,9 @@ export interface PlaylistGradientPreset {
 export const PLAYLIST_GRADIENT_PRESETS: PlaylistGradientPreset[] = [
   {
     id: "gold",
-    name: "Obsidian Gold",
-    css: "from-[#C5A059] via-[#D4AF37] to-[#060709]",
-    badge: "Audiophile",
+    name: "Carbon Copper",
+    css: "from-[#A85327] via-[#D97742] to-[#0B0A09]",
+    badge: "Studio",
   },
   {
     id: "emerald",

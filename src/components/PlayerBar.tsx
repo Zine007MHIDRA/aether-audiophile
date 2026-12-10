@@ -1111,7 +1111,7 @@ export function PlayerBar() {
       />
 
       {/* Floating Dynamic Island Luxury Player Dock */}
-      <div className="fixed bottom-3 md:bottom-5 left-1/2 -translate-x-1/2 w-[95%] md:w-[92%] max-w-4xl z-50 bg-zinc-950/85 backdrop-blur-xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.8)] rounded-2xl px-3 md:px-5 py-2.5 md:py-3 select-none flex items-center justify-between transition-all duration-300">
+      <div className="fixed bottom-2.5 md:bottom-5 left-1/2 -translate-x-1/2 w-[calc(100%-1rem)] md:w-[92%] max-w-5xl z-50 bg-aether-dark/90 backdrop-blur-xl border border-aether-border shadow-island rounded-2xl px-3 md:px-5 py-2 md:py-3 select-none flex flex-col md:flex-row items-stretch md:items-center justify-between gap-1.5 md:gap-4 transition-all duration-300">
         {/* Left: Track Information */}
         <div
           onContextMenu={(e) => {
@@ -1120,7 +1120,7 @@ export function PlayerBar() {
               openContextMenu(currentTrack, { x: e.clientX, y: e.clientY });
             }
           }}
-          className="flex items-center gap-2.5 md:gap-3.5 min-w-[220px] max-w-[280px] shrink-0 pr-2"
+          className="flex items-center gap-2.5 md:gap-3.5 min-w-0 w-full md:w-[210px] lg:w-[250px] shrink-0"
         >
           {currentTrack ? (
             <>
@@ -1129,7 +1129,7 @@ export function PlayerBar() {
                   e.stopPropagation();
                   openContextMenu(currentTrack, { x: e.clientX, y: e.clientY });
                 }}
-                className="relative w-10 h-10 md:w-12 md:h-12 rounded-xl overflow-hidden shrink-0 bg-aether-elevated border border-aether-border/60 shadow-md cursor-pointer group/art"
+                className="relative w-10 h-10 md:w-12 md:h-12 rounded-xl overflow-hidden shrink-0 bg-aether-elevated border border-aether-border shadow-md cursor-pointer group/art"
                 title="Options"
               >
                 <img
@@ -1145,57 +1145,59 @@ export function PlayerBar() {
                     e.stopPropagation();
                     openContextMenu(currentTrack, { x: e.clientX, y: e.clientY });
                   }}
-                  className="text-white text-xs font-semibold tracking-wide truncate hover:text-[#F3E5AB] transition cursor-pointer"
+                  className="text-aether-text text-xs font-semibold truncate hover:text-aether-copper-bright transition cursor-pointer"
                 >
                   {currentTrack.title}
                 </span>
-                <span className="text-aether-subdued text-[10px] md:text-[11px] truncate mt-0.5">
+                <span className="text-aether-subdued text-[11px] truncate mt-0.5">
                   {currentTrack.artist}
                 </span>
               </div>
               <button
                 onClick={() => currentTrack && toggleLike(currentTrack)}
+                aria-label={isLiked ? "Remove from Vault" : "Save to Vault"}
                 className={`p-1.5 rounded-lg transition shrink-0 ${
                   isLiked
-                    ? "text-aether-gold bg-aether-gold/15"
-                    : "text-aether-muted hover:text-white"
+                    ? "text-aether-copper bg-aether-copper/15"
+                    : "text-aether-muted hover:text-aether-text"
                 }`}
                 title={isLiked ? "Saved in Vault" : "Save to Vault"}
               >
-                <Bookmark className={`w-3.5 h-3.5 ${isLiked ? "fill-aether-gold" : ""}`} />
+                <Bookmark className={`w-3.5 h-3.5 ${isLiked ? "fill-aether-copper" : ""}`} />
               </button>
               <button
                 onClick={(e) => {
                   e.stopPropagation();
                   openContextMenu(currentTrack, { x: e.clientX, y: e.clientY });
                 }}
-                className="p-1.5 rounded-lg text-aether-muted hover:text-white transition shrink-0 hidden sm:block hover:bg-white/5"
+                aria-label="Track options"
+                className="p-1.5 rounded-lg text-aether-muted hover:text-aether-text transition shrink-0 hidden sm:block hover:bg-aether-surface"
                 title="Track options"
               >
                 <MoreHorizontal className="w-3.5 h-3.5" />
               </button>
             </>
           ) : (
-            <div className="flex items-center gap-2 text-aether-muted text-[11px] font-mono tracking-wider truncate">
-              <span className="w-1.5 h-1.5 rounded-full bg-aether-border animate-ping shrink-0" />
+            <div className="flex items-center gap-2 text-aether-muted text-xs truncate">
+              <span className="w-1.5 h-1.5 rounded-full bg-aether-highlight shrink-0" />
               <span className="truncate">Aether Standby</span>
             </div>
           )}
         </div>
 
         {/* Center: Controls & Continuous Scrubber */}
-        <div className="flex flex-col items-center gap-1 md:gap-1.5 flex-1 max-w-[280px] sm:max-w-xs md:max-w-md relative">
+        <div className="flex flex-col items-center gap-1 md:gap-1.5 w-full md:flex-1 md:max-w-md relative">
           {/* Non-blocking Audio Resolving Badge */}
           {isResolvingAudio && (
-            <div className="absolute -top-7 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-aether-gold/20 border border-aether-gold/40 text-aether-gold text-[10px] font-mono shadow-lg animate-pulse whitespace-nowrap z-20 pointer-events-none">
-              <span className="w-1.5 h-1.5 rounded-full bg-aether-gold animate-ping" />
-              <span>Resolving Hi-Fi audio stream...</span>
+            <div className="absolute -top-7 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-3 py-0.5 rounded-md bg-aether-surface border border-aether-copper/45 text-aether-copper-bright text-[11px] font-medium shadow-lg animate-pulse whitespace-nowrap z-20 pointer-events-none">
+              <span className="w-1.5 h-1.5 rounded-full bg-aether-copper animate-ping" />
+              <span>Resolving audio stream...</span>
             </div>
           )}
 
           {/* Non-blocking Stream Error Badge */}
           {hasError && (
-            <div className="absolute -top-7 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-rose-950/90 border border-rose-500/40 text-rose-300 text-[10px] font-mono shadow-lg animate-pulse whitespace-nowrap z-20 pointer-events-none">
+            <div className="absolute -top-7 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-3 py-0.5 rounded-md bg-rose-950/90 border border-rose-500/40 text-rose-300 text-[11px] font-medium shadow-lg animate-pulse whitespace-nowrap z-20 pointer-events-none">
               <AlertCircle className="w-3 h-3 text-rose-400 shrink-0" />
               <span>Stream interrupted, advancing...</span>
             </div>
@@ -1206,8 +1208,8 @@ export function PlayerBar() {
             <button
               onClick={toggleShuffle}
               aria-label="Toggle shuffle"
-              className={`p-1 transition hidden sm:block focus-visible:ring-2 focus-visible:ring-[#D4AF37] rounded ${
-                isShuffle ? "text-[#D4AF37]" : "text-aether-muted hover:text-white"
+              className={`p-1 transition hidden sm:block focus-visible:ring-2 focus-visible:ring-aether-copper rounded ${
+                isShuffle ? "text-aether-copper" : "text-aether-muted hover:text-aether-text"
               }`}
               title="Shuffle"
             >
@@ -1217,7 +1219,7 @@ export function PlayerBar() {
               onClick={handlePrevTrack}
               disabled={!currentTrack}
               aria-label="Previous track"
-              className="text-aether-subdued hover:text-white disabled:opacity-30 transition p-1 focus-visible:ring-2 focus-visible:ring-[#D4AF37] rounded"
+              className="text-aether-subdued hover:text-aether-text disabled:opacity-30 transition p-1 focus-visible:ring-2 focus-visible:ring-aether-copper rounded"
               title="Previous Track"
             >
               <SkipBack className="w-4 h-4 fill-current" />
@@ -1226,20 +1228,20 @@ export function PlayerBar() {
               onClick={handleTogglePlay}
               disabled={!currentTrack}
               aria-label={isPlaying ? "Pause track" : "Play track"}
-              className="w-8 h-8 md:w-9 md:h-9 rounded-full bg-gradient-to-tr from-[#C5A059] via-[#D4AF37] to-[#F3E5AB] hover:scale-105 active:scale-95 transition-all duration-150 flex items-center justify-center text-black shadow-[0_0_15px_rgba(212,175,55,0.35)] disabled:opacity-30 shrink-0 focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
+              className="w-8 h-8 md:w-9 md:h-9 rounded-full bg-gradient-to-tr from-aether-copper-deep via-aether-copper to-aether-copper-bright hover:scale-105 active:scale-95 transition-all duration-150 flex items-center justify-center text-[#0B0A09] shadow-copper-glow disabled:opacity-30 shrink-0 focus-visible:ring-2 focus-visible:ring-aether-copper"
               title={isPlaying ? "Pause" : "Play"}
             >
               {isPlaying ? (
-                <Pause className="w-4 h-4 fill-black text-black" />
+                <Pause className="w-4 h-4 fill-[#0B0A09] text-[#0B0A09]" />
               ) : (
-                <Play className="w-4 h-4 fill-black text-black ml-0.5" />
+                <Play className="w-4 h-4 fill-[#0B0A09] text-[#0B0A09] ml-0.5" />
               )}
             </button>
             <button
               onClick={handleNextTrack}
               disabled={!currentTrack}
               aria-label="Next track"
-              className="text-aether-subdued hover:text-white disabled:opacity-30 transition p-1 focus-visible:ring-2 focus-visible:ring-[#D4AF37] rounded"
+              className="text-aether-subdued hover:text-aether-text disabled:opacity-30 transition p-1 focus-visible:ring-2 focus-visible:ring-aether-copper rounded"
               title="Next Track"
             >
               <SkipForward className="w-4 h-4 fill-current" />
@@ -1247,16 +1249,16 @@ export function PlayerBar() {
             <button
               onClick={toggleRepeat}
               aria-label={`Toggle repeat (${repeatMode})`}
-              className={`p-1 transition relative hidden sm:block focus-visible:ring-2 focus-visible:ring-[#D4AF37] rounded ${
+              className={`p-1 transition relative hidden sm:block focus-visible:ring-2 focus-visible:ring-aether-copper rounded ${
                 repeatMode !== "off"
-                  ? "text-[#D4AF37]"
-                  : "text-aether-muted hover:text-white"
+                  ? "text-aether-copper"
+                  : "text-aether-muted hover:text-aether-text"
               }`}
               title={`Repeat: ${repeatMode}`}
             >
               <Repeat className="w-3.5 h-3.5" />
               {repeatMode === "one" && (
-                <span className="absolute -top-1 -right-1 text-[8px] font-bold text-[#D4AF37]">
+                <span className="absolute -top-1 -right-1 text-[9px] font-mono font-bold text-aether-copper-bright">
                   1
                 </span>
               )}
@@ -1265,23 +1267,20 @@ export function PlayerBar() {
 
           {/* Scrubber Bar */}
           <div className="flex items-center gap-2 w-full">
-            <span className="text-[9px] md:text-[10px] text-aether-subdued font-mono w-7 md:w-8 text-right tabular-nums shrink-0">
+            <span className="text-[10px] text-aether-subdued font-mono w-8 text-right tabular-nums shrink-0">
               {formatTime(currentTime)}
             </span>
 
-            {/* Custom Seek Track Container with Gold Progress Fill & Matte Thumb Dot */}
-            <div className="relative flex items-center w-full h-1.5 bg-zinc-800/90 rounded-full cursor-pointer group">
-              {/* Filled gold gradient bar */}
+            {/* Custom Seek Track Container with Copper Progress Fill & Matte Thumb Dot */}
+            <div className="relative flex items-center w-full h-1.5 bg-aether-highlight rounded-full cursor-pointer group">
               <div
-                className="h-full bg-gradient-to-r from-[#C5A059] to-[#F3E5AB] rounded-full pointer-events-none transition-[width] duration-75"
+                className="h-full bg-gradient-to-r from-aether-copper-deep via-aether-copper to-aether-copper-bright rounded-full pointer-events-none transition-[width] duration-75"
                 style={{ width: `${progressPercent}%` }}
               />
-              {/* Visible circular thumb dot */}
               <div
-                className="w-3.5 h-3.5 rounded-full bg-[#D4AF37] border-2 border-black -translate-x-1/2 -translate-y-1/2 top-1/2 absolute pointer-events-none transition-transform group-hover:scale-125"
+                className="w-3.5 h-3.5 rounded-full bg-aether-copper-bright border-2 border-aether-black -translate-x-1/2 -translate-y-1/2 top-1/2 absolute pointer-events-none transition-transform group-hover:scale-125"
                 style={{ left: `${progressPercent}%` }}
               />
-              {/* Full-width transparent range input overlay */}
               <input
                 type="range"
                 min={0}
@@ -1291,25 +1290,25 @@ export function PlayerBar() {
                 onChange={handleSeek}
                 disabled={!currentTrack}
                 aria-label="Seek playback position"
-                className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10 disabled:cursor-not-allowed focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-[#D4AF37] rounded-full"
+                className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10 disabled:cursor-not-allowed focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-aether-copper rounded-full"
               />
             </div>
 
-            <span className="text-[9px] md:text-[10px] text-aether-subdued font-mono w-7 md:w-8 text-left tabular-nums shrink-0">
+            <span className="text-[10px] text-aether-subdued font-mono w-8 text-left tabular-nums shrink-0">
               {formatTime(duration)}
             </span>
           </div>
         </div>
 
         {/* Right: Volume & Controls */}
-        <div className="flex items-center justify-end gap-2.5 md:gap-3 md:w-1/4 shrink-0 pl-2">
+        <div className="flex items-center justify-between md:justify-end gap-2 md:gap-2.5 w-full md:w-auto shrink-0 pt-1 md:pt-0 md:pl-2 border-t border-aether-border-subtle md:border-t-0">
           <button
             onClick={toggleLyrics}
             aria-label="Toggle synced lyrics"
-            className={`p-1.5 rounded-lg transition focus-visible:ring-2 focus-visible:ring-[#D4AF37] ${
+            className={`p-1.5 rounded-lg transition focus-visible:ring-2 focus-visible:ring-aether-copper ${
               isLyricsOpen
-                ? "text-[#D4AF37] bg-white/10 border border-[#D4AF37]/30"
-                : "text-aether-muted hover:text-white"
+                ? "text-aether-copper-bright bg-aether-elevated border border-aether-copper/35"
+                : "text-aether-muted hover:text-aether-text"
             }`}
             title="Synced Lyrics (L)"
           >
@@ -1319,10 +1318,10 @@ export function PlayerBar() {
           <button
             onClick={toggleVisualizer}
             aria-label="Toggle spectrum visualizer"
-            className={`p-1.5 rounded-lg transition focus-visible:ring-2 focus-visible:ring-[#D4AF37] ${
+            className={`p-1.5 rounded-lg transition focus-visible:ring-2 focus-visible:ring-aether-copper ${
               isVisualizerOpen
-                ? "text-[#D4AF37] bg-white/10 border border-[#D4AF37]/30"
-                : "text-aether-muted hover:text-white"
+                ? "text-aether-copper-bright bg-aether-elevated border border-aether-copper/35"
+                : "text-aether-muted hover:text-aether-text"
             }`}
             title="Spectrum Visualizer (V)"
           >
@@ -1332,16 +1331,16 @@ export function PlayerBar() {
           <button
             onClick={toggleEqualizer}
             aria-label="Toggle acoustic equalizer"
-            className={`p-1.5 rounded-lg transition relative focus-visible:ring-2 focus-visible:ring-[#D4AF37] ${
+            className={`p-1.5 rounded-lg transition relative focus-visible:ring-2 focus-visible:ring-aether-copper ${
               isEqualizerOpen
-                ? "text-[#D4AF37] bg-white/10 border border-[#D4AF37]/30"
-                : "text-aether-muted hover:text-white"
+                ? "text-aether-copper-bright bg-aether-elevated border border-aether-copper/35"
+                : "text-aether-muted hover:text-aether-text"
             }`}
             title="Acoustic Equalizer (E)"
           >
             <Sliders className="w-4 h-4" />
             {isEqualizerEnabled && (
-              <span className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-[#D4AF37]" />
+              <span className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-aether-copper" />
             )}
           </button>
 
@@ -1349,26 +1348,26 @@ export function PlayerBar() {
           <button
             onClick={toggleDynamicsModal}
             aria-label="Toggle audio dynamics"
-            className={`p-1.5 rounded-lg transition relative focus-visible:ring-2 focus-visible:ring-[#D4AF37] ${
+            className={`p-1.5 rounded-lg transition relative focus-visible:ring-2 focus-visible:ring-aether-copper ${
               isDynamicsOpen || isCrossfading
-                ? "text-[#D4AF37] bg-white/10 border border-[#D4AF37]/30"
-                : "text-aether-muted hover:text-white"
+                ? "text-aether-copper-bright bg-aether-elevated border border-aether-copper/35"
+                : "text-aether-muted hover:text-aether-text"
             }`}
             title="Audio Dynamics & Crossfade (D)"
           >
-            <Waves className={`w-4 h-4 ${isCrossfading ? "text-[#D4AF37]" : ""}`} />
+            <Waves className={`w-4 h-4 ${isCrossfading ? "text-aether-copper" : ""}`} />
             {(crossfadeEnabled || loudnessNormalizationEnabled) && (
-              <span className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-[#D4AF37]" />
+              <span className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-aether-copper" />
             )}
           </button>
 
           {/* Active Crossfading Pill */}
           {isCrossfading && (
             <div
-              className="hidden lg:flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-[#D4AF37]/15 border border-[#D4AF37]/30 text-[#F3E5AB] text-[10px] font-mono shrink-0"
+              className="hidden lg:flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-aether-copper/15 border border-aether-copper/35 text-aether-copper-bright text-[11px] font-medium shrink-0"
               title="Acoustic Crossfade Blending"
             >
-              <Waves className="w-3 h-3 text-[#D4AF37]" />
+              <Waves className="w-3 h-3 text-aether-copper" />
               <span>Blending</span>
             </div>
           )}
@@ -1378,10 +1377,10 @@ export function PlayerBar() {
             <button
               onClick={openSleepTimerModal}
               aria-label="Manage sleep timer"
-              className="flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-[#D4AF37]/15 border border-[#D4AF37]/30 text-[#F3E5AB] text-[10px] font-mono hover:bg-[#D4AF37]/25 transition shrink-0"
+              className="flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-aether-copper/15 border border-aether-copper/35 text-aether-copper-bright text-[10px] font-mono tabular-nums hover:bg-aether-copper/25 transition shrink-0"
               title="Sleep Timer Active - Click to manage"
             >
-              <Moon className="w-3 h-3 text-[#D4AF37]" />
+              <Moon className="w-3 h-3 text-aether-copper" />
               <span>{formatSleepCountdown(sleepRemainingSeconds)}</span>
             </button>
           )}
@@ -1389,32 +1388,32 @@ export function PlayerBar() {
           <button
             onClick={toggleSleepTimerModal}
             aria-label="Toggle sleep timer"
-            className={`p-1.5 rounded-lg transition relative focus-visible:ring-2 focus-visible:ring-[#D4AF37] ${
+            className={`p-1.5 rounded-lg transition relative focus-visible:ring-2 focus-visible:ring-aether-copper ${
               isSleepTimerOpen || isSleepTimerActive
-                ? "text-[#D4AF37] bg-white/10 border border-[#D4AF37]/30"
-                : "text-aether-muted hover:text-white"
+                ? "text-aether-copper-bright bg-aether-elevated border border-aether-copper/35"
+                : "text-aether-muted hover:text-aether-text"
             }`}
             title="Sleep Timer (T)"
           >
             <Moon className="w-4 h-4" />
             {isSleepTimerActive && (
-              <span className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-[#D4AF37]" />
+              <span className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-aether-copper" />
             )}
           </button>
 
           <button
             onClick={toggleQueue}
             aria-label="Toggle playback queue"
-            className={`p-1.5 rounded-lg transition relative focus-visible:ring-2 focus-visible:ring-[#D4AF37] ${
+            className={`p-1.5 rounded-lg transition relative focus-visible:ring-2 focus-visible:ring-aether-copper ${
               isQueueOpen
-                ? "text-[#D4AF37] bg-white/10 border border-[#D4AF37]/30"
-                : "text-aether-muted hover:text-white"
+                ? "text-aether-copper-bright bg-aether-elevated border border-aether-copper/35"
+                : "text-aether-muted hover:text-aether-text"
             }`}
             title="Up Next Queue (Q)"
           >
             <ListMusic className="w-4 h-4" />
             {queue.length > 1 && (
-              <span className="absolute -top-1 -right-1 min-w-[14px] h-3.5 px-0.5 rounded-full bg-[#D4AF37] text-black text-[9px] font-bold font-mono flex items-center justify-center">
+              <span className="absolute -top-1 -right-1 min-w-[14px] h-3.5 px-0.5 rounded-full bg-aether-copper text-[#0B0A09] text-[9px] font-bold font-mono tabular-nums flex items-center justify-center">
                 {Math.min(queue.length - 1, 99)}
               </span>
             )}
@@ -1425,7 +1424,7 @@ export function PlayerBar() {
             <button
               onClick={handleToggleMute}
               aria-label={isMuted || volume === 0 ? "Unmute audio" : "Mute audio"}
-              className="text-aether-muted hover:text-white transition shrink-0 focus-visible:ring-2 focus-visible:ring-[#D4AF37] rounded"
+              className="text-aether-muted hover:text-aether-text transition shrink-0 focus-visible:ring-2 focus-visible:ring-aether-copper rounded"
               title={isMuted || volume === 0 ? "Unmute" : "Mute"}
             >
               {isMuted || volume === 0 ? (
@@ -1435,19 +1434,16 @@ export function PlayerBar() {
               )}
             </button>
 
-            {/* Custom Volume Track Container with Gold Progress Fill & Matte Thumb Dot */}
-            <div className="relative flex items-center w-full h-1.5 bg-zinc-800/90 rounded-full cursor-pointer group">
-              {/* Filled gold gradient bar */}
+            {/* Custom Volume Track Container */}
+            <div className="relative flex items-center w-full h-1.5 bg-aether-highlight rounded-full cursor-pointer group">
               <div
-                className="h-full bg-gradient-to-r from-[#C5A059] to-[#F3E5AB] rounded-full pointer-events-none transition-[width] duration-75"
+                className="h-full bg-gradient-to-r from-aether-copper-deep via-aether-copper to-aether-copper-bright rounded-full pointer-events-none transition-[width] duration-75"
                 style={{ width: `${volumePercent}%` }}
               />
-              {/* Visible circular thumb dot */}
               <div
-                className="w-3.5 h-3.5 rounded-full bg-[#D4AF37] border-2 border-black -translate-x-1/2 -translate-y-1/2 top-1/2 absolute pointer-events-none transition-transform group-hover:scale-125"
+                className="w-3.5 h-3.5 rounded-full bg-aether-copper-bright border-2 border-aether-black -translate-x-1/2 -translate-y-1/2 top-1/2 absolute pointer-events-none transition-transform group-hover:scale-125"
                 style={{ left: `${volumePercent}%` }}
               />
-              {/* Full-width transparent range input overlay */}
               <input
                 type="range"
                 min={0}
@@ -1456,7 +1452,7 @@ export function PlayerBar() {
                 value={isMuted ? 0 : volume}
                 onChange={handleVolumeChange}
                 aria-label="Volume level"
-                className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-[#D4AF37] rounded-full"
+                className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-aether-copper rounded-full"
               />
             </div>
           </div>
